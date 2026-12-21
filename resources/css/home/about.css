@@ -1,0 +1,181 @@
+/* Keep CMS headings separate from the large editorial section titles. */
+.public-site .about-intro-v2 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    align-items: start;
+    padding: clamp(3.5rem, 7vw, 6rem) 0;
+}
+
+.public-site .about-intro-v2 > div { min-width: 0; }
+.public-site .about-intro-v2 > div:first-child { text-align: center; }
+.public-site .about-intro-v2 > div > h2 {
+    font-size: clamp(2rem, 3.2vw, 3rem);
+    line-height: 1.2;
+    text-align: center;
+}
+
+.public-site .about-intro-tagline {
+    display: inline-block;
+    margin: 1.25rem 0 0;
+    padding: .875rem 1.25rem;
+    border-radius: .75rem;
+    background: color-mix(in srgb, var(--brand) 10%, var(--surface));
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.public-site .about-cms {
+    font-family: "Inter", sans-serif;
+    font-size: 17px;
+    line-height: 1.8;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+/* Pasted editor formatting must not override the site's typography or theme. */
+.public-site .about-cms :is(p, span, li, h1, h2, h3, h4, h5, h6) {
+    background: none !important;
+    color: inherit !important;
+    font-family: inherit !important;
+    white-space: normal !important;
+    text-align: start !important;
+}
+
+.public-site .about-cms :is(p, li) {
+    font-size: inherit !important;
+    line-height: inherit !important;
+}
+
+.public-site .about-cms :is(h1, h2, h3, h4, h5, h6) {
+    margin: 2rem 0 .85rem !important;
+    font-size: 1.125rem !important;
+    font-weight: 700;
+    line-height: 1.35 !important;
+    letter-spacing: normal;
+}
+
+.public-site .about-cms :is(h1, h2) {
+    margin-top: 2.75rem !important;
+    padding-bottom: .75rem;
+    border-bottom: 1px solid var(--line);
+    font-size: clamp(1.5rem, 2.3vw, 2rem) !important;
+}
+
+.public-site .about-cms h3 {
+    font-size: clamp(1.125rem, 1.5vw, 1.375rem) !important;
+}
+
+.public-site .about-cms strong,
+.public-site .about-intro-tagline strong {
+    color: var(--brand);
+    font-weight: 700;
+}
+
+.public-site .about-cms p { margin: 0 0 1.25rem !important; }
+.public-site .about-cms > :first-child { margin-top: 0 !important; }
+.public-site .about-cms > :last-child { margin-bottom: 0 !important; }
+.public-site .about-cms :is(ul, ol) { padding-left: 1.5rem; margin: 0 0 1.25rem; }
+.public-site .about-cms a { color: var(--brand); text-decoration: underline; }
+.public-site .about-cms img { max-width: 100%; height: auto; }
+
+@media (max-width: 850px) {
+    .public-site .about-intro-v2 { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Keep the promise feature aligned with the current tenant-aware public theme. */
+.public-site .about-story {
+    position: relative;
+    width: min(1180px, calc(100% - 48px));
+    min-height: 500px;
+    margin: 0 auto;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 2rem;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow);
+}
+
+.public-site .about-story::after {
+    content: "♥";
+    position: absolute;
+    right: -1.25rem;
+    bottom: -4rem;
+    color: var(--brand);
+    font: 13rem/1 "Inter", sans-serif;
+    opacity: .035;
+    pointer-events: none;
+}
+
+.public-site .about-story-visual { position: relative; min-height: 500px; }
+.public-site .about-story-visual::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 65%, color-mix(in srgb, var(--surface) 22%, transparent));
+    pointer-events: none;
+}
+.public-site .about-story-visual img { object-position: 82% 42%; }
+
+.public-site .about-story > .about-story-copy {
+    position: relative;
+    z-index: 1;
+    padding: clamp(2.5rem, 6vw, 5rem);
+}
+
+.public-site .about-story .editorial-kicker { color: var(--brand); }
+.public-site .about-story h2 { color: var(--text); }
+.public-site .about-story h2 em { color: var(--brand); }
+.public-site .about-story p {
+    max-width: 56ch;
+    margin: 1.5rem 0;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.public-site .about-promise-points { display: flex; flex-wrap: wrap; gap: .7rem; margin-bottom: 1.8rem; }
+.public-site .about-promise-points span {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .55rem .8rem;
+    border: 1px solid color-mix(in srgb, var(--brand) 18%, var(--line));
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--brand) 7%, var(--surface));
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+}
+.public-site .about-promise-points svg { color: var(--brand); }
+.public-site .about-story .editorial-button { background: var(--brand); color: #fff !important; border-radius: 999px; }
+.public-site .about-story .editorial-button:hover { filter: brightness(.92); transform: translateY(-1px); }
+
+@media (max-width: 850px) {
+    .public-site .about-story { width: min(100% - 36px, 1180px); min-height: 0; }
+    .public-site .about-story-visual { min-height: 0; height: 340px; }
+    .public-site .about-story-visual img { object-position: 78% 35%; }
+    .public-site .about-story-visual::after { background: linear-gradient(0deg, color-mix(in srgb, var(--surface) 15%, transparent), transparent 42%); }
+}
+
+@media (max-width: 600px) {
+    .public-site .about-story { border-radius: 1.25rem; }
+    .public-site .about-story-visual { height: 260px; }
+    .public-site .about-story-visual img { object-position: 76% 34%; }
+    .public-site .about-story > .about-story-copy { padding: 2.25rem 1.5rem 2.5rem; }
+    .public-site .about-story p { font-size: 15px; }
+}
+
+.public-site .about-steps > div > p > b {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.public-site .about-steps > div > p > b > svg {
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+    overflow: visible;
+    color: var(--brand);
+}

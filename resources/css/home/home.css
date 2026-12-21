@@ -1,0 +1,40 @@
+@import '../site-theme.css';
+@import './base.css';
+@import './layout.css';
+@import './components.css';
+@import './header.css';
+@import './footer.css';
+@import './call-to-action.css';
+@import './search-form.css';
+@import './public-cta.css';
+@import './toast.css';
+@import './about.css';
+@import './blog.css';
+@import './login.css';
+@import './legal.css';
+@import './faqs.css';
+@import './public-pages.css';
+@import './dark-theme.css';
+@import './profile-slider.css';
+@import './app-popup.css';
+
+@import '../../../public/assets/css/public-navigation.css';
+
+@import "./hero-mobile.css";
+@import "./home-info.css";
+@import "./why-choose.css";
+
+/* Keep homepage actions consistent, including header and app-download links. */
+.public-site.public-home button,
+.public-site.public-home .public-cta,
+.public-site.public-home .mobile-auth-link,
+.public-site.public-home .app-store-btn,
+.public-site.public-home .app-download-popup__store {
+    border-radius: 9999px;
+}
+
+/* Shared navigation keeps the same button shape on every public page. */
+.public-site .public-header .public-cta,
+.public-site .public-mobile-nav .mobile-auth-link {
+    border-radius: 9999px;
+}

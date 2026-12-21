@@ -1,0 +1,152 @@
+.home-info-section {
+    width: 100%;
+    padding: clamp(40px, 6vw, 72px) 0;
+    color: var(--text);
+}
+.home-info-background {
+    background-color: var(--page);
+    background-image: url('../../../public/assets/images/how-why-background.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+[data-theme="dark"] .home-info-background {
+    background-image: linear-gradient(rgba(18, 13, 16, .86), rgba(18, 13, 16, .86)), url('../../../public/assets/images/how-why-background.png');
+}
+.home-info-section > .wrap { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+.home-info-section h2 { font-size: clamp(26px, 3vw, 36px); }
+.home-info-section .ornament { margin-bottom: 30px; }
+.home-steps-grid,
+.home-benefits-grid { display: grid; gap: 24px; }
+.home-steps-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.home-benefits-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.home-steps-grid > div,
+.home-benefits-grid > p {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    margin: 0;
+    padding: 28px 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--brand);
+    border-radius: 18px;
+    box-shadow: var(--site-shadow);
+    text-align: center;
+}
+.home-benefits-grid > p > span { display: flex; flex-direction: column; gap: 12px; }
+.home-info-section b { font-size: 16px; line-height: 1.5; }
+.home-info-section small { color: var(--muted); font-size: 14px; line-height: 1.7; }
+.home-steps-grid .how-step-icon {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    flex: none;
+    border-radius: 50%;
+    color: var(--step-icon-color, var(--brand));
+    background: color-mix(in srgb, var(--step-icon-color, var(--brand)) 12%, var(--surface));
+}
+.home-steps-grid .how-step-icon > svg { width: 36px; height: 36px; overflow: visible; }
+.home-benefits-grid > p > svg { width: 36px; height: 36px; flex: none; color: var(--benefit-icon-color, var(--brand)); overflow: visible; }
+@media (max-width: 1000px) {
+    .home-steps-grid, .home-benefits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+    .home-steps-grid, .home-benefits-grid { grid-template-columns: 1fr; gap: 18px; }
+}
+
+/* Semantic icon colors, with brighter variants for dark backgrounds. */
+.home-benefits-grid [data-lucide="badge-check"] { --benefit-icon-color: #16803d; }
+.home-benefits-grid [data-lucide="eye-off"] { --benefit-icon-color: #2563eb; }
+.home-benefits-grid [data-lucide="star"] { --benefit-icon-color: #eab308; }
+.home-benefits-grid [data-lucide="sliders-horizontal"] { --benefit-icon-color: #087f8c; }
+.home-benefits-grid [data-lucide="sparkles"] { --benefit-icon-color: #9333ea; }
+.home-benefits-grid [data-lucide="users-round"] { --benefit-icon-color: #c45b12; }
+.home-benefits-grid [data-lucide="heart"] { --benefit-icon-color: #db2777; }
+.home-benefits-grid [data-lucide="shield-check"] { --benefit-icon-color: #0d9488; }
+.home-benefits-grid [data-lucide="headset"] { --benefit-icon-color: #4f46e5; }
+
+[data-theme="dark"] .home-benefits-grid [data-lucide="badge-check"] { --benefit-icon-color: #4ade80; }
+[data-theme="dark"] .home-benefits-grid [data-lucide="eye-off"] { --benefit-icon-color: #60a5fa; }
+[data-theme="dark"] .home-benefits-grid [data-lucide="star"] { --benefit-icon-color: #facc15; }
+[data-theme="dark"] .home-benefits-grid [data-lucide="sliders-horizontal"] { --benefit-icon-color: #22d3ee; }
+[data-theme="dark"] .home-benefits-grid [data-lucide="sparkles"] { --benefit-icon-color: #c084fc; }
+[data-theme="dark"] .home-benefits-grid [data-lucide="users-round"] { --benefit-icon-color: #fb923c; }
+[data-theme="dark"] .home-benefits-grid [data-lucide="heart"] { --benefit-icon-color: #f472b6; }
+[data-theme="dark"] .home-benefits-grid [data-lucide="shield-check"] { --benefit-icon-color: #2dd4bf; }
+[data-theme="dark"] .home-benefits-grid [data-lucide="headset"] { --benefit-icon-color: #a5b4fc; }
+
+/* Colors for each step, including readable dark-mode variants. */
+.how-step-icon--create { --step-icon-color: #2563eb; }
+[data-theme="dark"] .how-step-icon--create { --step-icon-color: #60a5fa; }
+.how-step-icon--activate { --step-icon-color: #16803d; }
+[data-theme="dark"] .how-step-icon--activate { --step-icon-color: #4ade80; }
+.how-step-icon--discover { --step-icon-color: #9333ea; }
+[data-theme="dark"] .how-step-icon--discover { --step-icon-color: #c084fc; }
+.how-step-icon--interest { --step-icon-color: #db2777; }
+[data-theme="dark"] .how-step-icon--interest { --step-icon-color: #f472b6; }
+
+/* Connect the steps in reading order, with room for each arrow. */
+.home-steps-grid { gap: 36px; }
+.home-steps-grid > div { position: relative; }
+.how-flow-arrow {
+    position: absolute;
+    top: 50%;
+    right: -33px;
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    transform: translateY(-50%);
+    color: var(--brand);
+    pointer-events: none;
+}
+.how-flow-arrow svg { width: 26px; height: 26px; overflow: visible; }
+@media (max-width: 1000px) {
+    .home-steps-grid { grid-template-columns: 1fr; gap: 40px; max-width: 580px; margin-inline: auto; }
+    .how-flow-arrow {
+        top: auto;
+        right: auto;
+        bottom: -35px;
+        left: 50%;
+        transform: translateX(-50%) rotate(90deg);
+    }
+}
+
+.home-how .how-subtitle,
+.matches .members-subtitle {
+    width: fit-content;
+    max-width: 100%;
+    margin: 10px auto 16px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--brand) 9%, var(--surface));
+    color: var(--brand);
+    font-size: 10px;
+    line-height: 1.5;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.home-how .ornament,
+.stories .ornament,
+.matches .ornament { align-items: center; gap: 14px; }
+.home-how .ornament::before,
+.home-how .ornament::after,
+.matches .ornament::before,
+.stories .ornament::before,
+.stories .ornament::after,
+.matches .ornament::after {
+    content: '';
+    width: clamp(60px, 18vw, 120px);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--brand));
+}
+.home-how .ornament::after,
+.stories .ornament::after,
+.matches .ornament::after { background: linear-gradient(90deg, var(--brand), transparent); }
+.home-how .ornament svg,
+.stories .ornament svg,
+.matches .ornament svg { width: 20px; height: 20px; flex: 0 0 20px; }

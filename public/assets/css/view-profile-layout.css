@@ -1,0 +1,82 @@
+/* Scoped to viewed profiles. */
+.profile-view-page { --pv-accent: var(--site-primary, #b92c3d); --pv-tint: color-mix(in srgb, var(--pv-accent) 7%, var(--color-surface)); color: var(--color-text); }
+.profile-view-page .pv-introduction { padding-bottom: 0; }
+.profile-view-page .mp-heading { margin-bottom: 32px; }
+.profile-view-page .pd-hero { width: calc(100% - 32px); max-width: 1192px; margin: 0 auto; border: 1px solid var(--color-border); border-radius: 24px; overflow: hidden; }
+.profile-view-page .pd-hero-carousel { background: var(--pv-tint); }
+.profile-view-page .pd-hero-age { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+.profile-view-page .pd-main { max-width: 1240px; padding: 32px 24px 60px; }
+.profile-view-page .pd-layout { grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; }
+.profile-view-page .pd-details-col { min-width: 0; }
+.profile-view-page .pd-section, .profile-view-page .pd-action-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 20px; box-shadow: 0 5px 20px rgba(25,15,25,.025); }
+.profile-view-page .pd-section:hover { box-shadow: 0 8px 24px color-mix(in srgb, var(--pv-accent) 6%, transparent); }
+.profile-view-page .pd-section { margin-bottom: 20px; }
+.profile-view-page .pd-section-header { padding: 22px 24px; border-color: var(--color-border); }
+.profile-view-page .pd-section-icon { width: 44px; height: 44px; border-radius: 13px; color: var(--pv-accent); background: var(--pv-tint); }
+.profile-view-page .pd-section-title { font-size: 18px; }
+.profile-view-page .pd-section-body { padding: 24px; }
+.profile-view-page .pd-info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.profile-view-page .pd-info-row { min-width: 0; gap: 8px; }
+.profile-view-page .pd-info-label { display: flex; align-items: start; gap: 7px; font-size: 11px; letter-spacing: .3px; text-transform: none; font-weight: 600; }
+.profile-view-page .pd-info-label svg { width: 15px; height: 15px; flex-shrink: 0; color: var(--pv-accent); }
+.profile-view-page .pd-info-value { color: var(--color-text); font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
+.profile-view-page .pd-contact-row > div { min-width: 0; }
+.profile-view-page .pd-contact-row .pd-info-value { margin-top: 8px; }
+.profile-view-page .pd-action-card { padding: 24px; }
+.profile-view-page .pd-thumb-placeholder { background: var(--pv-tint); }
+.profile-view-page .pd-lifestyle-chip { border: 1px solid var(--color-border); background: var(--pv-tint); border-radius: 12px; }
+.profile-view-page .pd-btn-unlock { background: var(--pv-accent); }
+.profile-view-page .pd-btn-unlock:hover { background: color-mix(in srgb, var(--pv-accent) 85%, #000); }
+.profile-view-page .pd-upgrade-card { background: var(--pv-tint); color: var(--color-text); border: 1px solid var(--color-border); }
+.profile-view-page .pd-upgrade-card p { color: var(--color-text-muted); }
+.profile-view-page .pd-upgrade-icon { color: var(--pv-accent); background: var(--color-surface); }
+.profile-view-page .pd-btn-upgrade { background: var(--pv-accent); color: #fff; border-radius: 10px; }
+.profile-view-page .pd-btn-upgrade:hover { background: color-mix(in srgb, var(--pv-accent) 85%, #000); color: #fff; }
+.profile-view-page :is(a, button):focus-visible { outline: 3px solid var(--pv-accent); outline-offset: 3px; }
+@media (max-width: 1023px) { .profile-view-page .pd-layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+ .profile-view-page .pd-main { padding: 24px 12px 48px; }
+ .profile-view-page .pd-hero { width: calc(100% - 24px); border-radius: 20px; }
+ .profile-view-page .pd-section-header, .profile-view-page .pd-section-body, .profile-view-page .pd-action-card { padding: 20px; }
+ .profile-view-page .pd-info-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Basic details: introduction followed by readable icon-led facts. */
+.profile-view-page .pd-basic-intro { display: flex; align-items: start; gap: 14px; padding: 20px; margin-bottom: 24px; background: var(--pv-tint); border: 1px solid var(--color-border); border-radius: 14px; }
+.profile-view-page .pd-basic-intro-icon, .profile-view-page .pd-basic-item-icon { display: grid; place-items: center; flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px; color: var(--pv-accent); background: var(--pv-tint); }
+.profile-view-page .pd-basic-intro-icon { background: var(--color-surface); }
+.profile-view-page .pd-basic-intro-icon svg, .profile-view-page .pd-basic-item-icon svg { width: 18px; height: 18px; }
+.profile-view-page .pd-basic-intro > div { min-width: 0; }
+.profile-view-page .pd-basic-intro h3 { font-size: 14px; font-weight: 700; margin: 0 0 8px; }
+.profile-view-page .pd-basic-intro p { margin: 0; font-size: 14px; line-height: 1.8; color: var(--color-text-muted); white-space: pre-line; overflow-wrap: anywhere; }
+.profile-view-page .pd-basic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.profile-view-page .pd-basic-item { display: flex; align-items: start; gap: 12px; padding: 16px; border: 1px solid var(--color-border); border-radius: 12px; }
+.profile-view-page .pd-basic-item > div { min-width: 0; }
+.profile-view-page .pd-basic-item dt { margin: 0 0 5px; color: var(--color-text-muted); font-size: 11px; font-weight: 500; }
+.profile-view-page .pd-basic-item dd { margin: 0; color: var(--color-text); font-size: 13px; font-weight: 650; line-height: 1.6; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+ .profile-view-page .pd-basic-grid { grid-template-columns: minmax(0, 1fr); }
+ .profile-view-page .pd-basic-intro { padding: 16px; }
+}
+
+/* Field tiles share the Lifestyle section's icon, label and value layout. */
+.profile-view-page .pd-info-grid, .profile-view-page .pd-lifestyle-grid, .profile-view-page .pd-basic-grid { gap: 14px; }
+.profile-view-page .pd-field-card, .profile-view-page .pd-lifestyle-chip, .profile-view-page .pd-basic-item {
+ display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 14px;
+ padding: 16px; border: 1px solid var(--color-border); border-radius: 12px; background: var(--pv-tint); min-width: 0;
+}
+.profile-view-page .pd-field-card > svg, .profile-view-page .pd-lifestyle-chip > svg {
+ width: 18px; height: 18px; flex-shrink: 0; color: var(--pv-accent);
+}
+.profile-view-page .pd-field-content, .profile-view-page .pd-lifestyle-chip > div { min-width: 0; flex: 1; }
+.profile-view-page .pd-field-card .pd-info-label, .profile-view-page .pd-lc-label, .profile-view-page .pd-basic-item dt {
+ display: block; margin: 0 0 5px; font-size: 11px; font-weight: 600; line-height: 1.5;
+ letter-spacing: .3px; text-transform: none; color: var(--color-text-muted);
+}
+.profile-view-page .pd-field-card .pd-info-value, .profile-view-page .pd-lc-value, .profile-view-page .pd-basic-item dd {
+ display: block; margin: 0; font-size: 14px; font-weight: 600; line-height: 1.7; color: var(--color-text); overflow-wrap: anywhere;
+}
+.profile-view-page .pd-field-card .pd-info-value.pd-locked { color: var(--color-text-muted); }
+.profile-view-page .pd-basic-item-icon { width: 18px; height: 18px; background: transparent; border-radius: 0; }
+.profile-view-page #sec-about .pd-about-text { padding: 16px; margin: 0; background: var(--pv-tint); border: 1px solid var(--color-border); border-radius: 12px; }
+@media (max-width: 640px) { .profile-view-page .pd-lifestyle-grid { grid-template-columns: minmax(0, 1fr); } }
