@@ -42,7 +42,12 @@ try {
 	}
 
 	$db = DB::connection('site');
-	$row = (array) $db->table('members')->where('id', (int) $sid)->first();
+	// Same visibility rules as ProfileShareController: active, not hidden, approved photo only.
+	$row = (array) $db->table('members')
+		->where('id', (int) $sid)
+		->where('active', 'Yes')
+		->where(fn ($query) => $query->whereNull('profile_hide')->orWhereRaw('LOWER(profile_hide) != ?', ['yes']))
+		->first();
 	if (! $row) {
 		http_response_code(404);
 		exit('Member not found.');
@@ -51,7 +56,8 @@ try {
 	$row['partner_height_from_label'] = $heightLabel($row['partner_height_from']);
 	$row['partner_height_to_label'] = $heightLabel($row['partner_height_to']);
 
-	$photoUrl = $row['photo']
+	$photoUrl = ! empty($row['photo'])
+		&& ($row['photo_approved'] === 'Yes' || trim((string) $row['photo_approved']) === '')
 		? ProfilePhotoUrl::get($row['photo'])
 		: asset('images/profile_photos/' . ($row['gender'] === 'Male' ? 'boy.jpg' : 'girl.jpg'));
 } catch (Throwable $exception) {
