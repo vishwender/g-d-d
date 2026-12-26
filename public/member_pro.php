@@ -42,10 +42,9 @@ try {
 	}
 
 	$db = DB::connection('site');
-	// Same visibility rules as ProfileShareController: active, not hidden, approved photo only.
+	// Any member can be shared whatever their active status, unless hidden. Approved photo only.
 	$row = (array) $db->table('members')
 		->where('id', (int) $sid)
-		->where('active', 'Yes')
 		->where(fn ($query) => $query->whereNull('profile_hide')->orWhereRaw('LOWER(profile_hide) != ?', ['yes']))
 		->first();
 	if (! $row) {
