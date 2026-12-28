@@ -48,7 +48,7 @@ $contactAddress = $siteKey === 'himrishtey.com'
             @endif
             <div class="contact-hours">
                 <i data-lucide="clock-3" width="19" height="19" aria-hidden="true"></i>
-                <div><strong>Support hours</strong><span>Monday–Saturday, 9:30 AM–6:00 PM</span></div>
+                <div><strong>Support hours</strong><span>Monday–Saturday, 9:00 AM–6:00 PM</span></div>
             </div>
         </aside>
 
