@@ -64,7 +64,7 @@
             <div class="pc-avatar-ring" style="--progress: {{ $completion }}%;">
 
                 <img
-                    src="{{ !empty($member?->photo) ? \App\Website\Services\ProfilePhotoUrl::get($member->photo) : asset('images/profile_photos/boy.jpg') }}"
+                    src="{{ !empty($member?->photo) ? \App\Website\Services\ProfilePhotoUrl::get($member->photo) : asset('images/profile_photos/' . (strtolower(trim((string) $member?->gender)) === 'female' ? 'girl.jpg' : 'boy.jpg')) }}"
                     alt="{{ $member->full_name }}"
                     class="pc-avatar">
 
@@ -195,7 +195,7 @@
                 <div class="pc-avatar-ring pc-avatar-ring-complete">
 
                     <img
-                        src="{{ !empty($member?->photo) ? \App\Website\Services\ProfilePhotoUrl::get($member->photo) : asset('images/profile_photos/boy.jpg') }}"
+                        src="{{ !empty($member?->photo) ? \App\Website\Services\ProfilePhotoUrl::get($member->photo) : asset('images/profile_photos/' . (strtolower(trim((string) $member?->gender)) === 'female' ? 'girl.jpg' : 'boy.jpg')) }}"
                         alt="{{ $member->full_name }}"
                         class="pc-avatar">
 
