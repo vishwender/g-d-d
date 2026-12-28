@@ -6,165 +6,158 @@
 @push('head')
 <style>
 
-/* Scoped styles: designed to avoid changing the existing Laravel website header/footer */
+/* Scoped to #hr-pricing. Colours come from the site theme (--brand, --deep, --gold and the
+   surface/text variables), so the page follows each site's brand and the dark theme. */
 #hr-pricing{
-  --hr-red:#b72f49;--hr-red-dark:#98243b;--hr-ink:#211a20;--hr-muted:#716b70;
-  --hr-line:#eee7e8;--hr-soft:#f8f5f4;--hr-gold:#c99b42;--hr-green:#27856a;
-  color:var(--hr-ink);background:#fff;font-family:"Inter",Arial,sans-serif;line-height:1.65;overflow:hidden
+  --pr-accent:var(--brand);
+  --pr-soft:color-mix(in srgb,var(--brand) 9%,var(--surface));
+  --pr-line:var(--border);
+  --pr-gold:var(--gold);
+  --pr-green:#27856a;
+  color:var(--text);background:var(--page);font-family:var(--font-body,"Inter",sans-serif);line-height:1.65;overflow:hidden
+}
+html[data-theme="dark"] #hr-pricing{
+  /* The brand colour is too dark to read as text on dark surfaces. */
+  --pr-accent:color-mix(in srgb,var(--brand) 45%,#ffffff);
+  --pr-soft:color-mix(in srgb,var(--brand) 22%,var(--surface));
+  --pr-green:#6fcf9f;
 }
 #hr-pricing *{box-sizing:border-box}
 #hr-pricing a{text-decoration:none;color:inherit}
+#hr-pricing svg{flex-shrink:0}
 #hr-pricing .container{width:min(1160px,calc(100% - 40px));margin:0 auto}
 #hr-pricing .section{padding:76px 0}
-#hr-pricing .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--hr-red);font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
-#hr-pricing .eyebrow:before{display:none;content:none}
-#hr-pricing h1,#hr-pricing h2,#hr-pricing h3,#hr-pricing p{margin-top:0}
-#hr-pricing h1{font-size:clamp(36px,5vw,58px);font-weight:800;line-height:1.08;letter-spacing:-.045em;margin:17px 0}
-#hr-pricing h1 span{color:var(--hr-red)}
-#hr-pricing h2{font-size:31px;font-weight:700;line-height:1.25;letter-spacing:-.025em;margin:12px 0}
-#hr-pricing h3{font-size:18px;font-weight:700;letter-spacing:-.02em}
-#hr-pricing .lead{max-width:650px;color:var(--hr-muted);font-size:14px;line-height:1.8;margin:18px 0 25px}
-#hr-pricing .section-head{text-align:center;max-width:700px;margin:0 auto 38px}
-#hr-pricing .section-head p{color:var(--hr-muted);font-size:14px;margin:10px auto 0}
-#hr-pricing .hero{padding:82px 0 72px;background:radial-gradient(ellipse at 88% 12%,rgba(183,47,73,.08),transparent 34%),radial-gradient(ellipse at 8% 90%,rgba(201,155,66,.09),transparent 30%),linear-gradient(115deg,#fbf9f8,#fff 58%,#f8f4f2)}
-#hr-pricing .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:42px;align-items:center}
+#hr-pricing .section.alt{background:var(--surface-soft)}
+#hr-pricing .eyebrow{display:inline-flex;align-items:center;padding:.45rem .9rem;border-radius:var(--radius-full);background:var(--pr-soft);color:var(--pr-accent);font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+#hr-pricing h1,#hr-pricing h2,#hr-pricing h3,#hr-pricing p{margin-top:0;color:inherit}
+#hr-pricing h1,#hr-pricing h2{overflow-wrap:normal;word-break:normal;hyphens:manual}
+#hr-pricing h1{max-width:none;font-size:clamp(34px,4.6vw,56px);font-weight:800;line-height:1.08;letter-spacing:-.04em;margin:18px 0 0;color:var(--text)}
+#hr-pricing h1 span{color:var(--pr-accent)}
+#hr-pricing h2{font-size:clamp(26px,3vw,32px);font-weight:700;line-height:1.25;letter-spacing:-.025em;margin:14px 0 0;color:var(--text)}
+#hr-pricing h3{font-size:18px;font-weight:700;letter-spacing:-.02em;color:var(--text)}
+#hr-pricing .lead{max-width:560px;color:var(--muted);font-size:15px;line-height:1.75;margin:18px 0 26px}
+#hr-pricing .section-head{text-align:center;max-width:700px;margin:0 auto 40px}
+#hr-pricing .section-head p{color:var(--muted);font-size:15px;margin:12px auto 0}
+
+/* Hero (not called .hero: the home page's global .hero rules would apply) */
+#hr-pricing .pr-hero{padding:84px 0 76px;background:radial-gradient(ellipse at 88% 12%,color-mix(in srgb,var(--brand) 10%,transparent),transparent 40%),radial-gradient(ellipse at 6% 92%,color-mix(in srgb,var(--gold) 12%,transparent),transparent 36%),var(--page)}
+#hr-pricing .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
 #hr-pricing .actions{display:flex;flex-wrap:wrap;gap:12px}
-#hr-pricing .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:50px;font-size:14px;font-weight:700;border:1px solid transparent;transition:background .2s,transform .2s,box-shadow .2s}
+#hr-pricing .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:var(--radius-full);font-size:14px;font-weight:700;border:1px solid transparent;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
 #hr-pricing .btn:hover{transform:translateY(-2px)}
-#hr-pricing .btn-primary{background:var(--hr-red);color:#fff;box-shadow:0 8px 20px rgba(183,47,73,.18)}
-#hr-pricing .btn-primary:hover{background:var(--hr-red-dark)}
-#hr-pricing .btn-outline{border-color:#dfb0b9;background:#fff;color:var(--hr-red)}
-#hr-pricing .trust{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:24px;color:#746c71;font-size:12px}
-#hr-pricing .trust span:before{content:"";display:inline-block;width:6px;height:6px;margin:0 8px 1px 0;background:var(--hr-green);border-radius:50%}
+#hr-pricing .btn-primary{background:var(--brand);color:#fff;box-shadow:0 10px 22px color-mix(in srgb,var(--brand) 24%,transparent)}
+#hr-pricing .btn-primary:hover{background:color-mix(in srgb,var(--brand) 82%,#000)}
+#hr-pricing .btn-outline{border-color:color-mix(in srgb,var(--brand) 35%,var(--border));background:var(--surface);color:var(--pr-accent)}
+#hr-pricing .btn-outline:hover{border-color:var(--pr-accent);background:var(--pr-soft)}
+#hr-pricing .trust{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:26px;color:var(--muted);font-size:13px}
+#hr-pricing .trust span{display:inline-flex;align-items:center;gap:8px}
+#hr-pricing .trust span:before{content:"";width:6px;height:6px;background:var(--pr-green);border-radius:50%}
 
-#hr-pricing .trust-card{width:min(370px,100%);padding:27px 28px;border:1px solid #fff;border-radius:23px;background:rgba(255,255,255,.92);box-shadow:0 24px 65px rgba(48,27,34,.10);transform:rotate(.5deg)}
-#hr-pricing .trust-card .visual-icon{margin-bottom:18px}
-#hr-pricing .trust-card h3{font-size:23px;line-height:1.25;letter-spacing:-.035em;margin:0 0 22px;color:var(--hr-ink)}
-#hr-pricing .trust-points{display:grid;gap:15px;margin:0;padding:0;list-style:none}
-#hr-pricing .trust-points li{display:flex;align-items:center;gap:11px;color:#514a4f;font-size:13px;font-weight:650;line-height:1.45}
-#hr-pricing .trust-check{flex:0 0 23px;width:23px;height:23px;display:grid;place-items:center;border-radius:50%;background:#f9e9ec;color:var(--hr-red);font-size:14px;font-weight:900}
-#hr-pricing .help-strip{padding:31px 0 35px;background:#fff;border-top:1px solid #f4eeee;border-bottom:1px solid #f4eeee}
-#hr-pricing .help-inner{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
-#hr-pricing .help-inner h2{font-size:21px;line-height:1.3;margin:0;color:var(--hr-ink);letter-spacing:-.025em}
-#hr-pricing .help-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px}
-#hr-pricing .help-link{display:inline-flex;align-items:center;gap:9px;min-height:38px;padding:7px 14px;border:1px solid #d8d8d8;border-radius:999px;background:#fff;color:#4e4a4d;font-size:13px;font-weight:600;line-height:1;text-decoration:none;transition:border-color .2s,color .2s,background .2s}
-#hr-pricing .help-link:hover{border-color:#b72f49;color:#98243b;background:#fffafb}
-#hr-pricing .help-link svg{width:16px;height:16px;flex:0 0 16px;stroke:#27856a;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#hr-pricing .help-note{font-size:11px;color:#8b8287;margin:0}
+#hr-pricing .hero-visual{display:grid;place-items:center}
+#hr-pricing .trust-card{width:min(380px,100%);padding:28px;border:1px solid var(--pr-line);border-radius:var(--radius-xl);background:var(--surface);box-shadow:var(--shadow)}
+#hr-pricing .icon-tile{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:var(--pr-soft);color:var(--pr-accent)}
+#hr-pricing .icon-tile svg{width:22px;height:22px}
+#hr-pricing .trust-card .icon-tile{margin-bottom:18px}
+#hr-pricing .trust-card h3{font-size:22px;line-height:1.3;letter-spacing:-.03em;margin:0 0 20px}
+#hr-pricing .trust-points{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+#hr-pricing .trust-points li{display:flex;align-items:center;gap:12px;color:var(--text);font-size:14px;font-weight:600;line-height:1.45}
+#hr-pricing .tick{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:var(--pr-soft);color:var(--pr-accent)}
+#hr-pricing .tick svg{width:14px;height:14px;stroke-width:3}
 
-#hr-pricing .hero-visual{min-height:280px;display:grid;place-items:center;position:relative}
-#hr-pricing .visual-card{width:min(330px,100%);padding:28px;border:1px solid #fff;border-radius:23px;background:rgba(255,255,255,.88);box-shadow:0 24px 65px rgba(48,27,34,.10);transform:rotate(1.5deg)}
-#hr-pricing .visual-icon{width:50px;height:50px;display:grid;place-items:center;border-radius:16px;background:#f9e9ec;color:var(--hr-red);font-size:27px;margin-bottom:20px}
-#hr-pricing .visual-card h3{font-size:24px;margin-bottom:6px}
-#hr-pricing .visual-card p{font-size:13px;color:var(--hr-muted);margin:0}
-#hr-pricing .visual-stamp{position:absolute;right:2%;bottom:3%;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 23px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:linear-gradient(135deg,#c13a55 0%,#ad2945 100%);color:#fff;font-size:13px;font-weight:750;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 12px 26px rgba(183,47,73,.25),inset 0 1px 0 rgba(255,255,255,.16);transform:none;transition:transform .2s ease,box-shadow .2s ease}
-#hr-pricing .visual-stamp:hover{transform:translateY(-2px);box-shadow:0 15px 30px rgba(183,47,73,.3),inset 0 1px 0 rgba(255,255,255,.16)}
-
-#hr-pricing .journey-card{width:min(370px,100%);padding:24px 25px;transform:rotate(1deg)}
-#hr-pricing .journey-card .visual-icon{margin-bottom:13px}
-#hr-pricing .journey-card h3{font-size:20px;line-height:1.35;margin-bottom:16px}
-#hr-pricing .journey-steps{list-style:none;padding:0;margin:0;display:grid;gap:11px}
-#hr-pricing .journey-steps li{display:flex;align-items:center;gap:11px;font-size:12px;line-height:1.4;color:#514950}
-#hr-pricing .journey-steps li span{flex:0 0 25px;width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:#f8edef;color:var(--hr-red);font-size:11px;font-weight:800}
-#hr-pricing .journey-steps li strong{font-weight:650}
-
-#hr-pricing .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px;align-items:stretch}
-#hr-pricing .plan{position:relative;display:flex;flex-direction:column;padding:24px 23px 21px;border:1px solid var(--hr-line);border-radius:17px;background:#fff;box-shadow:0 8px 28px rgba(36,22,28,.045);transition:transform .22s,box-shadow .22s,border-color .22s}
-#hr-pricing .plan:hover{transform:translateY(-4px);border-color:#e5c0c8;box-shadow:0 17px 38px rgba(36,22,28,.09)}
-#hr-pricing .plan.popular{border:1.5px solid var(--hr-gold);background:linear-gradient(180deg,#fffdf8,#fff 38%);box-shadow:0 12px 32px rgba(145,105,37,.12)}
-#hr-pricing .popular-tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:5px 13px;border-radius:30px;background:var(--hr-red);color:#fff;font-size:10px;font-weight:850;letter-spacing:.1em}
-#hr-pricing .plan-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}
-#hr-pricing .plan-icon{width:41px;height:41px;display:grid;place-items:center;border-radius:13px;background:#f8edef;color:var(--hr-red);font-size:20px}
-#hr-pricing .popular .plan-icon{background:#f8efd9;color:#a77b2b}
-#hr-pricing .plan-kicker{font-size:10px;color:#9a858b;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+/* Plans: centred rows, so a short last row sits in the middle */
+#hr-pricing .plans{--gap:20px;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gap)}
+#hr-pricing .plan{position:relative;flex:0 1 calc((100% - 2 * var(--gap)) / 3);display:flex;flex-direction:column;padding:26px 24px 22px;border:1px solid var(--pr-line);border-radius:var(--radius-lg);background:var(--surface);box-shadow:0 8px 26px color-mix(in srgb,var(--deep) 6%,transparent);transition:transform .22s,box-shadow .22s,border-color .22s}
+#hr-pricing .plan:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--brand) 40%,var(--border));box-shadow:var(--shadow)}
+#hr-pricing .plan-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:18px}
+#hr-pricing .plan-kicker{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.13em;text-transform:uppercase}
 #hr-pricing .plan h3{margin:0;font-size:19px}
+#hr-pricing .price{margin:8px 0 16px;color:var(--pr-accent);font-size:36px;line-height:1.1;font-weight:800;letter-spacing:-.04em}
+#hr-pricing .plan-desc{font-size:14px;line-height:1.65;color:var(--muted);margin:-6px 0 16px}
+#hr-pricing .plan-rule{height:1px;background:var(--pr-line);margin-bottom:16px}
+#hr-pricing .features{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:11px;flex:1}
+#hr-pricing .features li{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.5;color:var(--text)}
+#hr-pricing .check{width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--pr-green) 14%,var(--surface));color:var(--pr-green)}
+#hr-pricing .check svg{width:12px;height:12px;stroke-width:3}
+#hr-pricing .plan .btn{width:100%;font-size:13px}
+#hr-pricing .section-note{text-align:center;color:var(--muted);font-size:12px;margin:22px 0 0}
+#hr-pricing .section-note a,#hr-pricing .answer a{color:var(--pr-accent);text-decoration:underline;text-underline-offset:2px}
 
-#hr-pricing .price-block{margin:8px 0 4px}
-#hr-pricing .price-block .old-price{display:inline-block;margin-right:8px;color:#958a8f;font-size:14px;font-weight:500;text-decoration:line-through;text-decoration-thickness:1.5px}
-#hr-pricing .discount-badge{display:inline-block;padding:3px 8px;border-radius:20px;background:#eaf5ef;color:#247653;font-size:10px;font-weight:800;letter-spacing:.03em;vertical-align:2px}
-#hr-pricing .price-block .price{margin:5px 0 0;color:var(--hr-red);font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.05em}
-#hr-pricing .price{font-size:34px;line-height:1.15;font-weight:850;letter-spacing:-.05em;margin:9px 0 3px}
-#hr-pricing .validity{font-size:12px;color:var(--hr-muted);margin-bottom:15px}
-#hr-pricing .plan-desc{font-size:14px;line-height:1.65;color:#6f686d;min-height:63px;margin-bottom:15px}
-#hr-pricing .plan-rule{height:1px;background:var(--hr-line);margin-bottom:16px}
-#hr-pricing .features{list-style:none;padding:0;margin:0 0 21px;display:grid;gap:10px;flex:1}
-#hr-pricing .features li{display:flex;align-items:flex-start;gap:9px;font-size:14px;line-height:1.55;color:#514a4f}
-#hr-pricing .check{flex:0 0 17px;width:17px;height:17px;display:grid;place-items:center;border-radius:50%;background:#e9f5f0;color:var(--hr-green);font-size:11px;font-weight:900;margin-top:1px}
-#hr-pricing .plan .btn{width:100%;font-size:12px}
-#hr-pricing .plan-note{text-align:center;color:#948b90;font-size:10px;margin-top:10px}
-#hr-pricing .section-note{text-align:center;color:#8b8287;font-size:11px;margin:20px 0 0}
-#hr-pricing .gold-feature{padding:62px 0;background:var(--hr-soft)}
-#hr-pricing .gold-box{display:grid;grid-template-columns:1fr auto;align-items:center;gap:25px;padding:30px 34px;border:1px solid #ead9bd;border-radius:21px;background:#fff;box-shadow:0 12px 32px rgba(44,28,30,.045)}
-#hr-pricing .gold-label{color:#9b742c;font-size:10px;font-weight:850;letter-spacing:.14em}
-#hr-pricing .gold-box h2{font-size:28px;margin:8px 0}
-#hr-pricing .gold-box p{max-width:650px;color:var(--hr-muted);font-size:14px;margin:0}
-#hr-pricing .gold-price{text-align:right;white-space:nowrap}
-#hr-pricing .gold-price strong{display:block;font-size:34px;letter-spacing:-.05em}
-#hr-pricing .gold-price span{display:block;color:var(--hr-muted);font-size:12px;margin-bottom:13px}
-#hr-pricing .table-wrap{border:1px solid var(--hr-line);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 9px 28px rgba(35,22,27,.035)}
+/* Comparison table */
+#hr-pricing .table-wrap{border:1px solid var(--pr-line);border-radius:var(--radius-lg);overflow:hidden;background:var(--surface);box-shadow:0 8px 26px color-mix(in srgb,var(--deep) 5%,transparent)}
 #hr-pricing .table-scroll{overflow-x:auto}
-#hr-pricing table{width:100%;min-width:850px;border-collapse:collapse;text-align:center;font-size:13px}
-#hr-pricing th,#hr-pricing td{padding:15px 12px;border-bottom:1px solid #f0ebec}
-#hr-pricing thead th{background:#fbf7f6;color:#51464c;font-size:12px;font-weight:800}
-#hr-pricing thead th:first-child,#hr-pricing tbody td:first-child{text-align:left;padding-left:21px}
-#hr-pricing tbody td:first-child{min-width:250px;font-weight:650;color:#514950}
+#hr-pricing table{width:100%;min-width:850px;border-collapse:collapse;text-align:center;font-size:14px;color:var(--text)}
+#hr-pricing th,#hr-pricing td{padding:15px 12px;border-bottom:1px solid var(--pr-line)}
+#hr-pricing thead th{background:var(--surface-soft);color:var(--text);font-size:13px;font-weight:700}
+#hr-pricing thead th:first-child,#hr-pricing tbody td:first-child{text-align:left;padding-left:22px}
+#hr-pricing tbody td:first-child{min-width:240px;font-weight:600}
 #hr-pricing tbody tr:last-child td{border-bottom:0}
-#hr-pricing .gold-col{background:#fffaf0}
-#hr-pricing .yes{color:var(--hr-green);font-size:17px;font-weight:900}
-#hr-pricing .no{color:#c5bdc1;font-size:17px;font-weight:700}
-#hr-pricing .table-note{margin:11px 2px 0;color:#8b8287;font-size:11px}
-#hr-pricing .benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-#hr-pricing .benefit{padding:22px;border:1px solid var(--hr-line);border-radius:15px;background:#fff}
-#hr-pricing .benefit-icon{width:41px;height:41px;display:grid;place-items:center;border-radius:13px;background:#f9edef;color:var(--hr-red);font-size:19px;margin-bottom:13px}
+#hr-pricing .table-note{margin:12px 2px 0;color:var(--muted);font-size:12px}
+
+/* Help strip */
+#hr-pricing .help-strip{padding:36px 0;background:var(--surface);border-top:1px solid var(--pr-line);border-bottom:1px solid var(--pr-line)}
+#hr-pricing .help-inner{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+#hr-pricing .help-inner h2{font-size:21px;line-height:1.3;margin:0}
+#hr-pricing .help-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px}
+#hr-pricing .help-link{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 16px;border:1px solid var(--pr-line);border-radius:var(--radius-full);background:var(--surface);color:var(--text);font-size:13px;font-weight:600;line-height:1;transition:border-color .2s,color .2s,background .2s}
+#hr-pricing .help-link:hover{border-color:var(--pr-accent);color:var(--pr-accent);background:var(--pr-soft)}
+#hr-pricing .help-link svg{width:16px;height:16px;color:var(--pr-accent)}
+#hr-pricing .help-note{font-size:12px;color:var(--muted);margin:0}
+
+/* Benefits */
+#hr-pricing .benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+#hr-pricing .benefit{padding:24px;border:1px solid var(--pr-line);border-radius:var(--radius-lg);background:var(--surface)}
+#hr-pricing .benefit .icon-tile{margin-bottom:14px}
 #hr-pricing .benefit h3{font-size:16px;margin:0 0 6px}
-#hr-pricing .benefit p{font-size:13px;line-height:1.7;color:var(--hr-muted);margin:0}
-#hr-pricing .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-#hr-pricing .step{padding:22px;border:1px solid var(--hr-line);border-radius:15px;background:#fff}
-#hr-pricing .step-number{width:33px;height:33px;display:grid;place-items:center;border-radius:50%;background:#f8edef;color:var(--hr-red);font-size:12px;font-weight:850;margin-bottom:14px}
-#hr-pricing .step h3{font-size:15px;margin:0 0 6px}
-#hr-pricing .step p{font-size:12px;color:var(--hr-muted);margin:0}
-#hr-pricing .faq-section{background:#fbf8f7}
-#hr-pricing .faq{max-width:850px;margin:0 auto;border-top:1px solid #e9e1e2}
-#hr-pricing details{border-bottom:1px solid #e9e1e2}
-#hr-pricing summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:18px 4px;cursor:pointer;font-size:16px;font-weight:700}
+#hr-pricing .benefit p{font-size:14px;line-height:1.7;color:var(--muted);margin:0}
+
+/* FAQ */
+#hr-pricing .faq{max-width:850px;margin:0 auto;padding:8px 28px;border:1px solid var(--pr-line);border-radius:var(--radius-xl);background:var(--surface)}
+#hr-pricing details{border-bottom:1px solid var(--pr-line)}
+#hr-pricing details:last-child{border-bottom:0}
+#hr-pricing summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 0;cursor:pointer;font-size:16px;font-weight:600;color:var(--text)}
 #hr-pricing summary::-webkit-details-marker{display:none}
-#hr-pricing summary:after{content:"+";font-size:22px;font-weight:400;color:var(--hr-red)}
-#hr-pricing details[open] summary:after{content:"−"}
-#hr-pricing .answer{padding:0 38px 18px 4px;color:var(--hr-muted);font-size:14px;line-height:1.8}
-#hr-pricing .cta{padding:67px 0;background:linear-gradient(120deg,#a92540,#bd3c54);color:#fff;text-align:center}
-#hr-pricing .cta h2{max-width:720px;margin:12px auto;font-size:clamp(28px,4vw,42px)}
-#hr-pricing .cta p{max-width:650px;margin:0 auto 23px;color:rgba(255,255,255,.84);font-size:14px}
+#hr-pricing summary:after{content:"+";flex:0 0 32px;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--pr-soft);color:var(--pr-accent);font-size:20px;font-weight:400;line-height:1}
+#hr-pricing details[open] summary:after{content:"\2212"}
+#hr-pricing .answer{padding:0 48px 20px 0;color:var(--muted);font-size:15px;line-height:1.8}
+
+/* Call to action: same gradient as the site footer */
+#hr-pricing .cta{padding:72px 0;background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 88%,#000) 0%,var(--deep) 100%);color:#fff;text-align:center}
+#hr-pricing .cta .eyebrow{background:rgba(255,255,255,.12);color:#fff}
+#hr-pricing .cta h2{max-width:720px;margin:16px auto 12px;font-size:clamp(28px,4vw,42px);color:#fff}
+#hr-pricing .cta p{max-width:650px;margin:0 auto 26px;color:rgba(255,255,255,.82);font-size:15px}
 #hr-pricing .cta .actions{justify-content:center}
-#hr-pricing .cta .btn-primary{background:#fff;color:var(--hr-red);box-shadow:none}
-#hr-pricing .cta .btn-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
-#hr-pricing .foot{text-align:center;padding:17px;color:#8d858a;font-size:11px}
-@media(max-width:900px){#hr-pricing .hero-grid{grid-template-columns:1fr .7fr;gap:24px}#hr-pricing .plans{grid-template-columns:repeat(2,minmax(0,1fr))}#hr-pricing .benefits{grid-template-columns:repeat(2,1fr)}#hr-pricing .steps{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:640px){#hr-pricing .visual-stamp{right:3%;bottom:0;padding:11px 20px;min-height:44px;font-size:12px}#hr-pricing h1{font-size:36px;line-height:1.12}#hr-pricing h2{font-size:26px}#hr-pricing .container{width:calc(100% - 30px)}#hr-pricing .section{padding:52px 0}#hr-pricing .hero{padding:58px 0 48px}#hr-pricing .hero-grid{grid-template-columns:1fr}#hr-pricing .hero-visual{min-height:215px}#hr-pricing .visual-card{max-width:290px;padding:22px}#hr-pricing .journey-card{max-width:330px;padding:20px}#hr-pricing .journey-card h3{font-size:18px}#hr-pricing .journey-steps{gap:9px}#hr-pricing .journey-steps li{font-size:11px}#hr-pricing .plans,#hr-pricing .benefits,#hr-pricing .steps{grid-template-columns:1fr}#hr-pricing .plan-desc{min-height:0}#hr-pricing .gold-box{grid-template-columns:1fr;padding:24px}#hr-pricing .gold-price{text-align:left}#hr-pricing .actions .btn{width:100%}}
+#hr-pricing .cta .btn-primary{background:#fff;color:color-mix(in srgb,var(--brand) 88%,#000);box-shadow:none}
+#hr-pricing .cta .btn-primary:hover{background:rgba(255,255,255,.9)}
+#hr-pricing .cta .btn-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+#hr-pricing .cta .btn-outline:hover{background:rgba(255,255,255,.1);border-color:#fff}
 
-@media(max-width:640px){
-  #hr-pricing .table-scroll{margin:0 -2px;padding-bottom:5px;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
-  #hr-pricing table{min-width:850px;font-size:12px}
-  #hr-pricing th,#hr-pricing td{padding:13px 10px}
-  #hr-pricing tbody td:first-child{min-width:220px}
+@media(max-width:900px){
+  #hr-pricing .hero-grid{grid-template-columns:1fr;gap:36px}
+  #hr-pricing .hero-visual{justify-items:start}
+  #hr-pricing .plan{flex-basis:calc((100% - var(--gap)) / 2)}
+  #hr-pricing .benefits{grid-template-columns:repeat(2,1fr)}
 }
-
 @media(max-width:640px){
-  #hr-pricing .trust-card{max-width:340px;padding:23px 22px;transform:none}
-  #hr-pricing .trust-card h3{font-size:21px;margin-bottom:18px}
-  #hr-pricing .trust-points{gap:13px}
-  #hr-pricing .trust-points li{font-size:12px}
-  #hr-pricing .help-strip{padding:27px 0}
-  #hr-pricing .help-inner h2{font-size:19px}
-  #hr-pricing .help-links{gap:8px}
+  #hr-pricing h1{font-size:clamp(30px,9vw,36px);line-height:1.12}
+  #hr-pricing .container{width:calc(100% - 32px)}
+  #hr-pricing .section{padding:56px 0}
+  #hr-pricing .pr-hero{padding:56px 0 52px}
+  #hr-pricing .hero-visual{justify-items:stretch}
+  #hr-pricing .trust-card{width:100%;padding:24px 22px}
+  #hr-pricing .trust-card h3{font-size:20px}
+  #hr-pricing .plan{flex-basis:100%}
+  #hr-pricing .benefits{grid-template-columns:1fr}
+  #hr-pricing .actions .btn{width:100%}
+  #hr-pricing .table-scroll{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  #hr-pricing table{font-size:13px}
+  #hr-pricing th,#hr-pricing td{padding:13px 10px}
+  #hr-pricing tbody td:first-child{min-width:200px}
+  #hr-pricing .faq{padding:4px 18px}
+  #hr-pricing .answer{padding-right:0}
   #hr-pricing .help-link{font-size:12px;padding:8px 12px}
 }
 
-@media(prefers-reduced-motion:reduce){#hr-pricing *{transition:none!important}}
-
-#hr-pricing .btn-primary { color: #fff; }
-#hr-pricing .btn-outline { color: var(--hr-red); }
-#hr-pricing .cta .btn-primary { color: var(--hr-red); }
-#hr-pricing .cta .btn-outline { color: #fff; }
+@media(prefers-reduced-motion:reduce){#hr-pricing *{transition:none!important}#hr-pricing .btn:hover,#hr-pricing .plan:hover{transform:none}}
 
 </style>
 @endpush
@@ -175,7 +168,7 @@
     $supportDigits = preg_replace('/\D+/', '', $siteSupportPhone ?? '');
 @endphp
 <div id="hr-pricing">
-    <section class="hero" id="main-content">
+    <section class="pr-hero" id="main-content">
         <div class="container hero-grid">
             <div>
                 <span class="eyebrow">{{ $siteName }} Membership Plans</span>
@@ -189,12 +182,12 @@
             </div>
             <div class="hero-visual">
                 <div class="trust-card">
-                    <div class="visual-icon" aria-hidden="true">♡</div>
+                    <div class="icon-tile" aria-hidden="true"><i data-lucide="shield-check"></i></div>
                     <h3>Your Trust Matters at Every Step</h3>
                     <ul class="trust-points">
-                        <li><span class="trust-check" aria-hidden="true">✓</span><span>Secure Payment Process</span></li>
-                        <li><span class="trust-check" aria-hidden="true">✓</span><span>Transparent Membership Pricing</span></li>
-                        <li><span class="trust-check" aria-hidden="true">✓</span><span>Membership Assistance &amp; Support</span></li>
+                        <li><span class="tick" aria-hidden="true"><i data-lucide="check"></i></span><span>Secure Payment Process</span></li>
+                        <li><span class="tick" aria-hidden="true"><i data-lucide="check"></i></span><span>Transparent Membership Pricing</span></li>
+                        <li><span class="tick" aria-hidden="true"><i data-lucide="check"></i></span><span>Membership Assistance &amp; Support</span></li>
                     </ul>
                 </div>
             </div>
@@ -211,15 +204,14 @@
             <div class="plans">
                 @forelse ($pricings as $plan)
                     <article class="plan">
-                        <div class="plan-top"><span class="plan-icon" aria-hidden="true">♡</span><span class="plan-kicker">Membership</span></div>
+                        <div class="plan-top"><span class="icon-tile" aria-hidden="true"><i data-lucide="heart"></i></span><span class="plan-kicker">Membership</span></div>
                         <h3>{{ $plan->plan_name }}</h3>
-                        <div class="price-block"><div class="price">₹{{ number_format((float) $plan->final_cost, 0) }}</div></div>
-                        <div class="validity">{{ $plan->duration_days }} days membership</div>
+                        <div class="price">₹{{ number_format((float) $plan->final_cost, 0) }}</div>
                         @if ($plan->plan_description)<p class="plan-desc">{{ $plan->plan_description }}</p>@endif
                         <div class="plan-rule"></div>
                         <ul class="features">
-                            <li><span class="check" aria-hidden="true">✓</span>{{ $plan->duration_days }} days membership</li>
-                            <li><span class="check" aria-hidden="true">✓</span>{{ $plan->view_contact }} contact views</li>
+                            <li><span class="check" aria-hidden="true"><i data-lucide="check"></i></span>{{ $plan->duration_days }} days membership</li>
+                            <li><span class="check" aria-hidden="true"><i data-lucide="check"></i></span>{{ $plan->view_contact }} contact views</li>
                         </ul>
                         <a class="btn btn-outline" href="{{ $chooseUrl }}">{{ auth('member')->check() ? 'View membership plans' : 'Register to choose this plan' }}</a>
                     </article>
@@ -232,7 +224,7 @@
     </section>
 
     @if ($pricings->isNotEmpty())
-    <section class="section">
+    <section class="section alt">
         <div class="container">
             <div class="section-head"><span class="eyebrow">Side-by-side comparison</span><h2>Compare membership benefits</h2><p>See what is included in each plan before choosing the one that is right for you.</p></div>
             <div class="table-wrap"><div class="table-scroll" tabindex="0" aria-label="Membership comparison table. Scroll horizontally to see all plans.">
@@ -255,27 +247,27 @@
             <h2>Need any help in making payment?</h2>
             <div class="help-links">
                 @if ($supportDigits)
-                    <a class="help-link" href="https://wa.me/{{ $supportDigits }}" target="_blank" rel="noopener noreferrer">Chat with Us</a>
-                    <a class="help-link" href="tel:+{{ $supportDigits }}">{{ $siteSupportPhone }}</a>
+                    <a class="help-link" href="https://wa.me/{{ $supportDigits }}" target="_blank" rel="noopener noreferrer"><i data-lucide="message-circle" aria-hidden="true"></i>Chat with Us</a>
+                    <a class="help-link" href="tel:+{{ $supportDigits }}"><i data-lucide="phone" aria-hidden="true"></i>{{ $siteSupportPhone }}</a>
                 @endif
-                <a class="help-link" href="{{ route('contact-us') }}">Contact Support</a>
+                <a class="help-link" href="{{ route('contact-us') }}"><i data-lucide="headset" aria-hidden="true"></i>Contact Support</a>
             </div>
             <p class="help-note">For assistance with membership plans, payments and related queries.</p>
         </div>
     </section>
 
-    <section class="section" style="background:#fbf8f7">
+    <section class="section">
         <div class="container">
             <div class="section-head"><span class="eyebrow">The {{ $siteName }} difference</span><h2>More than just a matrimonial platform</h2><p>Thoughtful features and support options to make your search for a life partner more convenient.</p></div>
             <div class="benefits">
-                <article class="benefit"><div class="benefit-icon" aria-hidden="true">✓</div><h3>Profile Discovery</h3><p>Explore profiles and get to know potential matches.</p></article>
-                <article class="benefit"><div class="benefit-icon" aria-hidden="true">⌕</div><h3>Easy Profile Search</h3><p>Explore profiles using your preferences.</p></article>
-                <article class="benefit"><div class="benefit-icon" aria-hidden="true">♡</div><h3>Membership Support</h3><p>Contact our team for help with plans and payments.</p></article>
+                <article class="benefit"><div class="icon-tile" aria-hidden="true"><i data-lucide="users"></i></div><h3>Profile Discovery</h3><p>Explore profiles and get to know potential matches.</p></article>
+                <article class="benefit"><div class="icon-tile" aria-hidden="true"><i data-lucide="search"></i></div><h3>Easy Profile Search</h3><p>Explore profiles using your preferences.</p></article>
+                <article class="benefit"><div class="icon-tile" aria-hidden="true"><i data-lucide="heart-handshake"></i></div><h3>Membership Support</h3><p>Contact our team for help with plans and payments.</p></article>
             </div>
         </div>
     </section>
 
-    <section class="section faq-section" id="hr-faq">
+    <section class="section alt" id="hr-faq">
         <div class="container">
             <div class="section-head"><span class="eyebrow">Need a little clarity?</span><h2>Pricing FAQ</h2><p>Quick answers to common questions about {{ $siteName }} memberships.</p></div>
             <div class="faq">
@@ -286,7 +278,7 @@
         </div>
     </section>
     <section class="cta">
-        <div class="container"><span class="eyebrow" style="color:#ffe5e9">YOUR TRUSTED MATRIMONY PARTNER</span><h2>Ready to Find Your Perfect Match? Choose the Right Plan &amp; Begin Today</h2><p>Explore matrimonial profiles and find meaningful connections on {{ $siteName }}.</p><div class="actions"><a class="btn btn-primary" href="{{ $chooseUrl }}">{{ auth('member')->check() ? 'View Memberships' : 'Register Now' }}</a><a class="btn btn-outline" href="{{ route('contact-us') }}">Contact Us</a></div></div>
+        <div class="container"><span class="eyebrow">Your trusted matrimony partner</span><h2>Ready to Find Your Perfect Match? Choose the Right Plan &amp; Begin Today</h2><p>Explore matrimonial profiles and find meaningful connections on {{ $siteName }}.</p><div class="actions"><a class="btn btn-primary" href="{{ $chooseUrl }}">{{ auth('member')->check() ? 'View Memberships' : 'Register Now' }}</a><a class="btn btn-outline" href="{{ route('contact-us') }}">Contact Us</a></div></div>
     </section>
 </div>
 @endsection
