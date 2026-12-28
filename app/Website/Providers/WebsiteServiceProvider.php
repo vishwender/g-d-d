@@ -39,7 +39,12 @@ class WebsiteServiceProvider extends ServiceProvider
             $view->with('siteMetaDescription', ($site['meta_description'] ?? null) ?: 'Find genuine matrimonial profiles with '.$siteName.'. Discover brides, grooms, and trusted matchmaking services for your perfect life partner.');
             $view->with('siteTagline', $site['tagline'] ?? 'Connecting hearts across Himachal Pradesh & beyond.');
             $view->with('siteFooterText', $site['footer_text'] ?? 'Trusted matrimony services for families.');
-            $view->with('siteLogo', $site['logo'] ?? 'assets/images/himrishtey-logo.png');
+            $view->with('siteLogo', $siteLogo = $site['logo'] ?? 'assets/images/himrishtey-logo.png');
+            // A smaller .webp saved next to the logo, when there is one.
+            $siteLogoWebp = is_string($siteLogo) && str_starts_with($siteLogo, 'assets/images/')
+                ? preg_replace('/\.(png|jpe?g)$/i', '.webp', $siteLogo)
+                : null;
+            $view->with('siteLogoWebp', $siteLogoWebp !== $siteLogo && is_file(public_path($siteLogoWebp)) ? $siteLogoWebp : null);
             $view->with('siteAboutIntroTitle', $site['about_intro_title'] ?? 'A modern platform,');
             $view->with('siteAboutIntroTitleSecondary', $site['about_intro_title_secondary'] ?? 'grounded in family values.');
             $view->with('siteHeroBadge', $site['hero_badge'] ?? "Himachal Pradesh's Most Trusted Matrimony");

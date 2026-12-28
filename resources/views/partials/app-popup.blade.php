@@ -11,7 +11,12 @@
                  &times;
              </button>
 
-             <img class="app-download-popup__logo" src="{{ asset($siteLogo) }}" alt="{{ $siteName }} logo">
+             <picture>
+                 @if ($siteLogoWebp)
+                 <source type="image/webp" srcset="{{ asset($siteLogoWebp) }}">
+                 @endif
+                 <img class="app-download-popup__logo" src="{{ asset($siteLogo) }}" alt="{{ $siteName }} logo">
+             </picture>
 
              <div class="app-download-popup__icon">
                  <i data-lucide="heart"></i>

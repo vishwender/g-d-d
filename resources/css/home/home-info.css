@@ -6,11 +6,13 @@
 .home-info-background {
     background-color: var(--page);
     background-image: url('../../../public/assets/images/how-why-background.png');
+    background-image: image-set(url('../../../public/assets/images/how-why-background.webp') type('image/webp'), url('../../../public/assets/images/how-why-background.png') type('image/png'));
     background-size: cover;
     background-repeat: no-repeat;
 }
 [data-theme="dark"] .home-info-background {
     background-image: linear-gradient(rgba(18, 13, 16, .86), rgba(18, 13, 16, .86)), url('../../../public/assets/images/how-why-background.png');
+    background-image: linear-gradient(rgba(18, 13, 16, .86), rgba(18, 13, 16, .86)), image-set(url('../../../public/assets/images/how-why-background.webp') type('image/webp'), url('../../../public/assets/images/how-why-background.png') type('image/png'));
 }
 .home-info-section > .wrap { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
 .home-info-section h2 { font-size: clamp(26px, 3vw, 36px); }

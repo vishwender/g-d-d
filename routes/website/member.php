@@ -6,7 +6,6 @@ use App\Website\Http\Controllers\MembershipController;
 use App\Website\Http\Controllers\MyMemberController;
 use App\Website\Http\Controllers\PagesController;
 use App\Website\Http\Controllers\ProfileController;
-use App\Website\Http\Controllers\PushSubscriptionController;
 use App\Website\Http\Controllers\WalletController;
 use Illuminate\Support\Facades\Route;
 
@@ -64,8 +63,6 @@ Route::middleware('auth:member')->group(function () {
     Route::get('/membership/failed', function () {
         return view('dashboard.memberships.failed');
     })->name('membership.failed');
-    Route::post('/save-subscription', [PushSubscriptionController::class, 'store']);
-    Route::post('/send-notification', [PushSubscriptionController::class, 'sendBrowserNotification']);
     Route::post('/upload-photos', [HomeController::class, 'uploadPhotos'])->name('upload-photos');
     Route::delete('/gallery-photos/{photo}', [HomeController::class, 'deleteGalleryPhoto'])->name('gallery-photos.destroy');
     Route::post('/profile/photo', [HomeController::class, 'updatePhoto'])->name('profile.photo.update');

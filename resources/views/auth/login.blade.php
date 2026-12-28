@@ -9,11 +9,19 @@
     <!-- LEFT PANEL — Hero / Branding -->
     <div class="login-hero-panel" aria-hidden="true">
       <div class="login-hero-overlay"></div>
-      <img
-        src="{{ asset('assets/images/login-hero-himrishtey.png') }}"
-        alt=""
-        class="login-hero-bg"
-        loading="eager" />
+      {{-- login.css hides this panel at 900px and below, so those screens match no source and download only the 1x1 placeholder. --}}
+      <picture>
+        <source media="(min-width: 901px)" type="image/webp" srcset="{{ asset('assets/images/login-hero-himrishtey.webp') }}" />
+        <source media="(min-width: 901px)" srcset="{{ asset('assets/images/login-hero-himrishtey.png') }}" />
+        <img
+          src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+          alt=""
+          class="login-hero-bg"
+          width="1555"
+          height="1012"
+          fetchpriority="high"
+          decoding="async" />
+      </picture>
       <div class="login-hero-content">
         <div class="login-hero-badge">
           <i data-lucide="shield-check" width="14" height="14"></i>

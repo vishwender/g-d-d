@@ -11,9 +11,14 @@
                     class="public-logo footer-logo"
                     href="{{ route('welcome') }}"
                     aria-label="{{ $siteName }} home">
-                    <img
-                        src="{{ asset($siteLogo) }}"
-                        alt="{{ $siteName }}">
+                    <picture>
+                        @if ($siteLogoWebp)
+                        <source type="image/webp" srcset="{{ asset($siteLogoWebp) }}">
+                        @endif
+                        <img
+                            src="{{ asset($siteLogo) }}"
+                            alt="{{ $siteName }}">
+                    </picture>
                 </a>
 
                 <p>

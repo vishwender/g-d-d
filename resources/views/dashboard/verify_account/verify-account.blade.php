@@ -37,9 +37,12 @@
 
             <div class="wedding-art">
 
-                <img
-                    src="{{ asset('assets/images/verify-mobile-art.png') }}"
-                    alt="Wedding illustration">
+                <picture>
+                    <source type="image/webp" srcset="{{ asset('assets/images/verify-mobile-art.webp') }}">
+                    <img
+                        src="{{ asset('assets/images/verify-mobile-art.png') }}"
+                        alt="Wedding illustration">
+                </picture>
 
             </div>
 

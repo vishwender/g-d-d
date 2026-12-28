@@ -408,7 +408,10 @@
                  </div>
                  <div class="why-art" aria-hidden="true">
                      <span class="why-art-heart"><i data-lucide="heart"></i></span>
-                     <img src="{{ asset('assets/images/why-choose-couple-v2.png') }}" alt="" width="1024" height="1536" loading="lazy">
+                     <picture>
+                         <source type="image/webp" srcset="{{ asset('assets/images/why-choose-couple-v2.webp') }}">
+                         <img src="{{ asset('assets/images/why-choose-couple-v2.png') }}" alt="" width="1024" height="1536" loading="lazy">
+                     </picture>
                  </div>
                  <div class="home-benefits-grid">
                      <p><span class="why-benefit-icon why-benefit-icon--badge-check" aria-hidden="true"><i data-lucide="badge-check"></i></span><span class="why-benefit-copy"><b>Verified &amp; Genuine</b><small>Every profile is manually verified for authenticity.</small></span></p>
@@ -627,17 +630,23 @@
                  <div class="app-decoration app-decoration-two"></div>
 
                  <div class="phone-mockup phone-mockup-main">
-                     <img
-                         src="{{ asset('assets/images/app/profile-screen.png') }}"
-                         width="1013" height="1552" loading="lazy"
-                         alt="{{ $siteName }} app login screen">
+                     <picture>
+                         <source type="image/webp" srcset="{{ asset('assets/images/app/profile-screen.webp') }}">
+                         <img
+                             src="{{ asset('assets/images/app/profile-screen.png') }}"
+                             width="1013" height="1552" loading="lazy"
+                             alt="{{ $siteName }} app login screen">
+                     </picture>
                  </div>
 
                  <div class="phone-mockup phone-mockup-secondary">
-                     <img
-                         src="{{ asset('assets/images/app/matches-screen.png') }}"
-                         width="1013" height="1552" loading="lazy"
-                         alt="{{ $siteName }} app dashboard">
+                     <picture>
+                         <source type="image/webp" srcset="{{ asset('assets/images/app/matches-screen.webp') }}">
+                         <img
+                             src="{{ asset('assets/images/app/matches-screen.png') }}"
+                             width="1013" height="1552" loading="lazy"
+                             alt="{{ $siteName }} app dashboard">
+                     </picture>
                  </div>
 
              </div>
@@ -674,7 +683,7 @@
                                  src="{{ \App\Services\SuccessStoryPhoto::url($story->photo) }}"
                                  alt="{{ $story->groom_name }} and {{ $story->bride_name }}"
                                  loading="lazy"
-                                 onerror="this.onerror=null;this.src='{{ asset('uploads/success-stories/default-story.png') }}';">
+                                 onerror="this.onerror=null;this.src='{{ asset('uploads/success-stories/default-story.webp') }}';">
                          </span>
                          <div>
                              <b>{{ $story->groom_name }} &amp; {{ $story->bride_name }}</b>

@@ -50,5 +50,6 @@ Homestead.yaml
 /public/uploads/gallery/
 /public/uploads/success-stories/*
 !/public/uploads/success-stories/default-story.png
+!/public/uploads/success-stories/default-story.webp
 /photos/photo/
 /.well-known/

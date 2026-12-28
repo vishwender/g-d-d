@@ -3,11 +3,9 @@
 namespace App\Website\Http\Controllers;
 
 use App\Website\Http\Requests\ContactRequest;
-// use App\Website\Mail\ContactInquiry;
 use App\Website\Models\ContactMessage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-// use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
 
 class ContactController extends Controller
@@ -38,16 +36,6 @@ class ContactController extends Controller
         ]);
 
         // Email sending is disabled.
-        // app(\App\Website\Services\ContactConfirmationService::class)->send($message);
-
-        // $supportEmail = config('site.current.support_email') ?: config('mail.from.address');
-        // try {
-        //     Mail::to($supportEmail)->send(new ContactInquiry($message));
-        // } catch (\Throwable $exception) {
-        //     // The inquiry is already saved; a mail outage must not lose it or
-        //     // prompt the visitor to submit a duplicate.
-        //     report($exception);
-        // }
 
         return redirect()->route('contact-us')->with(
             'contact_success',

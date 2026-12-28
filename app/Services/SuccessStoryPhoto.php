@@ -36,7 +36,7 @@ class SuccessStoryPhoto
     public static function url(?string $photo, string $source = 'website'): string
     {
         if (! $photo) {
-            return asset('uploads/success-stories/default-story.png');
+            return asset('uploads/success-stories/default-story.webp');
         }
         $photo = basename($photo);
         if (static::isHimrishtey() && is_file(static::directory().'/'.$photo)) {

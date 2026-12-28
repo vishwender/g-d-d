@@ -45,7 +45,7 @@
 </section>
 
 <section class="about-story">
-  <div class="about-story-visual"><img src="{{ asset('assets/images/landing-hero-v2.png') }}" alt="A couple beginning their journey together"></div>
+  <div class="about-story-visual"><picture><source type="image/webp" srcset="{{ asset('assets/images/landing-hero-v2.webp') }}"><img src="{{ asset('assets/images/landing-hero-v2.png') }}" alt="A couple beginning their journey together"></picture></div>
   <div class="about-story-copy"><span class="editorial-kicker">Our promise</span>
     <h2>More than a match.<br><em>A meaningful beginning.</em></h2>
     <p>Technology can help people discover one another, but trust and compatibility build relationships. We balance useful search tools with human values, safety and space for every story to unfold naturally.</p>

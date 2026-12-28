@@ -15,12 +15,10 @@ use App\Website\Models\SentInterest;
 use App\Website\Models\Shortlist;
 use App\Website\Models\SuccessStory;
 use App\Website\Models\ViewedContact;
-use App\Website\Services\EmailService;
 use App\Website\Services\NimbusSmsService;
 use App\Website\Services\ProfilePhotoStorage;
 use App\Website\Services\ProfilePhotoUrl;
 use App\Services\ProfileContactUnlock;
-use App\Website\Services\PushNotificationService;
 use Auth;
 use Carbon\Carbon;
 use DB;
@@ -833,307 +831,42 @@ class HomeController extends Controller
 
     public function interest_box()
     {
-        $data['received_pending_interests'] = $this->received_pending_interest();
-        $data['received_accepted_interests'] = $this->received_accepted_interest();
-        $data['received_rejected_interests'] = $this->received_rejected_interest();
-        $data['sent_pending_interests'] = $this->sent_pending_interest();
-        $data['sent_accepted_interests'] = $this->sent_accepted_interest();
-        $data['sent_rejected_interests'] = $this->sent_rejected_interest();
+        $data['received_pending_interests'] = $this->interests('received', 0);
+        $data['received_accepted_interests'] = $this->interests('received', 1);
+        $data['received_rejected_interests'] = $this->interests('received', 2);
+        $data['sent_pending_interests'] = $this->interests('sent', 0);
+        $data['sent_accepted_interests'] = $this->interests('sent', 1);
+        $data['sent_rejected_interests'] = $this->interests('sent', 2);
 
         // dd($data['received_pending_interests']->first());
         return view('dashboard.interest.interest-box', compact('data'));
     }
 
-    public function received_pending_interest()
+    /**
+     * Interests this member has received or sent, with the given status
+     * (0 pending, 1 accepted, 2 rejected), formatted for the interest box.
+     */
+    private function interests(string $direction, int $status)
     {
         $user_id = Auth::guard('member')->user()->id;
+
+        // sent_interests.member_id sent the interest to sent_interests.profile_id.
+        [$otherMemberColumn, $ownColumn] = $direction === 'sent'
+            ? ['sent_interests.profile_id', 'sent_interests.member_id']
+            : ['sent_interests.member_id', 'sent_interests.profile_id'];
+
         $results = DB::connection('site')->table('members')
-            ->join('sent_interests', 'members.id', '=', 'sent_interests.member_id')
+            ->join('sent_interests', 'members.id', '=', $otherMemberColumn)
             ->select(
                 'members.*',
                 'sent_interests.member_id',
                 'sent_interests.created_at as interest_created_at',
                 DB::connection('site')->raw("DATE_FORMAT(members.birth_date_time, '%d-%m-%Y %I:%i:%S %p') as birthdatetime")
             )
-            ->where('sent_interests.profile_id', $user_id)
+            ->where($ownColumn, $user_id)
             ->where('members.profile_hide', '!=', 'yes')
             ->where('members.active', 'Yes')
-            ->where('sent_interests.status', 0)
-            ->orderBy('sent_interests.id', 'desc')
-            ->get();
-
-        foreach ($results as $key => $result) {
-            if (! empty($result->photo) && $result->photo_approved === 'Yes') {
-                $results[$key]->photo = ProfilePhotoUrl::get($result->photo);
-            } elseif ($result->gender === 'Male') {
-                $results[$key]->photo = '/images/profile_photos/boy.jpg';
-            } elseif ($result->gender === 'Female') {
-                $results[$key]->photo = '/images/profile_photos/girl.jpg';
-            }
-            if (! empty($result->birth_date_time)) {
-                $birthDate = Carbon::parse($result->birth_date_time);
-                $ageDiff = $birthDate->diff(Carbon::today());
-
-                $results[$key]->age_years = $ageDiff->y;
-                $results[$key]->age_months = $ageDiff->m;
-            } else {
-                $results[$key]->age_years = null;
-                $results[$key]->age_months = null;
-            }
-            if ($result->member_type === 'Verified') {
-                $results[$key]->member_type = 'https://himrishtey.com/img/verified.png';
-                $results[$key]->mem_type = 'Yes';
-            } else {
-                $results[$key]->member_type = 'normal';
-            }
-            if ($result->is_trusted === 'Trusted') {
-                $results[$key]->is_trusted = 'https://himrishtey.com/img/trusted.png';
-            }
-            if (! empty($result->interest_created_at)) {
-                $results[$key]->sentDate = Carbon::parse($result->interest_created_at)->diffForHumans();
-            } else {
-                $results[$key]->sentDate = '';
-            }
-        }
-
-        return $results;
-    }
-
-    public function received_accepted_interest()
-    {
-        $user_id = Auth::guard('member')->user()->id;
-        $results = DB::connection('site')->table('members')
-            ->join('sent_interests', 'members.id', '=', 'sent_interests.member_id')
-            ->select(
-                'members.*',
-                'sent_interests.member_id',
-                'sent_interests.created_at as interest_created_at',
-                DB::connection('site')->raw("DATE_FORMAT(members.birth_date_time, '%d-%m-%Y %I:%i:%S %p') as birthdatetime")
-            )
-            ->where('sent_interests.profile_id', $user_id)
-            ->where('members.profile_hide', '!=', 'yes')
-            ->where('members.active', 'Yes')
-            ->where('sent_interests.status', 1)
-            ->orderBy('sent_interests.id', 'desc')
-            ->get();
-
-        foreach ($results as $key => $result) {
-            if (! empty($result->photo) && $result->photo_approved === 'Yes') {
-                $results[$key]->photo = ProfilePhotoUrl::get($result->photo);
-            } elseif ($result->gender === 'Male') {
-                $results[$key]->photo = '/images/profile_photos/boy.jpg';
-            } elseif ($result->gender === 'Female') {
-                $results[$key]->photo = '/images/profile_photos/girl.jpg';
-            }
-            if (! empty($result->birth_date_time)) {
-                $birthDate = Carbon::parse($result->birth_date_time);
-                $ageDiff = $birthDate->diff(Carbon::today());
-
-                $results[$key]->age_years = $ageDiff->y;
-                $results[$key]->age_months = $ageDiff->m;
-            } else {
-                $results[$key]->age_years = null;
-                $results[$key]->age_months = null;
-            }
-            if ($result->member_type === 'Verified') {
-                $results[$key]->member_type = 'https://himrishtey.com/img/verified.png';
-                $results[$key]->mem_type = 'Yes';
-            } else {
-                $results[$key]->member_type = 'normal';
-            }
-            if ($result->is_trusted === 'Trusted') {
-                $results[$key]->is_trusted = 'https://himrishtey.com/img/trusted.png';
-            }
-            if (! empty($result->interest_created_at)) {
-                $results[$key]->sentDate = Carbon::parse($result->interest_created_at)->diffForHumans();
-            } else {
-                $results[$key]->sentDate = '';
-            }
-        }
-
-        return $results;
-    }
-
-    public function received_rejected_interest()
-    {
-        $user_id = Auth::guard('member')->user()->id;
-        $results = DB::connection('site')->table('members')
-            ->join('sent_interests', 'members.id', '=', 'sent_interests.member_id')
-            ->select(
-                'members.*',
-                'sent_interests.member_id',
-                'sent_interests.created_at as interest_created_at',
-                DB::connection('site')->raw("DATE_FORMAT(members.birth_date_time, '%d-%m-%Y %I:%i:%S %p') as birthdatetime")
-            )
-            ->where('sent_interests.profile_id', $user_id)
-            ->where('members.profile_hide', '!=', 'yes')
-            ->where('members.active', 'Yes')
-            ->where('sent_interests.status', 2) // ✅ rejected only
-            ->orderBy('sent_interests.id', 'desc')
-            ->get();
-
-        foreach ($results as $key => $result) {
-            if (! empty($result->photo) && $result->photo_approved === 'Yes') {
-                $results[$key]->photo = ProfilePhotoUrl::get($result->photo);
-            } elseif ($result->gender === 'Male') {
-                $results[$key]->photo = '/images/profile_photos/boy.jpg';
-            } elseif ($result->gender === 'Female') {
-                $results[$key]->photo = '/images/profile_photos/girl.jpg';
-            }
-            if (! empty($result->birth_date_time)) {
-                $birthDate = Carbon::parse($result->birth_date_time);
-                $ageDiff = $birthDate->diff(Carbon::today());
-
-                $results[$key]->age_years = $ageDiff->y;
-                $results[$key]->age_months = $ageDiff->m;
-            } else {
-                $results[$key]->age_years = null;
-                $results[$key]->age_months = null;
-            }
-            if ($result->member_type === 'Verified') {
-                $results[$key]->member_type = 'https://himrishtey.com/img/verified.png';
-                $results[$key]->mem_type = 'Yes';
-            } else {
-                $results[$key]->member_type = 'normal';
-            }
-            if ($result->is_trusted === 'Trusted') {
-                $results[$key]->is_trusted = 'https://himrishtey.com/img/trusted.png';
-            }
-            if (! empty($result->interest_created_at)) {
-                $results[$key]->sentDate = Carbon::parse($result->interest_created_at)->diffForHumans();
-            } else {
-                $results[$key]->sentDate = '';
-            }
-        }
-
-        return $results;
-    }
-
-    public function sent_pending_interest()
-    {
-        $user_id = Auth::guard('member')->user()->id;
-        $results = DB::connection('site')->table('members')
-            ->join('sent_interests', 'members.id', '=', 'sent_interests.profile_id')
-            ->select(
-                'members.*',
-                'sent_interests.member_id',
-                'sent_interests.created_at as interest_created_at',
-                DB::connection('site')->raw("DATE_FORMAT(members.birth_date_time, '%d-%m-%Y %I:%i:%S %p') as birthdatetime")
-            )
-            ->where('sent_interests.member_id', $user_id)
-            ->where('members.profile_hide', '!=', 'yes')
-            ->where('members.active', 'Yes')
-            ->where('sent_interests.status', 0) // ✅ pending sent requests
-            ->orderBy('sent_interests.id', 'desc')
-            ->get();
-
-        foreach ($results as $key => $result) {
-            if (! empty($result->photo) && $result->photo_approved === 'Yes') {
-                $results[$key]->photo = ProfilePhotoUrl::get($result->photo);
-            } elseif ($result->gender === 'Male') {
-                $results[$key]->photo = '/images/profile_photos/boy.jpg';
-            } elseif ($result->gender === 'Female') {
-                $results[$key]->photo = '/images/profile_photos/girl.jpg';
-            }
-            if (! empty($result->birth_date_time)) {
-                $birthDate = Carbon::parse($result->birth_date_time);
-                $ageDiff = $birthDate->diff(Carbon::today());
-
-                $results[$key]->age_years = $ageDiff->y;
-                $results[$key]->age_months = $ageDiff->m;
-            } else {
-                $results[$key]->age_years = null;
-                $results[$key]->age_months = null;
-            }
-            if ($result->member_type === 'Verified') {
-                $results[$key]->member_type = 'https://himrishtey.com/img/verified.png';
-                $results[$key]->mem_type = 'Yes';
-            } else {
-                $results[$key]->member_type = 'normal';
-            }
-            if ($result->is_trusted === 'Trusted') {
-                $results[$key]->is_trusted = 'https://himrishtey.com/img/trusted.png';
-            }
-            if (! empty($result->interest_created_at)) {
-                $results[$key]->sentDate = Carbon::parse($result->interest_created_at)->diffForHumans();
-            } else {
-                $results[$key]->sentDate = '';
-            }
-        }
-
-        return $results;
-    }
-
-    public function sent_accepted_interest()
-    {
-        $user_id = Auth::guard('member')->user()->id;
-        $results = DB::connection('site')->table('members')
-            ->join('sent_interests', 'members.id', '=', 'sent_interests.profile_id')
-            ->select(
-                'members.*',
-                'sent_interests.member_id',
-                'sent_interests.created_at as interest_created_at',
-                DB::connection('site')->raw("DATE_FORMAT(members.birth_date_time, '%d-%m-%Y %I:%i:%S %p') as birthdatetime")
-            )
-            ->where('sent_interests.member_id', $user_id)
-            ->where('members.profile_hide', '!=', 'yes')
-            ->where('members.active', 'Yes')
-            ->where('sent_interests.status', 1) // ✅ pending sent requests
-            ->orderBy('sent_interests.id', 'desc')
-            ->get();
-
-        foreach ($results as $key => $result) {
-            if (! empty($result->photo) && $result->photo_approved === 'Yes') {
-                $results[$key]->photo = ProfilePhotoUrl::get($result->photo);
-            } elseif ($result->gender === 'Male') {
-                $results[$key]->photo = '/images/profile_photos/boy.jpg';
-            } elseif ($result->gender === 'Female') {
-                $results[$key]->photo = '/images/profile_photos/girl.jpg';
-            }
-            if (! empty($result->birth_date_time)) {
-                $birthDate = Carbon::parse($result->birth_date_time);
-                $ageDiff = $birthDate->diff(Carbon::today());
-
-                $results[$key]->age_years = $ageDiff->y;
-                $results[$key]->age_months = $ageDiff->m;
-            } else {
-                $results[$key]->age_years = null;
-                $results[$key]->age_months = null;
-            }
-            if ($result->member_type === 'Verified') {
-                $results[$key]->member_type = 'https://himrishtey.com/img/verified.png';
-                $results[$key]->mem_type = 'Yes';
-            } else {
-                $results[$key]->member_type = 'normal';
-            }
-            if ($result->is_trusted === 'Trusted') {
-                $results[$key]->is_trusted = 'https://himrishtey.com/img/trusted.png';
-            }
-            if (! empty($result->interest_created_at)) {
-                $results[$key]->sentDate = Carbon::parse($result->interest_created_at)->diffForHumans();
-            } else {
-                $results[$key]->sentDate = '';
-            }
-        }
-
-        return $results;
-    }
-
-    public function sent_rejected_interest()
-    {
-        $user_id = Auth::guard('member')->user()->id;
-        $results = DB::connection('site')->table('members')
-            ->join('sent_interests', 'members.id', '=', 'sent_interests.profile_id')
-            ->select(
-                'members.*',
-                'sent_interests.member_id',
-                'sent_interests.created_at as interest_created_at',
-                DB::connection('site')->raw("DATE_FORMAT(members.birth_date_time, '%d-%m-%Y %I:%i:%S %p') as birthdatetime")
-            )
-            ->where('sent_interests.member_id', $user_id)
-            ->where('members.profile_hide', '!=', 'yes')
-            ->where('members.active', 'Yes')
-            ->where('sent_interests.status', 2) // ✅ pending sent requests
+            ->where('sent_interests.status', $status)
             ->orderBy('sent_interests.id', 'desc')
             ->get();
 
@@ -1293,7 +1026,7 @@ class HomeController extends Controller
         return view('dashboard.viewed_contacts.index', compact('data'));
     }
 
-    public function view_profile($profileId, EmailService $emailService)
+    public function view_profile($profileId)
     {
         $data['user_id'] = Auth::guard('member')->user()->id;
 
@@ -1507,11 +1240,6 @@ class HomeController extends Controller
                 $usr->id;
 
             $profile_viewed_by_me->save();
-
-            // $emailService->viewProfile(
-            //     $profilemain,
-            //     $usr
-            // );
         } else {
             app(\App\Services\MemberActivityHistory::class)->modelEvent($profile_viewed_check, 'viewed');
         }
@@ -1678,7 +1406,7 @@ class HomeController extends Controller
         );
     }
 
-    public function send_interest(Request $request, EmailService $emailservice, NimbusSmsService $messageService, $id)
+    public function send_interest(Request $request, NimbusSmsService $messageService, $id)
     {
 
         $member = Auth::guard('member')->user();
@@ -1717,7 +1445,6 @@ class HomeController extends Controller
         if (empty($checkInterest)) {
             if (! empty($checkedInterest)) {
                 $checkedInterest->status = $status;
-                // $emailservice->interestEmail($email);
                 if ($checkedInterest->save()) {
                     return response()->json([
                         'status' => 'success',
@@ -1730,8 +1457,6 @@ class HomeController extends Controller
                 $newInterest->profile_id = $profile_id;
                 $newInterest->status = $status;
                 // $messageService->sendInterest($email);
-                // $emailservice->interestEmail($email);
-                // $this->sendFCM($email);
                 if ($newInterest->save()) {
                     return response()->json([
                         'status' => 'success',
@@ -1771,7 +1496,7 @@ class HomeController extends Controller
 
                 $story->photo = $story->photo
                     ? SuccessStoryPhoto::url($story->photo)
-                    : asset('uploads/success-stories/default-story.png');
+                    : asset('uploads/success-stories/default-story.webp');
 
                 return $story;
             });
@@ -2019,7 +1744,7 @@ class HomeController extends Controller
         ]);
     }
 
-    public function shortlist_profile(Request $request, EmailService $emailservice)
+    public function shortlist_profile(Request $request)
     {
 
         $member = Auth::guard('member')->user();
@@ -2050,7 +1775,6 @@ class HomeController extends Controller
         $newInterest = new Shortlist;
         $newInterest->member_id = $user_id;
         $newInterest->profile_id = $profile_id;
-        // $emailservice->shortlist($profile, $member);
         if ($newInterest->save()) {
             return response()->json([
                 'status' => 'success',
@@ -2077,21 +1801,6 @@ class HomeController extends Controller
             'status' => 'success',
             'shortlisted' => $shortlisted,
         ]);
-    }
-
-    public function sendFCM($data)
-    {
-        $fcm = new PushNotificationService;
-        $deviceToken = $data['token'];
-
-        $response = $fcm->sendNotification(
-            $deviceToken,
-            'Test Notification',
-            'This is a test message',
-            ['screen' => 'home']
-        );
-
-        return $response;
     }
 
     public function uploadPhotos(Request $request)

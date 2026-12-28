@@ -5,7 +5,6 @@ namespace App\Website\Http\Controllers\Auth;
 use App\Services\ProfileId;
 use App\Website\Http\Controllers\Controller;
 use App\Website\Models\Member;
-use App\Website\Services\EmailService;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -103,7 +102,7 @@ class LoginController extends Controller
         ]);
     }
 
-    public function initial_registor(Request $request, EmailService $emailService)
+    public function initial_registor(Request $request)
     {
         $request->validate(['password' => 'required|string|min:6']);
 
@@ -138,7 +137,6 @@ class LoginController extends Controller
         $request->session()->regenerate();
         $this->generateCaptcha();
 
-        // $emailService->sendRegisterEmail($member);
         return response()->json(['success' => true, 'redirect' => 'complete-profile', 'message' => 'Registration successful!']);
         // return redirect()->route('home')->with('success', 'Registration successful!');
     }
@@ -172,7 +170,6 @@ class LoginController extends Controller
             $member->update([
                 'profile_id' => ProfileId::forSite(config('site.current.code'), $member->id),
             ]);
-            // app(EmailService::class)->sendRegisterEmail($member);
         } else {
 
             // update google id if old account exists
