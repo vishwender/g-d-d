@@ -58,7 +58,7 @@ try {
 	$photoUrl = ! empty($row['photo'])
 		&& ($row['photo_approved'] === 'Yes' || trim((string) $row['photo_approved']) === '')
 		? ProfilePhotoUrl::get($row['photo'])
-		: asset('images/profile_photos/' . ($row['gender'] === 'Male' ? 'boy.jpg' : 'girl.jpg'));
+		: asset('images/profile_photos/' . (strtolower(trim((string) $row['gender'])) === 'female' ? 'girl.jpg' : 'boy.jpg'));
 } catch (Throwable $exception) {
 	report($exception);
 	http_response_code(500);

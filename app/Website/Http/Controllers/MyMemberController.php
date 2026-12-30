@@ -125,7 +125,7 @@ class MyMemberController extends Controller
                 $photo = ProfilePhotoUrl::get($profile->photo);
             } else {
 
-                $photo = $profile->gender == 'Male'
+                $photo = strtolower(trim((string) $profile->gender)) !== 'female'
                     ? asset('images/profile_photos/boy.jpg')
                     : asset('images/profile_photos/girl.jpg');
             }
@@ -211,7 +211,7 @@ class MyMemberController extends Controller
                 $member->age_months = $diff->m;
                 $member->photo = ! empty($member->photo) && ($member->photo_approved === 'Yes' || trim((string) $member->photo_approved) === '')
                     ? ProfilePhotoUrl::get($member->photo)
-                    : ($member->gender === 'Male'
+                    : (strtolower(trim((string) $member->gender)) !== 'female'
                         ? '/images/profile_photos/boy.jpg'
                         : '/images/profile_photos/girl.jpg');
                 $member->mem_type = $member->member_type === 'Verified' ? 'Yes' : 'No';
@@ -234,7 +234,7 @@ class MyMemberController extends Controller
                 $member->age_months = $diff->m;
                 $member->photo = ! empty($member->photo) && ($member->photo_approved === 'Yes' || trim((string) $member->photo_approved) === '')
                     ? ProfilePhotoUrl::get($member->photo)
-                    : ($member->gender === 'Male'
+                    : (strtolower(trim((string) $member->gender)) !== 'female'
                         ? '/images/profile_photos/boy.jpg'
                         : '/images/profile_photos/girl.jpg');
                 $member->mem_type = $member->member_type === 'Verified' ? 'Yes' : 'No';
@@ -257,7 +257,7 @@ class MyMemberController extends Controller
                 $member->age_months = $diff->m;
                 $member->photo = ! empty($member->photo) && ($member->photo_approved === 'Yes' || trim((string) $member->photo_approved) === '')
                     ? ProfilePhotoUrl::get($member->photo)
-                    : ($member->gender === 'Male'
+                    : (strtolower(trim((string) $member->gender)) !== 'female'
                         ? '/images/profile_photos/boy.jpg'
                         : '/images/profile_photos/girl.jpg');
                 $member->mem_type = $member->member_type === 'Verified' ? 'Yes' : 'No';
@@ -376,9 +376,9 @@ class MyMemberController extends Controller
 
                 if (! empty($recent->photo) && $recent->photo_approved === 'Yes') {
                     $data['searchedMembers'][$key]['photo'] = ProfilePhotoUrl::get($recent->photo);
-                } elseif ($recent->gender === 'Male') {
+                } elseif (strtolower(trim((string) $recent->gender)) !== 'female') {
                     $data['searchedMembers'][$key]['photo'] = '/images/profile_photos/boy.jpg';
-                } elseif ($recent->gender === 'Female') {
+                } else {
                     $data['searchedMembers'][$key]['photo'] = '/images/profile_photos/girl.jpg';
                 }
 

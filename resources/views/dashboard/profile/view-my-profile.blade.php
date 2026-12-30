@@ -33,7 +33,7 @@
                 <img src="{{ $profile->profile_photo_url }}"
                     alt="{{ filled($profile->full_name) ? $profile->full_name : 'Not provided' }}"
                     loading="eager"
-                    onerror="this.onerror=null;this.src='{{ asset('images/profile_photos/' . ($profile->gender === 'Female' ? 'girl.jpg' : 'boy.jpg')) }}';">
+                    onerror="this.onerror=null;this.src='{{ asset('images/profile_photos/' . (strtolower(trim((string) $profile->gender)) === 'female' ? 'girl.jpg' : 'boy.jpg')) }}';">
             </div>
             @if($profile->member_type === 'Verified')
             <span class="pd-profile-verified" title="Verified Profile">

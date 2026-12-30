@@ -85,9 +85,9 @@ class ProfileController extends Controller
             $users[$key]['age_months'] = $diff->m;
             if (! empty($recent->photo) && ($recent->photo_approved === 'Yes' || trim((string) $recent->photo_approved) === '')) {
                 $users[$key]['photo'] = ProfilePhotoUrl::get($recent->photo);
-            } elseif ($recent->gender === 'Male') {
+            } elseif (strtolower(trim((string) $recent->gender)) !== 'female') {
                 $users[$key]['photo'] = '/images/profile_photos/boy.jpg';
-            } elseif ($recent->gender === 'Female') {
+            } else {
                 $users[$key]['photo'] = '/images/profile_photos/girl.jpg';
             }
             if ($recent->member_type === 'Verified') {
@@ -183,9 +183,9 @@ class ProfileController extends Controller
 
             if (! empty($recent->photo) && ($recent->photo_approved === 'Yes' || trim((string) $recent->photo_approved) === '')) {
                 $profile['photo'] = ProfilePhotoUrl::get($recent->photo);
-            } elseif ($recent->gender === 'Male') {
+            } elseif (strtolower(trim((string) $recent->gender)) !== 'female') {
                 $profile['photo'] = '/images/profile_photos/boy.jpg';
-            } elseif ($recent->gender === 'Female') {
+            } else {
                 $profile['photo'] = '/images/profile_photos/girl.jpg';
             }
 
@@ -262,9 +262,9 @@ class ProfileController extends Controller
             $users[$key]['age_months'] = $diff->m;
             if (! empty($recent->photo) && in_array(strtolower(trim((string) $recent->photo_approved)), ['yes', ''], true)) {
                 $users[$key]['photo'] = ProfilePhotoUrl::get(str_contains($recent->photo, '/') ? $recent->photo : 'photos/photo/'.$recent->photo);
-            } elseif ($recent->gender === 'Male') {
+            } elseif (strtolower(trim((string) $recent->gender)) !== 'female') {
                 $users[$key]['photo'] = '/images/profile_photos/boy.jpg';
-            } elseif ($recent->gender === 'Female') {
+            } else {
                 $users[$key]['photo'] = '/images/profile_photos/girl.jpg';
             }
             if ($recent->member_type === 'Verified') {
@@ -344,9 +344,9 @@ class ProfileController extends Controller
 
             if (! empty($recent->photo) && in_array(strtolower(trim((string) $recent->photo_approved)), ['yes', ''], true)) {
                 $profile['photo'] = ProfilePhotoUrl::get(str_contains($recent->photo, '/') ? $recent->photo : 'photos/photo/'.$recent->photo);
-            } elseif ($recent->gender === 'Male') {
+            } elseif (strtolower(trim((string) $recent->gender)) !== 'female') {
                 $profile['photo'] = '/images/profile_photos/boy.jpg';
-            } elseif ($recent->gender === 'Female') {
+            } else {
                 $profile['photo'] = '/images/profile_photos/girl.jpg';
             }
 

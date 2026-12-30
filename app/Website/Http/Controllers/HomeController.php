@@ -260,7 +260,7 @@ class HomeController extends Controller
 
                 $profile->photo =
                     ProfilePhotoUrl::get($profile->photo);
-            } elseif ($profile->gender === 'Male') {
+            } elseif (strtolower(trim((string) $profile->gender)) !== 'female') {
 
                 $profile->photo =
                     '/images/profile_photos/boy.jpg';
@@ -687,9 +687,9 @@ class HomeController extends Controller
                 // Photo
                 if (! empty($profile->photo) && $profile->photo_approved === 'Yes') {
                     $profile['photo'] = ProfilePhotoUrl::get($profile->photo);
-                } elseif ($profile->gender === 'Male') {
+                } elseif (strtolower(trim((string) $profile->gender)) !== 'female') {
                     $profile['photo'] = '/images/profile_photos/boy.jpg';
-                } elseif ($profile->gender === 'Female') {
+                } else {
                     $profile['photo'] = '/images/profile_photos/girl.jpg';
                 }
 
@@ -873,9 +873,9 @@ class HomeController extends Controller
         foreach ($results as $key => $result) {
             if (! empty($result->photo) && $result->photo_approved === 'Yes') {
                 $results[$key]->photo = ProfilePhotoUrl::get($result->photo);
-            } elseif ($result->gender === 'Male') {
+            } elseif (strtolower(trim((string) $result->gender)) !== 'female') {
                 $results[$key]->photo = '/images/profile_photos/boy.jpg';
-            } elseif ($result->gender === 'Female') {
+            } else {
                 $results[$key]->photo = '/images/profile_photos/girl.jpg';
             }
             if (! empty($result->birth_date_time)) {
@@ -945,7 +945,7 @@ class HomeController extends Controller
         $profilegallery = $profile->photos()->get();
         $profile->profile_photo_url = filled($profile->photo)
             ? ProfilePhotoUrl::get($profile->photo)
-            : asset($profile->gender === 'Female'
+            : asset(strtolower(trim((string) $profile->gender)) === 'female'
                 ? 'images/profile_photos/girl.jpg'
                 : 'images/profile_photos/boy.jpg');
         $profile->formatted_height = \App\Support\HeightFormatter::format($profile->height, 'Not provided');
@@ -996,9 +996,9 @@ class HomeController extends Controller
             // Profile photo
             if (! empty($recent->photo) && $recent->photo_approved === 'Yes') {
                 $data['contacts'][$key]['photo'] = ProfilePhotoUrl::get($recent->photo);
-            } elseif ($recent->gender === 'Male') {
+            } elseif (strtolower(trim((string) $recent->gender)) !== 'female') {
                 $data['contacts'][$key]['photo'] = '/images/profile_photos/boy.jpg';
-            } elseif ($recent->gender === 'Female') {
+            } else {
                 $data['contacts'][$key]['photo'] = '/images/profile_photos/girl.jpg';
             }
 

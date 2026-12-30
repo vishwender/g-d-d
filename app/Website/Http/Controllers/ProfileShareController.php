@@ -19,7 +19,7 @@ class ProfileShareController extends Controller
         $photo = ! empty($profile->photo)
             && ($profile->photo_approved === 'Yes' || trim((string) $profile->photo_approved) === '')
             ? ProfilePhotoUrl::get($profile->photo)
-            : asset('images/profile_photos/' . ($profile->gender === 'Male' ? 'boy.jpg' : 'girl.jpg'));
+            : asset('images/profile_photos/' . (strtolower(trim((string) $profile->gender)) === 'female' ? 'girl.jpg' : 'boy.jpg'));
 
         $description = collect([
             $profile->profile_id,
