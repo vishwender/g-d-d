@@ -409,7 +409,12 @@
                  <div class="why-art" aria-hidden="true">
                      <span class="why-art-heart"><i data-lucide="heart"></i></span>
                      <picture>
-                         <source type="image/webp" srcset="{{ asset('assets/images/why-choose-couple-v2.webp') }}">
+                         {{-- Drawn at most ~330px wide (~250px on phones); the browser picks the file for its pixel density. --}}
+                         <source type="image/webp"
+                             srcset="{{ asset('assets/images/why-choose-couple-v2-400.webp') }} 400w,
+                                     {{ asset('assets/images/why-choose-couple-v2-683.webp') }} 683w,
+                                     {{ asset('assets/images/why-choose-couple-v2.webp') }} 1024w"
+                             sizes="(max-width: 700px) 250px, 330px">
                          <img src="{{ asset('assets/images/why-choose-couple-v2.png') }}" alt="" width="1024" height="1536" loading="lazy">
                      </picture>
                  </div>
