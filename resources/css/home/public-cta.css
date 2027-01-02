@@ -104,7 +104,7 @@
 
 .public-cta-secondary {
     background: var(--surface, #ffffff);
-    color: var(--brand);
+    color: var(--brand-ink);
 
     border-color: var(--brand);
 
@@ -119,7 +119,7 @@
             var(--surface, #ffffff)
         );
 
-    color: var(--brand);
+    color: var(--brand-ink);
 
     transform: translateY(-1px);
 }

@@ -135,7 +135,7 @@ textarea {
     align-items: center;
     gap: 8px;
 
-    color: var(--brand);
+    color: var(--brand-ink);
 }
 
 .logo img {
@@ -192,7 +192,7 @@ textarea {
     border: 1px solid var(--brand);
     border-radius: 4px;
 
-    color: var(--brand);
+    color: var(--brand-ink);
 
     font-weight: 600;
 
@@ -272,7 +272,7 @@ textarea {
 }
 
 .hero h1 em {
-    color: var(--brand);
+    color: var(--brand-ink);
     font-style: normal;
 }
 
@@ -323,11 +323,11 @@ textarea {
     width: 14px;
     height: 14px;
     flex: 0 0 14px;
-    color: var(--brand);
+    color: var(--brand-ink);
 }
 
 .trusted b {
-    color: var(--brand);
+    color: var(--brand-ink);
 }
 
 .mini-faces {
@@ -504,7 +504,7 @@ h2 {
 
     margin: 7px 0 18px;
 
-    color: var(--brand);
+    color: var(--brand-ink);
 }
 
 
@@ -739,7 +739,7 @@ h2 {
 
     margin-bottom: 4px;
 
-    color: var(--brand);
+    color: var(--brand-ink);
 
     font-size: 11px;
 }
@@ -852,7 +852,7 @@ h2 {
     padding: 15px;
 
     background: #ffffff;
-    color: var(--brand);
+    color: var(--brand-ink);
 
     border-radius: 15px;
 
@@ -891,7 +891,7 @@ h2 {
     background: #ffffff;
     border-color: #ffffff;
 
-    color: var(--brand);
+    color: var(--brand-ink);
 }
 
 
@@ -979,7 +979,7 @@ footer,
     width: 35px;
 
     background: #ffffff;
-    color: var(--brand);
+    color: var(--brand-ink);
 
     border: 0;
 }
@@ -1285,5 +1285,5 @@ footer,
 /* Highlight selected heading text with the active site theme. */
 .public-site h1 .heading-accent,
 .public-site h2 .heading-accent {
-    color: var(--brand);
+    color: var(--brand-ink);
 }

@@ -5,6 +5,7 @@ namespace App\Website\Http\Controllers\Auth;
 use App\Services\ProfileId;
 use App\Website\Http\Controllers\Controller;
 use App\Website\Models\Member;
+use App\Website\Support\PendingSearch;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -98,7 +99,7 @@ class LoginController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Logged in successfully.',
-            'redirect' => route('home'),
+            'redirect' => PendingSearch::urlOrHome(),
         ]);
     }
 
@@ -185,7 +186,7 @@ class LoginController extends Controller
 
         request()->session()->regenerate();
 
-        return redirect()->route('home');
+        return redirect()->to(PendingSearch::urlOrHome());
     }
 
     public function logout()

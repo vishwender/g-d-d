@@ -53,6 +53,9 @@
 <body
     class="public-site tenant-{{ \Illuminate\Support\Str::slug($siteKey) }} {{ request()->routeIs('welcome') ? 'public-home' : '' }}"
     style="
+        --site-primary: {{ $sitePrimaryColor }};
+        --site-secondary: {{ $siteSecondaryColor }};
+        --site-accent: {{ $siteAccentColor }};
         --brand: {{ $sitePrimaryColor }};
         --deep: {{ $siteSecondaryColor }};
         --gold: {{ $siteAccentColor }};

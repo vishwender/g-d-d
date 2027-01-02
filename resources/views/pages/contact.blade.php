@@ -4,7 +4,7 @@
 @section('description', 'Contact the ' . $siteName . ' support team for help with your profile, membership, account, or matrimonial journey.')
 
 @push('head')
-<link rel="stylesheet" href="{{ asset('assets/css/contact.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/css/contact.css') }}?v={{ filemtime(public_path('assets/css/contact.css')) }}">
 @endpush
 
 @section('content')

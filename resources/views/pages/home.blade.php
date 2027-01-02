@@ -44,11 +44,7 @@
              j.src =
                  'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
              f.parentNode.insertBefore(j, f);
-         })(window, document, 'script', 'dataLayer', {
-             {
-                 Illuminate\ Support\ Js::from(config('site.current.google_tag_manager_id'))
-             }
-         });
+         })(window, document, 'script', 'dataLayer', @json(config('site.current.google_tag_manager_id')));
      </script>
      <!-- End Google Tag Manager -->
      @endif
@@ -112,10 +108,9 @@
              </div>
          </section>
 
-         <form class="finder" id="search" action="{{ auth('member')->check() ? route('search-results') : route('register-form') }}" method="get">
-             @auth('member')
+         <form class="finder" id="search" action="{{ route('search-results') }}" method="get">
+             {{-- Guests are sent to register, then on to these results. --}}
              <input type="hidden" name="_source" value="advanced">
-             @endauth
              <label for="lookingFor">
                  <span>Looking for</span>
                  <span class="finder-control">
@@ -555,6 +550,7 @@
                  <div class="app-store-buttons">
 
                      {{-- GOOGLE PLAY --}}
+                     @if ($siteAndroidAppUrl)
                      <a
                          href="{{ $siteAndroidAppUrl }}"
                          target="_blank"
@@ -579,9 +575,10 @@
                              <strong>Google Play</strong>
                          </span>
                      </a>
-                     {{-- APP STORE --}}
+                     @endif
+                     {{-- APP STORE: falls back to the Him Rishtey app, like the iOS QR code --}}
                      <a
-                         href="https://apps.apple.com/in/app/him-rishtey/id1669261836"
+                         href="{{ $siteIosAppUrl ?: 'https://apps.apple.com/in/app/him-rishtey/id1669261836' }}"
                          target="_blank"
                          rel="noopener noreferrer"
                          class="app-store-btn">
@@ -661,7 +658,7 @@
              <section class="stories wrap" id="stories">
                  <h2>Real stories. <span class="heading-accent">Real happiness.</span></h2>
                  <svg class="story-heading-art" width="260" height="24" viewBox="0 0 260 24" aria-hidden="true"
-                     style="display:block;width:260px;max-width:100%;height:24px;margin:10px auto 28px;color:var(--brand);">
+                     style="display:block;width:260px;max-width:100%;height:24px;margin:10px auto 28px;color:var(--brand-ink);">
                      <defs>
                          <linearGradient id="story-line-left">
                              <stop stop-color="currentColor" stop-opacity="0" />
@@ -703,7 +700,9 @@
          </div>
      </main>
      @include('partials.public-footer')
+     @if ($siteAndroidAppUrl || $siteIosAppUrl)
      @include('partials.app-popup')
+     @endif
      <script src="{{ asset('assets/js/number-inputs.js') }}" defer></script>
  </body>
 

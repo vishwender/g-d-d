@@ -18,7 +18,7 @@
     padding: 7px 12px;
     border-radius: 999px;
     background: color-mix(in srgb, var(--brand) 9%, var(--surface));
-    color: var(--brand);
+    color: var(--brand-ink);
     font-size: 10px;
     line-height: 1.5;
     letter-spacing: .14em;
@@ -33,7 +33,7 @@
     text-align: left;
     overflow-wrap: anywhere;
 }
-.why-divider { display: flex; align-items: center; gap: 14px; color: var(--brand); margin: 20px 0; }
+.why-divider { display: flex; align-items: center; gap: 14px; color: var(--brand-ink); margin: 20px 0; }
 .why-divider::before { content: ''; width: 120px; height: 1px; background: linear-gradient(90deg, var(--brand), transparent); }
 .why-divider svg { width: 20px; height: 20px; }
 .why-introduction > p { color: var(--muted); font-size: 14px; line-height: 1.65; margin: 0 0 22px; }

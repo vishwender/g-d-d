@@ -65,6 +65,14 @@ body {
     --border: var(--site-border);
     --text: var(--site-text);
     --muted: var(--site-muted);
+
+    /* Brand colour for text and icons. Use --brand itself for filled backgrounds. */
+    --brand-ink: var(--brand);
+}
+
+/* The brand colours are too dark to read as text on dark surfaces. */
+html[data-theme="dark"] body {
+    --brand-ink: color-mix(in srgb, var(--brand) 45%, #ffffff);
 }
 
 html[data-theme="dark"] {

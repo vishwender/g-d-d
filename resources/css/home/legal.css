@@ -18,7 +18,7 @@
     gap: .45rem;
     padding: .5rem .9rem;
     border-radius: var(--radius-full);
-    color: var(--legal-accent);
+    color: var(--brand-ink);
     background: color-mix(in srgb, var(--legal-accent) 11%, transparent);
     font-size: .76rem;
     font-weight: 700;
@@ -67,7 +67,7 @@
     height: 48px;
     place-items: center;
     border-radius: 15px;
-    color: var(--legal-accent);
+    color: var(--brand-ink);
     background: color-mix(in srgb, var(--legal-accent) 11%, transparent);
 }
 
@@ -128,7 +128,7 @@
 .legal-content :is(h3, h4) { font-size: 1.15rem !important; }
 
 .legal-content a {
-    color: var(--legal-accent);
+    color: var(--brand-ink);
     font-weight: 650;
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -171,7 +171,7 @@
 }
 
 .legal-safety-section h3 svg {
-    color: var(--legal-accent);
+    color: var(--brand-ink);
     flex: 0 0 auto;
 }
 
@@ -188,7 +188,7 @@
 }
 
 .legal-support svg {
-    color: var(--legal-accent);
+    color: var(--brand-ink);
     flex: 0 0 auto;
 }
 

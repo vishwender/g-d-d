@@ -583,7 +583,8 @@
     }
     .public-site .forgot-brand { display: flex; justify-content: center; margin-bottom: 1.4rem; }
     .public-site .forgot-brand img { width: min(190px, 60vw); height: 54px; object-fit: contain; }
-    .public-site .forgot-password-icon { width: 64px; height: 64px; color: var(--forgot-accent); background: color-mix(in srgb, var(--forgot-accent) 11%, transparent); }
+    [data-theme="dark"] .public-site .forgot-brand img { box-sizing: border-box; width: auto; padding: 4px 10px; background: #fff; border-radius: 10px; }
+    .public-site .forgot-password-icon { width: 64px; height: 64px; color: var(--brand-ink); background: color-mix(in srgb, var(--forgot-accent) 11%, transparent); }
     .public-site .forgot-password-title { font-family: var(--font-display); color: var(--color-text); font-size: clamp(1.9rem, 4vw, 2.4rem); }
     .public-site .forgot-password-subtitle { color: var(--color-text-muted); }
     .public-site .forgot-step.active .forgot-step-circle,
@@ -593,7 +594,7 @@
     .public-site .forgot-step.completed .forgot-step-label,
     .public-site .otp-timer,
     .public-site .resend-btn,
-    .public-site .back-login a { color: var(--forgot-accent); }
+    .public-site .back-login a { color: var(--brand-ink); }
     .public-site .forgot-input { color: var(--color-text); background: var(--color-bg); border-color: var(--color-border); }
     .public-site .forgot-input:focus { border-color: var(--forgot-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--forgot-accent) 14%, transparent); }
     .public-site .forgot-btn { border-radius: var(--radius-full); }

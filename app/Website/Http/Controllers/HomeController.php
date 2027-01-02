@@ -314,6 +314,7 @@ class HomeController extends Controller
      */
     public function searchResults(Request $request)
     {
+        \App\Website\Support\PendingSearch::forget();
         $member = Auth::guard('member')->user();
         $advancedFilterKeys = [
             'profile_id',

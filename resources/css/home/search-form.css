@@ -132,7 +132,7 @@
     width: 18px;
     height: 18px;
     flex: none;
-    color: var(--brand);
+    color: var(--brand-ink);
     stroke-width: 1.8;
 }
 

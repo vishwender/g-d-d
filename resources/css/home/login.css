@@ -208,7 +208,7 @@
 
     margin-bottom: 8px;
 
-    color: var(--brand);
+    color: var(--brand-ink);
 
     font-size: 12px;
     font-weight: 800;
@@ -280,7 +280,7 @@
 }
 
 .login-tab.active {
-    color: var(--brand);
+    color: var(--brand-ink);
 
     background: var(--surface);
 
@@ -316,7 +316,7 @@
 
 .form-label svg,
 .form-group > svg {
-    color: var(--brand);
+    color: var(--brand-ink);
     stroke-width: 1.8;
 }
 
@@ -409,7 +409,7 @@
 }
 
 .input-toggle-pass:hover {
-    color: var(--brand);
+    color: var(--brand-ink);
 }
 
 .input-wrap:has(.input-toggle-pass) .form-input {
@@ -493,7 +493,7 @@
     background:
         color-mix(in srgb, var(--brand) 8%, var(--surface));
 
-    color: var(--brand);
+    color: var(--brand-ink);
 
     border-color:
         color-mix(in srgb, var(--brand) 55%, var(--border));
@@ -584,7 +584,7 @@
 .forgot-link,
 .terms-link,
 .switch-tab-btn {
-    color: var(--brand);
+    color: var(--brand-ink);
 
     font-weight: 700;
 
@@ -741,7 +741,7 @@
     padding: 0;
 
     background: transparent;
-    color: var(--brand);
+    color: var(--brand-ink);
 
     border: 0;
 

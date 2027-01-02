@@ -979,7 +979,7 @@ async function verifyLoginOtp(otp) {
                 "Login Successful";
         }
 
-        window.location.href = '/home';
+        window.location.href = data.redirect || '/home';
 
     } catch (error) {
 

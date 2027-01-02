@@ -98,7 +98,7 @@ html[data-theme="dark"] .public-header nav a:hover,
 html[data-theme="dark"] .nav nav a:hover,
 html[data-theme="dark"] .public-header nav a.active,
 html[data-theme="dark"] .nav nav a.active {
-    color: var(--brand);
+    color: var(--brand-ink);
 }
 
 
@@ -157,7 +157,7 @@ html[data-theme="dark"] .public-mobile-nav a {
 }
 
 html[data-theme="dark"] .public-mobile-nav a:hover {
-    color: var(--brand);
+    color: var(--brand-ink);
 }
 
 
@@ -276,7 +276,7 @@ html[data-theme="dark"] .trust-strip small {
 
 html[data-theme="dark"] .trust-strip article > .trust-icon {
     background: #352428;
-    color: var(--brand);
+    color: var(--brand-ink);
 }
 
 
@@ -331,7 +331,7 @@ html[data-theme="dark"] .why-grid small {
 html[data-theme="dark"] .three .how-step-icon,
 html[data-theme="dark"] .why-grid p > svg {
     background: #352428;
-    color: var(--brand);
+    color: var(--brand-ink);
 }
 
 

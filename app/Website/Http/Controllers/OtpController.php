@@ -6,6 +6,7 @@ use App\Website\Models\Member;
 use App\Website\Models\User;
 use App\Website\Services\NimbusSmsService;
 use App\Website\Support\OtpCodes;
+use App\Website\Support\PendingSearch;
 use Auth;
 use Illuminate\Http\Request;
 // your Member model
@@ -135,7 +136,7 @@ class OtpController extends Controller
 
         auth('member')->login($member);
 
-        return response()->json(['status' => 'success', 'message' => 'Login successful.', 'member' => $member]);
+        return response()->json(['status' => 'success', 'message' => 'Login successful.', 'member' => $member, 'redirect' => PendingSearch::urlOrHome()]);
     }
 
     public function callbackRequest(Request $request, NimbusSmsService $smsService)

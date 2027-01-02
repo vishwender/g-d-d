@@ -359,3 +359,29 @@
     }
 
 }
+
+/*
+|--------------------------------------------------------------------------
+| Logo on Dark Surfaces
+|--------------------------------------------------------------------------
+| Every site's logo has dark lettering, so it needs a light plate in the
+| footer and in the dark theme's header.
+|--------------------------------------------------------------------------
+*/
+
+html[data-theme="dark"] .public-site .public-header .public-logo img,
+.public-site .public-footer .public-logo img {
+    box-sizing: border-box;
+    width: auto;
+    padding: 4px 10px;
+
+    background: #ffffff;
+    border-radius: 10px;
+
+    filter: none;
+}
+
+/* Keep the plate inside the header bar. */
+html[data-theme="dark"] .public-site .public-header .public-logo img {
+    max-height: 56px;
+}

@@ -58,7 +58,7 @@ html {
 
     flex-shrink: 0;
 
-    color: var(--brand);
+    color: var(--brand-ink);
 }
 
 .logo img {
@@ -134,7 +134,7 @@ html {
 
 .nav nav a:hover,
 .public-header nav a:hover {
-    color: var(--brand);
+    color: var(--brand-ink);
 }
 
 .nav nav a::after,
@@ -172,7 +172,7 @@ html {
 
 .nav nav a.active,
 .public-header nav a.active {
-    color: var(--brand);
+    color: var(--brand-ink);
 }
 
 .nav nav a.active::after,
@@ -245,7 +245,7 @@ html {
 }
 
 .header-icon-button:hover {
-    color: var(--brand);
+    color: var(--brand-ink);
 
     background:
         color-mix(
@@ -352,7 +352,7 @@ html {
 }
 
 .public-mobile-nav a:hover {
-    color: var(--brand);
+    color: var(--brand-ink);
 }
 
 

@@ -452,7 +452,7 @@
                 </div>
                 <h2 class="su-panel-title">Welcome to {{ $siteName }}<span id="successName"></span>!</h2>
                 <p class="su-panel-subtitle">Your profile has been created successfully. Our team will verify your details shortly — you can start exploring matches right away.</p>
-                <a href="{{route('home')}}" class="btn-login su-success-cta">
+                <a href="{{ \App\Website\Support\PendingSearch::urlOrHome() }}" class="btn-login su-success-cta">
                     <span class="btn-login-text">Go to Dashboard <i data-lucide="arrow-right" width="16" height="16"></i></span>
                 </a>
             </div>

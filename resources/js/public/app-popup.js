@@ -1,64 +1,62 @@
-         document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
+    const popup = document.getElementById('appDownloadPopup');
+    const storageKey = 'app-download-popup-closed';
 
-             const popup = document.getElementById('appDownloadPopup');
+    // Shown once per browser session.
+    if (!popup || sessionStorage.getItem(storageKey)) {
+        return;
+    }
 
-             if (!popup) {
-                 return;
-             }
+    let previousFocus = null;
+    const isOpen = () => popup.classList.contains('is-visible');
 
-             const storageKey = 'app-download-popup-closed';
+    function open() {
+        previousFocus = document.activeElement;
+        popup.classList.add('is-visible');
+        popup.setAttribute('aria-hidden', 'false');
+        popup.querySelector('.app-download-popup__close').focus();
+    }
 
-             /*
-              * Don't show again during the same browser session
-              */
-             if (sessionStorage.getItem(storageKey)) {
-                 return;
-             }
+    function close() {
+        popup.classList.remove('is-visible');
+        popup.setAttribute('aria-hidden', 'true');
+        sessionStorage.setItem(storageKey, '1');
+        previousFocus?.focus({ preventScroll: true });
+    }
 
-             /*
-              * Show 3 seconds after page loads
-              */
-             setTimeout(function() {
+    // Wait while someone is filling in a field, so focus is never taken mid-entry.
+    function openWhenIdle() {
+        if (document.activeElement?.matches('input, select, textarea')) {
+            setTimeout(openWhenIdle, 3000);
+            return;
+        }
+        open();
+    }
 
-                 popup.classList.add('is-visible');
-                 popup.setAttribute('aria-hidden', 'false');
+    setTimeout(openWhenIdle, 3000);
 
-             }, 3000);
+    popup.querySelectorAll('[data-app-popup-close]').forEach((element) => {
+        element.addEventListener('click', close);
+    });
 
-
-             /*
-              * Close buttons + backdrop
-              */
-             popup.querySelectorAll('[data-app-popup-close]')
-                 .forEach(function(button) {
-
-                     button.addEventListener('click', function() {
-
-                         popup.classList.remove('is-visible');
-                         popup.setAttribute('aria-hidden', 'true');
-
-                         sessionStorage.setItem(storageKey, '1');
-
-                     });
-
-                 });
-
-
-             /*
-              * ESC key
-              */
-             document.addEventListener('keydown', function(event) {
-
-                 if (
-                     event.key === 'Escape' &&
-                     popup.classList.contains('is-visible')
-                 ) {
-                     popup.classList.remove('is-visible');
-                     popup.setAttribute('aria-hidden', 'true');
-
-                     sessionStorage.setItem(storageKey, '1');
-                 }
-
-             });
-
-         });
+    document.addEventListener('keydown', function (event) {
+        if (!isOpen()) {
+            return;
+        }
+        if (event.key === 'Escape') {
+            close();
+        } else if (event.key === 'Tab') {
+            // Keep keyboard focus inside the dialog.
+            const items = [...popup.querySelectorAll('a[href], button')];
+            const first = items[0];
+            const last = items[items.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        }
+    });
+});

@@ -63,7 +63,7 @@
 
     margin-bottom: 18px;
 
-    color: var(--brand);
+    color: var(--brand-ink);
 
     font-size: 13px;
     font-weight: 700;
@@ -88,7 +88,7 @@
 .blog-hero h1 em {
     display: block;
 
-    color: var(--brand);
+    color: var(--brand-ink);
 
     font-weight: inherit;
 }
@@ -204,7 +204,7 @@
 
     margin-bottom: 12px;
 
-    color: var(--brand);
+    color: var(--brand-ink);
 
     font-size: 12px;
     font-weight: 700;
@@ -230,7 +230,7 @@
 }
 
 .blog-card h2 a:hover {
-    color: var(--brand);
+    color: var(--brand-ink);
 }
 
 .blog-card p {
@@ -250,7 +250,7 @@
 
     margin-top: auto;
 
-    color: var(--brand);
+    color: var(--brand-ink);
 
     font-size: 14px;
     font-weight: 700;
@@ -294,7 +294,7 @@
     margin-bottom: 20px;
     padding: 13px;
 
-    color: var(--brand);
+    color: var(--brand-ink);
 
     background:
         color-mix(in srgb, var(--brand) 9%, var(--surface));

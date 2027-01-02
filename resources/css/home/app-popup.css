@@ -20,6 +20,8 @@
              opacity: 1;
              visibility: visible;
              pointer-events: auto;
+             /* Visible at once, so the close button can take focus. */
+             transition: opacity .25s ease;
          }
 
          .app-download-popup__backdrop {

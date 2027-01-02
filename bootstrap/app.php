@@ -16,7 +16,10 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->append(SetRobotsHeader::class);
         $middleware->prependToGroup('web', ResolveWebsite::class);
         $middleware->trimStrings(except: ['new_password', 'new_password_confirmation']);
-        $middleware->redirectGuestsTo(fn (Request $request) => route('login-form'));
+        // Homepage searches by guests go to register; see App\Website\Support\PendingSearch.
+        $middleware->redirectGuestsTo(fn (Request $request) => route(
+            $request->routeIs('search-results') ? 'register-form' : 'login-form'
+        ));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
