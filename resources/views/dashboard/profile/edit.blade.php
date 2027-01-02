@@ -176,7 +176,7 @@ $sectionStatus = fn (string $section): bool => $sectionCompletion[$section] ?? f
                     </div>
 
                     <div class="ep-field-group">
-                        <label class="ep-label" for="cast">Cast</label>
+                        <label class="ep-label" for="cast">Caste</label>
                         @php
                             $selectedCast = trim((string) old('cast', $member->cast));
                             $hasSelectedCast = $casts->contains(fn ($cast) => mb_strtolower($cast->cast) === mb_strtolower($selectedCast));
@@ -696,7 +696,7 @@ $sectionStatus = fn (string $section): bool => $sectionCompletion[$section] ?? f
                 <!-- Read-only community card -->
                 <div class="ep-info-card">
                     <div class="ep-info-row">
-                        <span class="ep-info-label">Community / Cast</span>
+                        <span class="ep-info-label">Community / Caste</span>
                         <span class="ep-info-value">{{$member->cast}}</span>
                     </div>
                     <a href="#" class="ep-info-link"><i data-lucide="external-link" width="14" height="14"></i> To edit community, click here</a>
@@ -766,13 +766,16 @@ $sectionStatus = fn (string $section): bool => $sectionCompletion[$section] ?? f
 
 
                     <!-- Height Range -->
+                    @php
+                        [$partnerHeightFrom, $partnerHeightTo] = \App\Support\HeightFormatter::partnerSliderPositions($member->partner_height_from, $member->partner_height_to);
+                    @endphp
                     <div class="ep-field-group ep-full-width">
                         <label class="ep-label">
                             Height Range:
                             <strong id="height-range-label">
-                                {{ $member->partner_height_from ?? 1 }}
+                                {{ \App\Support\HeightFormatter::formatPartnerRange($partnerHeightFrom) }}
                                 –
-                                {{ $member->partner_height_to ?? 14 }}
+                                {{ \App\Support\HeightFormatter::formatPartnerRange($partnerHeightTo) }}
                             </strong>
                         </label>
 
@@ -784,7 +787,7 @@ $sectionStatus = fn (string $section): bool => $sectionCompletion[$section] ?? f
                                 name="partner_height_from"
                                 min="1"
                                 max="28"
-                                value="{{ $member->partner_height_from ?? 1 }}"
+                                value="{{ $partnerHeightFrom }}"
                                 step="1">
 
                             <input
@@ -794,7 +797,7 @@ $sectionStatus = fn (string $section): bool => $sectionCompletion[$section] ?? f
                                 name="partner_height_to"
                                 min="1"
                                 max="28"
-                                value="{{ $member->partner_height_to ?? 14 }}"
+                                value="{{ $partnerHeightTo }}"
                                 step="1">
                         </div>
                     </div>

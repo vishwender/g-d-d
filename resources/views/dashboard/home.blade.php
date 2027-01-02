@@ -497,7 +497,7 @@
             <input
                 type="text"
                 id="profileSearchInput"
-                placeholder="e.g. Pooja or HIM10618"
+                placeholder="e.g. Pooja or {{ \App\Services\ProfileId::example(config('site.current.code')) }}"
                 autocomplete="off"
                 aria-describedby="profileSearchHint">
 

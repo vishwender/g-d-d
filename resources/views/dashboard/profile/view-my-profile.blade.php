@@ -66,7 +66,7 @@ $viewerPhotos = collect(filled($profile->photo) ? [$profile->profile_photo_url] 
                         ['user-round', 'Profile created for', $profile->profile_created_for],
                         ['calendar-heart', 'Age', $profile->age_years !== null ? $profile->age_years . ' years' : null],
                         ['badge', 'Profile ID', $profile->profile_id],
-                        ['heart-handshake', 'Marital status', $profile->marital_status],
+                        ['heart-handshake', 'Marital status', \App\Support\ProfileValue::text($profile->marital_status, '')],
                         ['sun', 'Religion', $profile->religion],
                         ['users-round', 'Community', $profile->cast],
                         ['map-pin', 'Lives in', $profile->city_living_in],
@@ -125,7 +125,7 @@ $viewerPhotos = collect(filled($profile->photo) ? [$profile->profile_photo_url] 
                             <i data-lucide="sparkles" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">Manglik</span>
-                                <span class="pd-info-value">{{ filled($profile->manglik) ? $profile->manglik : 'Not provided' }}</span>
+                                <span class="pd-info-value">{{ \App\Support\ProfileValue::text($profile->manglik) }}</span>
                             </div>
                         </div>
                     </div>
@@ -419,7 +419,7 @@ $viewerPhotos = collect(filled($profile->photo) ? [$profile->profile_photo_url] 
                             <i data-lucide="utensils" width="16" height="16"></i>
                             <div>
                                 <span class="pd-lc-label">Diet</span>
-                                <span class="pd-lc-value">{{ filled($profile->diet) ? $profile->diet : 'Not provided' }}</span>
+                                <span class="pd-lc-value">{{ \App\Support\ProfileValue::text($profile->diet) }}</span>
                             </div>
                         </div>
                         <div class="pd-lifestyle-chip">
@@ -468,21 +468,21 @@ $viewerPhotos = collect(filled($profile->photo) ? [$profile->profile_photo_url] 
                             <i data-lucide="calendar-heart" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">Age Range</span>
-                                <span class="pd-info-value">{{ filled($profile->partner_age_from) ? $profile->partner_age_from : 'Not provided' }} - {{ filled($profile->partner_age_to) ? $profile->partner_age_to : 'Not provided' }}</span>
+                                <span class="pd-info-value">{{ \App\Support\ProfileValue::range((int) $profile->partner_age_from ?: null, (int) $profile->partner_age_to ?: null) }}</span>
                             </div>
                         </div>
                         <div class="pd-info-row pd-field-card">
                             <i data-lucide="ruler" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">Height Range</span>
-                                <span class="pd-info-value">{{ \App\Support\HeightFormatter::formatPartnerRange($profile->partner_height_from) }} – {{ \App\Support\HeightFormatter::formatPartnerRange($profile->partner_height_to) }}</span>
+                                <span class="pd-info-value">{{ \App\Support\HeightFormatter::partnerRange($profile->partner_height_from, $profile->partner_height_to) }}</span>
                             </div>
                         </div>
                         <div class="pd-info-row pd-field-card">
                             <i data-lucide="heart-handshake" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">Marital Status</span>
-                                <span class="pd-info-value">{{ filled($profile->looking_for) ? $profile->looking_for : 'Not provided' }}</span>
+                                <span class="pd-info-value">{{ \App\Support\ProfileValue::text($profile->looking_for) }}</span>
                             </div>
                         </div>
                         <div class="pd-info-row pd-field-card">
@@ -510,7 +510,7 @@ $viewerPhotos = collect(filled($profile->photo) ? [$profile->profile_photo_url] 
                             <i data-lucide="sparkles" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">Is Manglik</span>
-                                <span class="pd-info-value">{{ filled($profile->is_partner_manglik) ? $profile->is_partner_manglik : 'Not provided' }}</span>
+                                <span class="pd-info-value">{{ \App\Support\ProfileValue::text($profile->is_partner_manglik) }}</span>
                             </div>
                         </div>
                         <div class="pd-info-row pd-field-card">
@@ -531,7 +531,7 @@ $viewerPhotos = collect(filled($profile->photo) ? [$profile->profile_photo_url] 
                             <i data-lucide="indian-rupee" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">Annual Income</span>
-                                <span class="pd-info-value">{{ filled($profile->partner_annual_income_from) ? $profile->partner_annual_income_from : 'Not provided' }} - {{ filled($profile->partner_annual_income_to) ? $profile->partner_annual_income_to : 'Not provided' }}</span>
+                                <span class="pd-info-value">{{ \App\Support\ProfileValue::range($profile->partner_annual_income_from, $profile->partner_annual_income_to) }}</span>
                             </div>
                         </div>
                     </div>

@@ -16,7 +16,7 @@
             <div>
 
                 <h1 style="font-family:var(--font-display);font-size:var(--text-xl);font-weight:700;color:var(--color-text);margin-top:var(--space-1);">
-                    Advance Search
+                    Advanced Search
                 </h1>
                 <p style="font-size:var(--text-sm);color:var(--color-text-muted);margin-top:2px;max-width:55ch;">
                     Fill in only the fields you want to filter. All fields are optional.
@@ -69,11 +69,11 @@
 
                         <!-- Height Range -->
                         <div class="adv-field">
-                            <div class="adv-label"><i data-lucide="ruler" width="15" height="15"></i> Height Range (ft)</div>
+                            <div class="adv-label"><i data-lucide="ruler" width="15" height="15"></i> Height Range</div>
                             <div class="adv-range-wrap">
                                 <div class="adv-range-labels">
-                                    <div class="adv-range-val"><span>Min</span> <span id="htMinDisplay">4.6</span> ft</div>
-                                    <div class="adv-range-val" style="text-align:right;"><span>Max</span> <span id="htMaxDisplay">7.0</span> ft</div>
+                                    <div class="adv-range-val"><span>Min</span> <span id="htMinDisplay">4 ft 6 in</span></div>
+                                    <div class="adv-range-val" style="text-align:right;"><span>Max</span> <span id="htMaxDisplay">7 ft 0 in</span></div>
                                 </div>
                                 <div class="range-track-container">
                                     <div class="range-track"></div>

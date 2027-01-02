@@ -17,11 +17,11 @@
                 <i data-lucide="users" width="48" height="48"></i>
             </div>
 
-            <h3>No Shortlisted profiles yet</h3>
+            <h3>No shortlisted profiles yet</h3>
 
             <p>
-                Your have not shortlisted anyone yet.
-                Keep your profile complete and engaging to attract more potential matches.
+                Shortlist profiles you like and they will appear here.
+                A complete profile also helps you attract more matches.
             </p>
 
             <a href="{{ route('edit-profile') }}" class="btn btn-primary">

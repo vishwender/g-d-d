@@ -93,7 +93,7 @@ $contactAddress = $siteKey === 'himrishtey.com'
                     </div>
                     <div class="contact-field">
                         <label for="contact-profile">Profile ID <small>(if registered)</small></label>
-                        <input id="contact-profile" name="profile_id" type="text" value="{{ old('profile_id') }}" maxlength="50" placeholder="e.g. HIM12345" @error('profile_id') aria-invalid="true" aria-describedby="profile-error" @enderror>
+                        <input id="contact-profile" name="profile_id" type="text" value="{{ old('profile_id') }}" maxlength="50" placeholder="e.g. {{ \App\Services\ProfileId::example(config('site.current.code')) }}" @error('profile_id') aria-invalid="true" aria-describedby="profile-error" @enderror>
                         @error('profile_id')<small class="contact-error" id="profile-error">{{ $message }}</small>@enderror
                     </div>
                 </div>

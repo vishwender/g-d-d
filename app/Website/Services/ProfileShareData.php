@@ -3,6 +3,7 @@
 namespace App\Website\Services;
 
 use App\Support\HeightFormatter;
+use App\Support\ProfileValue;
 use Carbon\Carbon;
 
 final class ProfileShareData
@@ -84,7 +85,7 @@ final class ProfileShareData
         $sections['Personal details']['Date of birth'] = $birth?->format('j F Y') ?? 'Not specified';
         $sections['Personal details']['Time of birth'] = $birth?->format('g:i A') ?? 'Not specified';
         $sections['Partner preferences']['Age range'] = self::value($profile->partner_age_from ?? null).' – '.self::value($profile->partner_age_to ?? null);
-        $sections['Partner preferences']['Height range'] = HeightFormatter::formatPartnerRange($profile->partner_height_from ?? null, 'Not specified').' – '.HeightFormatter::formatPartnerRange($profile->partner_height_to ?? null, 'Not specified');
+        $sections['Partner preferences']['Height range'] = HeightFormatter::partnerRange($profile->partner_height_from ?? null, $profile->partner_height_to ?? null, 'Not specified');
 
         return ['About me' => ['About' => self::value($profile->about_me ?? null)]] + $sections;
     }
@@ -104,8 +105,6 @@ final class ProfileShareData
 
     private static function value(mixed $value): string
     {
-        $text = trim(strip_tags((string) $value));
-
-        return $text === '' ? 'Not specified' : $text;
+        return ProfileValue::text(strip_tags((string) $value), 'Not specified');
     }
 }

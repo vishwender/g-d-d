@@ -55,30 +55,30 @@
                         <div class="input-wrap select-wrap">
                             <select id="height" name="height" class="form-input form-select" required>
                                 <option value="" disabled selected>Select height</option>
-                                <option value="4'6">4'6" (137 cm)</option>
-                                <option value="4'7">4'7" (140 cm)</option>
-                                <option value="4'8">4'8" (142 cm)</option>
-                                <option value="4'9">4'9" (145 cm)</option>
-                                <option value="4'10">4'10" (147 cm)</option>
-                                <option value="4'11">4'11" (150 cm)</option>
-                                <option value="5'0">5'0" (152 cm)</option>
-                                <option value="5'1">5'1" (155 cm)</option>
-                                <option value="5'2">5'2" (157 cm)</option>
-                                <option value="5'3">5'3" (160 cm)</option>
-                                <option value="5'4">5'4" (163 cm)</option>
-                                <option value="5'5">5'5" (165 cm)</option>
-                                <option value="5'6">5'6" (168 cm)</option>
-                                <option value="5'7">5'7" (170 cm)</option>
-                                <option value="5'8">5'8" (173 cm)</option>
-                                <option value="5'9">5'9" (175 cm)</option>
-                                <option value="5'10">5'10" (178 cm)</option>
-                                <option value="5'11">5'11" (180 cm)</option>
-                                <option value="6'0">6'0" (183 cm)</option>
-                                <option value="6'1">6'1" (185 cm)</option>
-                                <option value="6'2">6'2" (188 cm)</option>
-                                <option value="6'3">6'3" (191 cm)</option>
-                                <option value="6'4">6'4" (193 cm)</option>
-                                <option value="6'5">6'5" (196 cm)</option>
+                                <option value="4'6">4 ft 6 in (137 cm)</option>
+                                <option value="4'7">4 ft 7 in (140 cm)</option>
+                                <option value="4'8">4 ft 8 in (142 cm)</option>
+                                <option value="4'9">4 ft 9 in (145 cm)</option>
+                                <option value="4'10">4 ft 10 in (147 cm)</option>
+                                <option value="4'11">4 ft 11 in (150 cm)</option>
+                                <option value="5'0">5 ft 0 in (152 cm)</option>
+                                <option value="5'1">5 ft 1 in (155 cm)</option>
+                                <option value="5'2">5 ft 2 in (157 cm)</option>
+                                <option value="5'3">5 ft 3 in (160 cm)</option>
+                                <option value="5'4">5 ft 4 in (163 cm)</option>
+                                <option value="5'5">5 ft 5 in (165 cm)</option>
+                                <option value="5'6">5 ft 6 in (168 cm)</option>
+                                <option value="5'7">5 ft 7 in (170 cm)</option>
+                                <option value="5'8">5 ft 8 in (173 cm)</option>
+                                <option value="5'9">5 ft 9 in (175 cm)</option>
+                                <option value="5'10">5 ft 10 in (178 cm)</option>
+                                <option value="5'11">5 ft 11 in (180 cm)</option>
+                                <option value="6'0">6 ft 0 in (183 cm)</option>
+                                <option value="6'1">6 ft 1 in (185 cm)</option>
+                                <option value="6'2">6 ft 2 in (188 cm)</option>
+                                <option value="6'3">6 ft 3 in (191 cm)</option>
+                                <option value="6'4">6 ft 4 in (193 cm)</option>
+                                <option value="6'5">6 ft 5 in (196 cm)</option>
                             </select>
                             <i data-lucide="chevron-down" width="14" height="14" class="select-icon" aria-hidden="true"></i>
                         </div>
@@ -346,11 +346,11 @@
                 <div class="form-group">
                     <label class="form-label" for="cast">
                         <i data-lucide="users" width="14" height="14"></i>
-                        Cast
+                        Caste
                     </label>
                     <div class="input-wrap select-wrap">
                         <select id="cast" name="cast" class="form-input form-select" required>
-                            <option value="" disabled selected>Select cast</option>
+                            <option value="" disabled selected>Select caste</option>
                             <option value="Rajput">Rajput</option>
                             <option value="Brahmin">Brahmin</option>
                             <option value="Thakur">Thakur</option>

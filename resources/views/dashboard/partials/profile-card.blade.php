@@ -8,7 +8,7 @@ $details = [
 ['map-pin', 'Location', $location],
 ['briefcase-business', 'Occupation', $profile['occupation'] ?? null],
 ['sun', 'Religion', $profile['religion'] ?? null],
-['ruler', 'Height', $profile['height'] ?? null],
+['ruler', 'Height', \App\Support\HeightFormatter::format($profile['height'] ?? null, '')],
 ];
 @endphp
 <div class="profile-card-link" data-profile-card-id="{{ $profile['id'] }}">

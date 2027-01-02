@@ -59,7 +59,7 @@ $publicShareText = \App\Website\Services\ProfileShareData::text($usr, $publicSha
                         ['user-round', 'Created by', $usr->profile_created_for],
                         ['calendar-heart', 'Age', $usr->age_years !== null ? $usr->age_years . ' years' : null],
                         ['badge', 'Profile ID', $usr->profile_id],
-                        ['heart-handshake', 'Marital status', $usr->marital_status],
+                        ['heart-handshake', 'Marital status', \App\Support\ProfileValue::text($usr->marital_status, '')],
                         ['sun', 'Religion', $usr->religion],
                         ['users-round', 'Community', $usr->cast],
                         ['map-pin', 'Lives in', $usr->city_living_in],
@@ -114,7 +114,7 @@ $publicShareText = \App\Website\Services\ProfileShareData::text($usr, $publicSha
                             <i data-lucide="sparkles" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">Manglik</span>
-                                <span class="pd-info-value">{{ $usr->manglik ?: 'Not provided' }}</span>
+                                <span class="pd-info-value">{{ \App\Support\ProfileValue::text($usr->manglik) }}</span>
                             </div>
                         </div>
                     </div>
@@ -338,7 +338,7 @@ $publicShareText = \App\Website\Services\ProfileShareData::text($usr, $publicSha
                             <i data-lucide="house" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">Native Place</span>
-                                <span class="pd-info-value">{{$usr->native_place}},{{$usr->state_living_in}}</span>
+                                <span class="pd-info-value">{{ collect([$usr->native_place, $usr->state_living_in])->filter()->implode(', ') ?: 'Not provided' }}</span>
                             </div>
                         </div>
                         <div class="pd-info-row pd-field-card">
@@ -366,28 +366,28 @@ $publicShareText = \App\Website\Services\ProfileShareData::text($usr, $publicSha
                             <i data-lucide="utensils" width="16" height="16"></i>
                             <div>
                                 <span class="pd-lc-label">Diet</span>
-                                <span class="pd-lc-value">{{$usr->diet}}</span>
+                                <span class="pd-lc-value">{{ \App\Support\ProfileValue::text($usr->diet) }}</span>
                             </div>
                         </div>
                         <div class="pd-lifestyle-chip">
                             <i data-lucide="cigarette-off" width="16" height="16"></i>
                             <div>
                                 <span class="pd-lc-label">Smoking</span>
-                                <span class="pd-lc-value">{{$usr->is_smoking}}</span>
+                                <span class="pd-lc-value">{{ \App\Support\ProfileValue::text($usr->is_smoking) }}</span>
                             </div>
                         </div>
                         <div class="pd-lifestyle-chip">
                             <i data-lucide="wine-off" width="16" height="16"></i>
                             <div>
                                 <span class="pd-lc-label">Drinking</span>
-                                <span class="pd-lc-value">{{$usr->is_drinking}}</span>
+                                <span class="pd-lc-value">{{ \App\Support\ProfileValue::text($usr->is_drinking) }}</span>
                             </div>
                         </div>
                         <div class="pd-lifestyle-chip">
                             <i data-lucide="accessibility" width="16" height="16"></i>
                             <div>
                                 <span class="pd-lc-label">Disability</span>
-                                <span class="pd-lc-value">{{$usr->any_disability}}</span>
+                                <span class="pd-lc-value">{{ \App\Support\ProfileValue::text($usr->any_disability) }}</span>
                             </div>
                         </div>
                     </div>
@@ -415,21 +415,21 @@ $publicShareText = \App\Website\Services\ProfileShareData::text($usr, $publicSha
                             <i data-lucide="calendar-heart" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">Age Range</span>
-                                <span class="pd-info-value">{{$usr->partner_age_from}} - {{$usr->partner_age_to}}</span>
+                                <span class="pd-info-value">{{ \App\Support\ProfileValue::range((int) $usr->partner_age_from ?: null, (int) $usr->partner_age_to ?: null) }}</span>
                             </div>
                         </div>
                         <div class="pd-info-row pd-field-card">
                             <i data-lucide="ruler" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">Height Range</span>
-                                <span class="pd-info-value">{{$usr->partner_height_from}} - {{$usr->partner_height_to}}"</span>
+                                <span class="pd-info-value">{{ \App\Support\HeightFormatter::partnerRange($usr->partner_height_from, $usr->partner_height_to) }}</span>
                             </div>
                         </div>
                         <div class="pd-info-row pd-field-card">
                             <i data-lucide="heart-handshake" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">Marital Status</span>
-                                <span class="pd-info-value">{{ filled($usr->looking_for) ? $usr->looking_for : 'Not provided' }}</span>
+                                <span class="pd-info-value">{{ \App\Support\ProfileValue::text($usr->looking_for) }}</span>
                             </div>
                         </div>
                         <div class="pd-info-row pd-field-card">
@@ -457,7 +457,7 @@ $publicShareText = \App\Website\Services\ProfileShareData::text($usr, $publicSha
                             <i data-lucide="sparkles" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">Is Manglik</span>
-                                <span class="pd-info-value">{{ filled($usr->is_partner_manglik) ? $usr->is_partner_manglik : 'Not provided' }}</span>
+                                <span class="pd-info-value">{{ \App\Support\ProfileValue::text($usr->is_partner_manglik) }}</span>
                             </div>
                         </div>
                         <div class="pd-info-row pd-field-card">
@@ -478,7 +478,7 @@ $publicShareText = \App\Website\Services\ProfileShareData::text($usr, $publicSha
                             <i data-lucide="indian-rupee" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">Annual Income</span>
-                                <span class="pd-info-value">{{$usr->partner_annual_income_from}} - {{$usr->partner_annual_income_to}}</span>
+                                <span class="pd-info-value">{{ \App\Support\ProfileValue::range($usr->partner_annual_income_from, $usr->partner_annual_income_to) }}</span>
                             </div>
                         </div>
                     </div>
@@ -494,8 +494,13 @@ $publicShareText = \App\Website\Services\ProfileShareData::text($usr, $publicSha
                     <h2 class="pd-section-title">About</h2>
                 </div>
                 <div class="pd-section-body">
+                    @php
+                        $aboutHeight = \App\Support\HeightFormatter::format($usr->height, '');
+                        $aboutFacts = collect([$aboutHeight ? $aboutHeight . ' tall' : null, $usr->age_years ? $usr->age_years . ' years old' : null])->filter()->implode(' and ');
+                        $aboutPlace = collect([$usr->city_living_in, $usr->state_living_in])->filter()->implode(', ');
+                    @endphp
                     <p class="pd-about-text">
-                        Thank you for visiting my profile. I am {{$usr->height}} and {{$usr->age_years}} years old. I belong to {{$usr->city_living_in}}, {{$usr->state_living_in}}. I am looking for a suitable match. If you find my profile suitable, please contact me.
+                        Thank you for visiting my profile. @if($aboutFacts)I am {{ $aboutFacts }}. @endif @if($aboutPlace)I belong to {{ $aboutPlace }}. @endif I am looking for a suitable match. If you find my profile suitable, please contact me.
                     </p>
                 </div>
             </div>

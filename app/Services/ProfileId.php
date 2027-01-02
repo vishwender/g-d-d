@@ -15,6 +15,12 @@ class ProfileId
         };
     }
 
+    /** An ID in the site's format that no member can have, for hints and placeholders. */
+    public static function example(?string $site): string
+    {
+        return self::prefix($site) === null ? '' : self::forSite($site, 0);
+    }
+
     public static function forSite(?string $site, int $memberId): string
     {
         $prefix = self::prefix($site);

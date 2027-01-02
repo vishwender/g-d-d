@@ -1238,7 +1238,7 @@ const RangeSliderManager = {
 
         for (let i = 0; i < 28; i++) {
 
-            labels.push(`${feet}'${inches}"`);
+            labels.push(`${feet} ft ${inches} in`);
 
             inches++;
 

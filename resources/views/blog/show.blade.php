@@ -35,7 +35,18 @@
         <p class="article-lead">{{ strip_tags($post->excerpt) }}</p>
       @endif
 
-      <div class="article-content">{!! $post->content !!}</div>
+      @if ($contents)
+        <nav class="article-contents" aria-labelledby="contents-heading">
+          <h2 id="contents-heading">In this article</h2>
+          <ol>
+            @foreach ($contents as $id => $heading)
+              <li><a href="#{{ $id }}">{{ $heading }}</a></li>
+            @endforeach
+          </ol>
+        </nav>
+      @endif
+
+      <div class="article-content">{!! $content !!}</div>
     </div>
   </article>
 

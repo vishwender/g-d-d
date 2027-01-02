@@ -3,6 +3,7 @@
 // Printable member profile: /member_pro.php?uid=<base64 member ID>, e.g. uid=Nw== for member 7.
 // Uses this installation's own site and database, both set in .env.
 
+use App\Support\HeightFormatter;
 use App\Website\Services\ProfilePhotoUrl;
 use App\Website\Support\SiteContext;
 use Illuminate\Contracts\Http\Kernel;
@@ -48,9 +49,6 @@ try {
 		http_response_code(404);
 		exit('Member not found.');
 	}
-	$heightLabel = fn ($value) => $value ? $db->table('heights')->where('height_value', $value)->value('height') : null;
-	$row['partner_height_from_label'] = $heightLabel($row['partner_height_from']);
-	$row['partner_height_to_label'] = $heightLabel($row['partner_height_to']);
 
 	$photoUrl = ! empty($row['photo'])
 		&& ($row['photo_approved'] === 'Yes' || trim((string) $row['photo_approved']) === '')
@@ -652,7 +650,7 @@ function profileEscape($value): string
 	<?php
 	$profile_id = $row['profile_id'];
 	$full_name = $row['full_name'];
-	$height = $row['height'];
+	$height = HeightFormatter::format($row['height'], 'Not provided');
 	$gender = $row['gender'];
 	$religion = $row['religion'];
 	$mother_tongue = $row['mother_tongue'];
@@ -688,8 +686,7 @@ function profileEscape($value): string
 	$partner_religion = $row['partner_religion'];
 	$partner_mothertongue = $row['partner_mothertongue'];
 	$partner_cast = $row['partner_cast'];
-	$partner_height_from = $row['partner_height_from_label'] ?? $row['partner_height_from'];
-	$partner_height_to = $row['partner_height_to_label'] ?? $row['partner_height_to'];
+	[$partner_height_from, $partner_height_to] = HeightFormatter::partnerBounds($row['partner_height_from'], $row['partner_height_to'], 'Not provided');
 	$partner_education = $row['partner_education'];
 	// Older records store ".0" when no income was given. "0.0" is left as is: it also starts ranges such as 0.0 to 50.0.
 	$incomeLabel = fn ($value) => in_array(trim((string) $value), ['', '.0'], true) ? 'Not provided' : $value;
@@ -744,7 +741,7 @@ function profileEscape($value): string
 					<p>
 						<b>Religion:</b> <?php echo profileEscape($religion); ?><br>
 						<b>Mother Tongue:</b> <?php echo profileEscape($mother_tongue); ?><br>
-						<b>Cast: </b><?php echo profileEscape($cast); ?> (<?php echo profileEscape($sub_cast); ?>)<br>
+						<b>Caste: </b><?php echo profileEscape($cast); ?> (<?php echo profileEscape($sub_cast); ?>)<br>
 						<b>Gotra:</b> <?php echo profileEscape($gotra); ?><br>
 						<b>Manglik:</b> <?php echo profileEscape($manglik); ?><br>
 						<b>Marital Status: </b><?php echo profileEscape($marital_status); ?><br>
@@ -795,7 +792,7 @@ function profileEscape($value): string
 						<b>Partner Country :</b> <?php echo profileEscape($partner_country); ?><br>
 						<b>Partner Religion :</b> <?php echo profileEscape($partner_religion); ?><br>
 						<b>Partner Mother Tongue :</b> <?php echo profileEscape($partner_mothertongue); ?><br>
-						<b>Partner Cast :</b> <?php echo profileEscape($partner_cast); ?><br>
+						<b>Partner Caste :</b> <?php echo profileEscape($partner_cast); ?><br>
 						<b>Partner Height From :</b> <?php echo profileEscape($partner_height_from); ?><br>
 						<b>Partner Height To :</b> <?php echo profileEscape($partner_height_to); ?><br>
 						<b>Partner Education :</b> <?php echo profileEscape($partner_education); ?><br>

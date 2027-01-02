@@ -400,7 +400,7 @@
      } else clearError(religionInput, document.getElementById('religionError'));
 
      if (!castInput.value) {
-       showError(castInput, document.getElementById('castError'), 'Please select your cast');
+       showError(castInput, document.getElementById('castError'), 'Please select your caste');
        valid = false;
      } else clearError(castInput, document.getElementById('castError'));
 

@@ -104,6 +104,8 @@
       return map[key] || 'Select...';
     }
 
+    function heightLabel(inches) { return Math.floor(inches / 12) + ' ft ' + (inches % 12) + ' in'; }
+    // Sent to the server, which matches saved heights such as 5.6.
     function formatHeight(inches) { return Math.floor(inches / 12) + '.' + (inches % 12); }
 
     // ===== DUAL RANGE SLIDERS =====
@@ -132,7 +134,7 @@
     }
 
     initRange('ageMin','ageMax','ageMinDisplay','ageMaxDisplay','ageFill', (v) => v);
-    initRange('htMin','htMax','htMinDisplay','htMaxDisplay','htFill', formatHeight);
+    initRange('htMin','htMax','htMinDisplay','htMaxDisplay','htFill', heightLabel);
 
     // ===== SUMMARY UPDATE =====
     function updateSummary() {
@@ -144,7 +146,7 @@
       if (ageMin != 18 || ageMax != 70) chips.push(`Age: ${ageMin}–${ageMax} yrs`);
 
       const htMin = document.getElementById('htMin').value, htMax = document.getElementById('htMax').value;
-      if (htMin != 54 || htMax != 84) chips.push(`Height: ${formatHeight(htMin)}–${formatHeight(htMax)} ft`);
+      if (htMin != 54 || htMax != 84) chips.push(`Height: ${heightLabel(htMin)} – ${heightLabel(htMax)}`);
 
       const incMin = document.getElementById('incMin').value, incMax = document.getElementById('incMax').value;
       if (incMin || incMax) chips.push(`Income: ${incMin || "Any"}–${incMax || "Any"} LPA`);
@@ -235,6 +237,6 @@
       Object.keys(selected).forEach(key => { selected[key] = []; renderChips(key); renderList(key, DATA[key]); });
       // Re-init sliders
       initRange('ageMin','ageMax','ageMinDisplay','ageMaxDisplay','ageFill', (v) => v);
-      initRange('htMin','htMax','htMinDisplay','htMaxDisplay','htFill', formatHeight);
+      initRange('htMin','htMax','htMinDisplay','htMaxDisplay','htFill', heightLabel);
       updateSummary();
     }

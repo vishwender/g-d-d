@@ -38,7 +38,7 @@
                                 id="profileIdInput"
                                 name="profile_id"
                                 class="sbid-input"
-                                placeholder="Enter profile id"
+                                placeholder="Enter profile ID"
                                 autocomplete="off"
                                 autocorrect="off"
                                 spellcheck="false"
@@ -61,7 +61,7 @@
                     </div>
                     <p class="sbid-hint">
                         <i data-lucide="info" width="12" height="12"></i>
-                        Profile IDs are in the format <strong>HIMXXXXX</strong>. You can find it on any member's profile card.
+                        Profile IDs look like <strong>{{ \App\Services\ProfileId::example(config('site.current.code')) }}</strong>. You can find it on any member's profile card.
                     </p>
                 </div>
             </form>
