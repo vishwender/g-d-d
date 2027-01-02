@@ -133,6 +133,11 @@
              line-height: 1.2;
          }
 
+         /* The card is white in both themes, so dark mode must not lighten its heading. */
+         .app-download-popup .app-download-popup__card h2 {
+             color: #2c2a27;
+         }
+
          .app-download-popup h2 strong {
              color: var(--site-primary);
          }

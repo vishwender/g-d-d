@@ -298,24 +298,52 @@
          $instagramProfile = $siteSocial['instagram'] ?? null;
          @endphp
          @if(config('site.current.instagram.enabled') && $instagramPosts->isNotEmpty())
-         <section class="home-instagram wrap" id="instagram" aria-labelledby="instagram-title">
-             <h2 id="instagram-title">Latest <span class="heading-accent">from Instagram</span></h2>
-             <ul class="instagram-row">
-                 @foreach($instagramPosts as $item)
-                 <li>
-                     <a href="{{ $item['permalink'] }}" target="_blank" rel="noopener noreferrer">
-                         <img
-                             src="{{ $item['thumbnail_url'] ?? $item['media_url'] }}"
-                             alt="Instagram post: {{ \Illuminate\Support\Str::limit(\Illuminate\Support\Str::squish($item['caption'] ?? '') ?: 'view on Instagram', 120) }}"
-                             loading="lazy" decoding="async" referrerpolicy="no-referrer"
-                             onerror="this.closest('li').hidden = true">
-                     </a>
-                 </li>
-                 @endforeach
-             </ul>
-             @if(filled($instagramProfile))
-             <a class="more outline public-cta public-cta-secondary" href="{{ $instagramProfile }}" target="_blank" rel="noopener noreferrer">Follow us on Instagram</a>
-             @endif
+         <section class="home-instagram" id="instagram" aria-labelledby="instagram-title">
+             <div class="wrap">
+                 <h2 id="instagram-title">Latest <span class="heading-accent">from Instagram</span></h2>
+                 <p class="section-tagline">New rishtas and updates from our page.</p>
+                 <div class="section-heart" aria-hidden="true"><i data-lucide="heart"></i></div>
+                 @if(filled($instagramProfile))
+                 @php
+                 $instagramHandle = trim((string) parse_url($instagramProfile, PHP_URL_PATH), '/');
+                 @endphp
+                 <a class="public-cta public-cta-secondary instagram-follow" href="{{ $instagramProfile }}" target="_blank" rel="noopener noreferrer">
+                     <span>Follow us on Instagram</span>
+                     @if(preg_match('/^[\w.]+$/', $instagramHandle))
+                     <span>{{ '@' . $instagramHandle }}</span>
+                     @endif
+                 </a>
+                 @endif
+                 <ul class="instagram-row">
+                     @foreach($instagramPosts as $item)
+                     @php
+                     // Hashtags are for Instagram's own search; they only add noise here.
+                     $instagramCaption = \Illuminate\Support\Str::squish(preg_replace('/#[\p{L}\p{M}\p{N}_]+/u', '', $item['caption'] ?? '') ?? '');
+                     $instagramTime = strtotime((string) ($item['timestamp'] ?? ''));
+                     @endphp
+                     <li>
+                         <a class="instagram-card" href="{{ $item['permalink'] }}" target="_blank" rel="noopener noreferrer">
+                             <img
+                                 src="{{ $item['thumbnail_url'] ?? $item['media_url'] }}"
+                                 alt="{{ $instagramCaption === '' ? 'Instagram post' : '' }}"
+                                 loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                                 onerror="this.closest('li').hidden = true">
+                             <span class="instagram-card-body">
+                                 @if($instagramCaption !== '')
+                                 <span class="instagram-caption">{{ \Illuminate\Support\Str::limit($instagramCaption, 140) }}</span>
+                                 @endif
+                                 <span class="instagram-card-foot">
+                                     @if($instagramTime)
+                                     <time datetime="{{ date('Y-m-d', $instagramTime) }}">{{ date('j M Y', $instagramTime) }}</time>
+                                     @endif
+                                     <span class="instagram-view">View on Instagram</span>
+                                 </span>
+                             </span>
+                         </a>
+                     </li>
+                     @endforeach
+                 </ul>
+             </div>
          </section>
          @endif
 

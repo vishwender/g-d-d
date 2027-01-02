@@ -127,31 +127,85 @@
     .how-card p { text-wrap: wrap; }
 }
 
-/* Instagram: a row on desktop, swiped sideways on smaller screens. Posts are shown whole. */
-.home-instagram { padding-block: 32px; text-align: center; }
+/* Instagram: posters shown whole inside site cards, four on desktop, swiped sideways on smaller screens */
+.home-instagram { padding: 40px 0; background: color-mix(in srgb, var(--brand) 9%, var(--surface)); text-align: center; }
+.home-instagram .section-tagline { background: var(--surface); }
+.instagram-follow { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 6px; max-width: 100%; margin-top: 16px; }
 .instagram-row {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
-    margin: 20px 0 0;
+    max-width: 1080px;
+    margin: 24px auto 0;
     padding: 0;
     list-style: none;
 }
-.instagram-row a { display: block; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
-.instagram-row a:focus-visible { outline: 3px solid var(--brand-ink); outline-offset: 3px; }
-.instagram-row img { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: contain; }
+.instagram-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 6%);
+    color: var(--text);
+    text-align: left;
+    text-decoration: none;
+    transition: transform .2s ease, border-color .2s ease;
+}
+.instagram-card:hover { border-color: var(--brand-ink); transform: translateY(-3px); }
+.instagram-card:focus-visible { outline: 3px solid var(--brand-ink); outline-offset: 3px; }
+.instagram-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--brand) 9%, var(--surface));
+    object-fit: contain;
+}
+.instagram-card-body { display: flex; flex: 1; flex-direction: column; gap: 10px; padding: 12px 4px 4px; }
+.instagram-caption {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+.instagram-card-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; margin-top: auto; font-size: 13px; }
+.instagram-card-foot time { color: var(--muted); }
+.instagram-view { color: var(--brand-ink); font-weight: 700; }
+@media (min-width: 901px) {
+    .instagram-row li:nth-child(n + 5) { display: none; }
+}
 @media (max-width: 900px) {
-    .home-instagram { padding-block: 32px; }
+    .home-instagram { padding: 32px 0; }
     .instagram-row {
         display: flex;
         gap: 12px;
-        margin: 16px -16px 0;
-        padding: 4px 16px 10px;
+        margin: 20px -16px 0;
+        padding: 4px 16px 14px;
         overflow-x: auto;
         scroll-padding-inline: 16px;
         scroll-snap-type: x proximity;
     }
-    .instagram-row li { flex: 0 0 min(220px, 60vw); scroll-snap-align: start; }
+    .instagram-row li { flex: 0 0 min(250px, 68vw); scroll-snap-align: start; }
+}
+/* Dark: a deep shade of the brand colour, with lighter cards so they stand out from it */
+html[data-theme="dark"] .home-instagram {
+    --card: color-mix(in srgb, var(--brand) 20%, #25282a);
+    background: color-mix(in srgb, var(--brand) 24%, #0d0f10);
+}
+html[data-theme="dark"] .home-instagram :is(.section-tagline, .instagram-follow, .instagram-card) { background: var(--card); }
+html[data-theme="dark"] .instagram-card { border-color: color-mix(in srgb, var(--brand-ink) 30%, var(--card)); box-shadow: 0 8px 24px rgb(0 0 0 / 30%); }
+html[data-theme="dark"] .instagram-card img { background: color-mix(in srgb, var(--brand) 24%, #0d0f10); }
+html[data-theme="dark"] .instagram-card:hover { border-color: var(--brand-ink); }
+html[data-theme="dark"] .instagram-follow:hover { background: color-mix(in srgb, var(--brand) 40%, #25282a); }
+@media (prefers-reduced-motion: reduce) {
+    .instagram-card { transition: none; }
+    .instagram-card:hover { transform: none; }
 }
 
 /* App */
