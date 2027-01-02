@@ -5,9 +5,9 @@
 
 /* ---- Layout ---- */
 .ep-main.mp-page {
-  max-width: 1240px;
+  max-width: var(--content-max);
   margin: 0 auto;
-  padding: clamp(24px, 4vw, 56px) clamp(4px, 2vw, 24px) 60px;
+  padding: 0 var(--page-gutter);
 }
 
 /* ---- Page Header ---- */

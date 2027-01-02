@@ -3,21 +3,18 @@
     --mp-accent: var(--site-primary, #b92c3d);
     --mp-tint: color-mix(in srgb, var(--mp-accent) 7%, var(--color-surface, #fff));
     --mp-border: var(--color-border, #e7e3e3);
-    max-width: 1240px;
+    max-width: var(--content-max);
     margin: 0 auto;
-    padding: clamp(24px, 4vw, 56px) clamp(4px, 2vw, 24px) 60px;
+    padding: 0 var(--page-gutter);
     color: var(--color-text, #262126);
 }
 .mp-page * { box-sizing: border-box; }
 .mp-page svg { width: 20px; height: 20px; flex-shrink: 0; }
 .mp-back { display: inline-flex; align-items: center; gap: 8px; color: var(--color-text-muted); font-size: 13px; margin-bottom: 24px; }
 .mp-back:hover { color: var(--brand-ink, var(--mp-accent)); }
-.mp-heading { text-align: center; max-width: 740px; margin: 0 auto 54px; }
-.mp-eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; border: 1px solid color-mix(in srgb, var(--mp-accent) 18%, transparent); border-radius: 30px; background: var(--mp-tint); color: var(--brand-ink, var(--mp-accent)); font-size: 10px; font-weight: 750; letter-spacing: 1.7px; }
-.mp-eyebrow svg { width: 15px; height: 15px; }
-.mp-heading h1 { margin: 22px 0 16px; font-size: clamp(29px, 3.6vw, 46px); font-weight: 750; line-height: 1.17; letter-spacing: -1.6px; }
-.mp-heading h1 span { color: var(--brand-ink, var(--mp-accent)); }
-.mp-heading > p { max-width: 530px; margin: 0 auto; color: var(--color-text-muted); font-size: 15px; line-height: 1.75; }
+.mp-heading { max-width: 740px; margin: 0 0 20px; }
+.mp-heading h1 { margin: 0 0 8px; font-size: clamp(26px, 3vw, 34px); font-weight: 750; line-height: 1.2; letter-spacing: -.8px; overflow-wrap: anywhere; }
+.mp-heading > p { margin: 0; color: var(--color-text-muted); font-size: 15px; line-height: 1.7; }
 .mp-section-heading { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 22px; }
 .mp-overline { display: block; color: var(--color-text-muted); font-size: 10px; font-weight: 700; letter-spacing: 1.6px; margin-bottom: 8px; }
 .mp-section-heading h2 { margin: 0; font-size: 23px; font-weight: 700; overflow-wrap: anywhere; }
@@ -25,7 +22,7 @@
 .mp-detail svg { width: 15px; height: 15px; }
 .mp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 20px; align-items: stretch; }
 .mp-card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 28px; border: 1px solid var(--mp-border); border-radius: 20px; background: var(--color-surface, #fff); box-shadow: 0 5px 20px rgba(25, 15, 25, .025); }
-.mp-card--recommended { border: 2px solid var(--mp-accent); padding: 27px; box-shadow: 0 12px 35px color-mix(in srgb, var(--mp-accent) 10%, transparent); background: linear-gradient(180deg, var(--mp-tint), var(--color-surface) 48%); }
+.mp-card--recommended { border: 2px solid var(--mp-accent); padding: 27px; box-shadow: 0 12px 35px color-mix(in srgb, var(--mp-accent) 10%, transparent); background: var(--mp-tint); }
 .mp-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 22px; }
 .mp-plan-icon, .mp-small-icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 13px; background: var(--mp-tint); color: var(--brand-ink, var(--mp-accent)); flex-shrink: 0; }
 .mp-badge { border-radius: 30px; padding: 6px 10px; background: var(--mp-accent); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .2px; }

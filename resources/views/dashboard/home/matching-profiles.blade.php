@@ -2,10 +2,8 @@
 <section class="profile-row-section matching-bg container-xxl home-profile-section" aria-label="Matching Profiles">
     <div class="section-header">
         <div class="section-title-group">
-            <span class="home-section-eyebrow"><i data-lucide="heart-handshake" aria-hidden="true"></i> CHOSEN FOR YOU</span>
             <h2 class="section-title">Matching Profiles</h2>
-            <p class="home-section-description">Meet people who share your preferences and hopes for the future.</p>
-            <span class="section-badge">For You</span>
+            <p class="home-section-description">Members who fit your partner preferences.</p>
         </div>
         <a href="{{ route('recent-profiles', ['profile' => 'matching']) }}" class="section-view-all section-view-all-right">View All <i data-lucide="arrow-right" width="14" height="14"></i></a>
     </div>

@@ -179,7 +179,7 @@
         <i data-lucide="x" width="18" height="18"></i>
       </button>
 
-      <div class="pqv-heading"><span class="pqv-overline">YOUR ACCOUNT</span><h2>Everything at a glance.</h2></div>
+      <div class="pqv-heading"><h2>Your account</h2></div>
       <div class="pqv-user-row">
         <div class="pqv-avatar-wrap">
           <img data-photo-fallback="{{ asset('images/profile_photos/' . (strtolower(trim((string) $dashboardMember?->gender)) === 'female' ? 'girl.jpg' : 'boy.jpg')) }}" src="{{ $dashboardMember?->photo ? \App\Website\Services\ProfilePhotoUrl::get($dashboardMember->photo) : asset('images/profile_photos/' . (strtolower(trim((string) $dashboardMember?->gender)) === 'female' ? 'girl.jpg' : 'boy.jpg')) }}" alt="{{ $dashboardMember?->full_name ?? 'User' }}" width="104" height="104" loading="lazy" class="pqv-avatar" id="quickViewProfileAvatar" />

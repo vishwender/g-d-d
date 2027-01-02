@@ -32,7 +32,15 @@ body.public-site {
     overflow-x: clip;
 }
 
+/* The footer stays at the bottom of the screen on short pages. */
+body.public-site {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+}
+
 body.public-site > main {
+    flex: 1 0 auto;
     width: 100%;
     min-width: 0;
 }
@@ -48,14 +56,13 @@ html[data-theme="dark"] body {
     color: var(--text, #211d1c);
 }
 
+/* Content is always visible; only its position moves, so fast scrolling never shows blank areas. */
 .reveal {
-    opacity: 0;
     transform: translateY(18px);
-    transition: opacity 0.55s ease, transform 0.55s ease, box-shadow 0.25s ease;
+    transition: transform 0.55s ease, box-shadow 0.25s ease;
 }
 
 .reveal.is-visible {
-    opacity: 1;
     transform: translateY(0);
 }
 

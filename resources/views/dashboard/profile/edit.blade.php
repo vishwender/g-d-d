@@ -24,13 +24,11 @@ $sectionStatus = fn (string $section): bool => $sectionCompletion[$section] ?? f
     </a>
 
     <header class="mp-heading">
-        <span class="mp-eyebrow"><i data-lucide="heart-handshake" aria-hidden="true"></i> LET YOUR STORY SHINE</span>
-        <h1 id="edit-profile-heading">A little more about you.<br><span>A step closer to your person.</span></h1>
-        <p>Keep your profile up to date and help the right person get to know you.</p>
+        <h1 id="edit-profile-heading">Edit profile</h1>
+        <p>Complete profiles are easier for the right person to find.</p>
     </header>
 
     <div class="ep-page-header">
-        <div><span class="mp-overline">YOUR STORY</span><h2 class="ep-page-title">Edit profile</h2></div>
         <!-- Overall completion bar -->
         <div class="ep-overall-completion">
             <span class="ep-completion-label">Profile Completion</span>

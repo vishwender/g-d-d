@@ -16,9 +16,8 @@
     </a>
 
     <header class="mp-heading">
-        <span class="mp-eyebrow"><i data-lucide="wallet" aria-hidden="true"></i> READY FOR YOUR NEXT STEP</span>
-        <h1 id="wallet-heading">Your wallet.<br><span>More ways to connect.</span></h1>
-        <p>Manage your balance, explore recharge offers, and keep track of your transactions.</p>
+        <h1 id="wallet-heading">Wallet</h1>
+        <p>Add money, see offers and check your transactions.</p>
     </header>
 
     <!-- Skeleton Loader -->

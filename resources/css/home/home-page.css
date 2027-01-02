@@ -53,14 +53,14 @@
 }
 
 /* How it works: numbers joined by a thin line, over solid rose, peach, marigold and leaf cards (kept unlike "Why choose") */
-.home-how { padding: clamp(36px, 4.5vw, 60px) 0; background: var(--surface); color: var(--text); text-align: center; }
+.home-how { padding: clamp(28px, 3vw, 40px) 0; background: var(--surface); color: var(--text); text-align: center; }
 .home-steps {
     --gap: 20px;
     --dot: 52px;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--gap);
-    margin: 32px 0 0;
+    margin: 24px 0 0;
     padding: 0;
     list-style: none;
 }
@@ -128,12 +128,12 @@
 }
 
 /* Instagram: a row on desktop, swiped sideways on smaller screens. Posts are shown whole. */
-.home-instagram { padding-block: 44px; text-align: center; }
+.home-instagram { padding-block: 32px; text-align: center; }
 .instagram-row {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 20px;
-    margin: 28px 0 0;
+    margin: 20px 0 0;
     padding: 0;
     list-style: none;
 }
@@ -159,7 +159,7 @@
     grid-template-columns: minmax(0, 1fr) 300px;
     justify-content: center;
     min-height: 0;
-    padding: 48px max(32px, calc((100% - 1000px) / 2));
+    padding: 36px max(32px, calc((100% - 1000px) / 2));
 }
 .public-home .app-download-content h2 { color: #fff; text-align: left; }
 .public-home .app-store-buttons { margin-bottom: 0; }
@@ -171,8 +171,8 @@
 .public-home .phone-mockup-secondary { margin-top: 28px; }
 
 /* Stories */
-.public-home .stories { padding-block: 44px; }
-.public-home .story-grid { margin-top: 28px; }
+.public-home .stories { padding-block: 32px; }
+.public-home .story-grid { margin-top: 20px; }
 .public-home .story-grid b { font-size: 16px; }
 .public-home .story-grid p { font-size: 15px; }
 

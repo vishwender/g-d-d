@@ -64,6 +64,24 @@ class Member extends Authenticatable
         return $this->belongsTo(MembershipPlan::class, 'plan_id');
     }
 
+    public function isVerified(): bool
+    {
+        return strtolower(trim((string) $this->member_type)) === 'verified';
+    }
+
+    /** Holds a plan from the Premium Membership range that has not run out. */
+    public function isPremium(): bool
+    {
+        $plan = $this->membershipPlan;
+        $activated = strtotime((string) $this->plan_activation_date);
+        if (! $plan || ! $activated || $activated <= 0
+            || ! str_contains(strtolower((string) $plan->membershipType?->plan_name), 'premium')) {
+            return false;
+        }
+
+        return now()->startOfDay()->lte(\Carbon\Carbon::createFromTimestamp($activated)->addDays((int) $plan->duration_days));
+    }
+
     /*
     |--------------------------------------------------------------------------
     | Accessors

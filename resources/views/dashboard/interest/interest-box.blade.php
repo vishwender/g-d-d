@@ -11,19 +11,13 @@
 <!-- ── MAIN ── -->
 <div class="mp-page int-page" id="int-main" aria-labelledby="interest-heading">
     <header class="mp-heading">
-        <span class="mp-eyebrow"><i data-lucide="heart-handshake" aria-hidden="true"></i> CONNECTIONS START HERE</span>
-        <h1 id="interest-heading">A little interest.<br><span>A meaningful beginning.</span></h1>
-        <p>See who’s interested, follow your connections, and take the next step.</p>
+        <h1 id="interest-heading">Interest box</h1>
+        <p>See who is interested in you, and follow up on interests you sent.</p>
     </header>
 
     <!-- PAGE HEADER -->
     <div class="int-page-header">
         <div class="int-page-title-row">
-            <div class="int-page-title-wrap">
-                <span class="mp-small-icon"><i data-lucide="inbox" aria-hidden="true"></i></span>
-                <div><span class="mp-overline">YOUR CONNECTIONS</span><h2 class="int-page-title">Interest box</h2></div>
-            </div>
-
             <!-- Received / Sent Toggle -->
             <div class="int-toggle-wrap" role="group" aria-label="View received or sent interests">
                 <button class="int-toggle-btn active" id="btnReceived" data-mode="received" aria-pressed="true">
@@ -37,21 +31,6 @@
             </div>
         </div>
 
-        <!-- Summary counts -->
-        <div class="int-summary-row" id="intSummaryRow">
-            <div class="int-summary-chip pending" id="summaryPending">
-                <i data-lucide="clock" width="13" height="13"></i>
-                <span class="sc-num" id="cntPending">00</span> Pending
-            </div>
-            <div class="int-summary-chip accepted" id="summaryAccepted">
-                <i data-lucide="check-circle" width="13" height="13"></i>
-                <span class="sc-num" id="cntAccepted">0</span> Accepted
-            </div>
-            <div class="int-summary-chip rejected" id="summaryRejected">
-                <i data-lucide="x-circle" width="13" height="13"></i>
-                <span class="sc-num" id="cntRejected">0</span> Rejected
-            </div>
-        </div>
     </div>
 
     <!-- TAB BAR -->
@@ -141,6 +120,11 @@
             </div>
             <div class="int-skeleton-grid" id="skelRejected" style="display:none;"></div>
         </section>
+
+        <div class="int-load-more" id="intLoadMore" hidden>
+            <p id="intLoadMoreCount" aria-live="polite"></p>
+            <button type="button" class="mp-button mp-button--outline" id="intLoadMoreBtn">Load more</button>
+        </div>
 
     </div><!-- /panels-wrap -->
 </div>

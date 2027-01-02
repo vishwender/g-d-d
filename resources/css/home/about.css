@@ -1,9 +1,9 @@
 /* Keep CMS headings separate from the large editorial section titles. */
 .public-site .about-intro-v2 {
     grid-template-columns: minmax(0, 1fr);
-    gap: clamp(1.5rem, 3vw, 2.5rem);
+    gap: 1.5rem;
     align-items: start;
-    padding: clamp(3.5rem, 7vw, 6rem) 0;
+    padding: clamp(1.75rem, 3.5vw, 2.75rem) 0 2rem;
 }
 
 .public-site .about-intro-v2 > div { min-width: 0; }
@@ -55,7 +55,7 @@
 }
 
 .public-site .about-cms :is(h1, h2) {
-    margin-top: 2.75rem !important;
+    margin-top: 1.75rem !important;
     padding-bottom: .75rem;
     border-bottom: 1px solid var(--line);
     font-size: clamp(1.5rem, 2.3vw, 2rem) !important;
@@ -85,8 +85,8 @@
 /* Keep the promise feature aligned with the current tenant-aware public theme. */
 .public-site .about-story {
     position: relative;
-    width: min(1180px, calc(100% - 48px));
-    min-height: 500px;
+    width: min(1320px, calc(100% - 64px));
+    min-height: 400px;
     margin: 0 auto;
     overflow: hidden;
     border: 1px solid var(--line);
@@ -107,7 +107,7 @@
     pointer-events: none;
 }
 
-.public-site .about-story-visual { position: relative; min-height: 500px; }
+.public-site .about-story-visual { position: relative; min-height: 400px; }
 .public-site .about-story-visual::after {
     content: "";
     position: absolute;
@@ -120,7 +120,7 @@
 .public-site .about-story > .about-story-copy {
     position: relative;
     z-index: 1;
-    padding: clamp(2.5rem, 6vw, 5rem);
+    padding: clamp(1.75rem, 4vw, 3rem);
 }
 
 .public-site .about-story .editorial-kicker { color: var(--brand-ink); }
@@ -128,7 +128,7 @@
 .public-site .about-story h2 em { color: var(--brand-ink); }
 .public-site .about-story p {
     max-width: 56ch;
-    margin: 1.5rem 0;
+    margin: 1rem 0;
     color: var(--muted);
     font-size: 16px;
     line-height: 1.8;
@@ -152,7 +152,7 @@
 .public-site .about-story .editorial-button:hover { filter: brightness(.92); transform: translateY(-1px); }
 
 @media (max-width: 850px) {
-    .public-site .about-story { width: min(100% - 36px, 1180px); min-height: 0; }
+    .public-site .about-story { width: min(100% - 32px, 1320px); min-height: 0; }
     .public-site .about-story-visual { min-height: 0; height: 340px; }
     .public-site .about-story-visual img { object-position: 78% 35%; }
     .public-site .about-story-visual::after { background: linear-gradient(0deg, color-mix(in srgb, var(--surface) 15%, transparent), transparent 42%); }
@@ -162,7 +162,7 @@
     .public-site .about-story { border-radius: 1.25rem; }
     .public-site .about-story-visual { height: 260px; }
     .public-site .about-story-visual img { object-position: 76% 34%; }
-    .public-site .about-story > .about-story-copy { padding: 2.25rem 1.5rem 2.5rem; }
+    .public-site .about-story > .about-story-copy { padding: 1.5rem; }
     .public-site .about-story p { font-size: 15px; }
 }
 
@@ -179,3 +179,5 @@
     overflow: visible;
     color: var(--brand-ink);
 }
+
+.public-site .about-story h2 { text-align: left; }

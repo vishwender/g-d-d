@@ -10,20 +10,13 @@
 @section('content')
 <section class="mp-page delete-profile-page" aria-labelledby="delete-profile-heading">
     <header class="mp-heading">
-        <span class="mp-eyebrow"><i data-lucide="heart-handshake" aria-hidden="true"></i> YOUR JOURNEY, YOUR CHOICE</span>
-        <h1 id="delete-profile-heading">Ready to leave?<br><span>We’re here to help.</span></h1>
-        <p>Request to delete your profile and let us know why you’re leaving.</p>
+        <h1 id="delete-profile-heading">Delete profile</h1>
+        <p>Send us a request to delete your profile. Our team reviews every request.</p>
     </header>
-
-    <div class="mp-section-heading">
-        <div><span class="mp-overline">YOUR PROFILE</span><h2>Delete profile</h2></div>
-        <span class="mp-detail"><i data-lucide="shield-check" aria-hidden="true"></i> Reviewed by our team</span>
-    </div>
 
     <div class="dp-grid">
         <form id="deleteProfileForm" class="mp-card dp-form">
             @csrf
-            <div class="mp-card-top"><span class="mp-small-icon"><i data-lucide="message-square-heart" aria-hidden="true"></i></span><span class="mp-overline">HELP US UNDERSTAND</span></div>
             <fieldset class="dp-reasons">
                 <legend>Why are you leaving?</legend>
                 <p class="dp-description">Choose the reason that best describes your decision.</p>
@@ -48,14 +41,13 @@
         </form>
 
         <aside class="mp-card dp-information" aria-labelledby="delete-information-heading">
-            <div class="mp-card-top"><span class="mp-small-icon"><i data-lucide="info" aria-hidden="true"></i></span><span class="mp-overline">BEFORE YOU GO</span></div>
             <h2 id="delete-information-heading">What happens next?</h2>
             <p>Your deletion request will be sent to our team for review.</p>
             <ul class="dp-notes">
                 <li><i data-lucide="clipboard-check" aria-hidden="true"></i><div><strong>A request, then a review</strong><span>Submitting this form sends your request to the administrator.</span></div></li>
                 <li><i data-lucide="user-x" aria-hidden="true"></i><div><strong>Permanent profile removal</strong><span>Once your profile is deleted, your matches, connections and chat history will be removed.</span></div></li>
             </ul>
-            <div class="dp-stay"><span class="mp-overline">STILL EXPLORING?</span><p>You can keep your profile and continue your search at your own pace.</p><a href="{{ route('memberships') }}" class="mp-category-link">Explore memberships <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+            <div class="dp-stay"><p>You can keep your profile and continue your search at your own pace.</p><a href="{{ route('memberships') }}" class="mp-category-link">Explore memberships <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
         </aside>
     </div>
 </section>

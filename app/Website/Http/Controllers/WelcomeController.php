@@ -46,23 +46,46 @@ class WelcomeController extends Controller
 
     public function privacy_policy(): View
     {
-        $data = Page::where('id', 1)->value('privacy_policy');
+        $data = $this->withoutBlankLines(Page::where('id', 1)->value('privacy_policy'));
 
         return view('pages.privacy-policy', compact('data'));
     }
 
     public function refund_policy(): View
     {
-        $data = Page::where('id', 1)->value('refund_policy');
+        $data = $this->withoutBlankLines(Page::where('id', 1)->value('refund_policy'));
 
         return view('pages.refund-policy', compact('data'));
     }
 
     public function terms_and_conditions(): View
     {
-        $data = Page::where('id', 1)->value('terms_and_conditions');
+        $data = $this->withoutBlankLines(Page::where('id', 1)->value('terms_and_conditions'));
 
         return view('pages.terms-and-conditions', compact('data'));
+    }
+
+    /**
+     * Drops the empty lines that editors leave in pasted text, for display only.
+     * The pages' own CSS spaces the paragraphs.
+     */
+    private function withoutBlankLines(?string $html): string
+    {
+        $html = (string) $html;
+        $blank = '(?:\s|&nbsp;|<br\s*/?>)*+';
+
+        do {
+            $before = $html;
+            $html = preg_replace('~<(p|div|h[1-6])\b[^>]*>'.$blank.'</\1>~iu', ' ', $html) ?? $html;
+            // An empty inline tag may hold the only break between two lines, so keep one.
+            $html = preg_replace_callback(
+                '~<(span|strong|b)\b[^>]*>('.$blank.')</\1>~iu',
+                fn (array $match) => stripos($match[2], '<br') !== false ? '<br>' : ' ',
+                $html,
+            ) ?? $html;
+        } while ($html !== $before);
+
+        return preg_replace('~(?:<br\s*/?>\s*)+(?=<(?:p|div|h[1-6]|ul|ol)\b)~iu', '', $html) ?? $html;
     }
 
     public function child_safety(): View

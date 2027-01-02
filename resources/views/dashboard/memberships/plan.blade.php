@@ -18,15 +18,9 @@
 <section class="mp-page" aria-labelledby="plans-heading">
     <a class="mp-back" href="{{ route('memberships') }}"><i data-lucide="arrow-left" aria-hidden="true"></i> All memberships</a>
     <header class="mp-heading">
-        <span class="mp-eyebrow"><i data-lucide="sparkles" aria-hidden="true"></i> YOUR NEXT CHAPTER</span>
-        <h1 id="plans-heading">More possibilities.<br><span>More meaningful connections.</span></h1>
-        <p>Explore {{ $data['membership']->plan_name }} plans and choose the space you need to find your person.</p>
+        <h1 id="plans-heading">{{ $data['membership']->plan_name }}</h1>
+        <p>The price, contact views and validity are shown for each plan.</p>
     </header>
-
-    <div class="mp-section-heading">
-        <div><span class="mp-overline">COMPARE YOUR OPTIONS</span><h2>{{ $data['membership']->plan_name }}</h2></div>
-        <span class="mp-detail"><i data-lucide="calendar-days" aria-hidden="true"></i> Validity shown for every plan</span>
-    </div>
 
     <div class="mp-grid">
         @forelse($plans as $plan)
@@ -50,7 +44,7 @@
                 <span>For the full plan duration</span>
                 @endif
             </div>
-            <div class="mp-contact-highlight"><strong>{{ number_format((int) $plan->view_contact) }}</strong><span>contact views<br><small>Take the next step</small></span><i data-lucide="contact-round" aria-hidden="true"></i></div>
+            <div class="mp-contact-highlight"><strong>{{ number_format((int) $plan->view_contact) }}</strong><span>contact views</span><i data-lucide="contact-round" aria-hidden="true"></i></div>
             <ul class="mp-features">
                 <li><i data-lucide="check" aria-hidden="true"></i><span><strong>{{ number_format((int) $plan->view_profile) }}</strong> profile views</span></li>
                 <li><i data-lucide="check" aria-hidden="true"></i><span><strong>{{ number_format((int) $plan->view_contact) }}</strong> contact views</span></li>
@@ -67,7 +61,7 @@
     </div>
 
     <div class="mp-information">
-        <section class="mp-information-card" aria-labelledby="membership-about"><span class="mp-small-icon"><i data-lucide="heart-handshake" aria-hidden="true"></i></span><div><h2 id="membership-about">A little more about your membership</h2><p>{{ $data['membership']->plan_description ?: 'Compare the contact views, profile views and validity above to find the right fit.' }}</p></div></section>
+        <section class="mp-information-card" aria-labelledby="membership-about"><span class="mp-small-icon"><i data-lucide="heart-handshake" aria-hidden="true"></i></span><div><h2 id="membership-about">About this membership</h2><p>{{ $data['membership']->plan_description ?: 'Compare the contact views, profile views and validity above to find the right fit.' }}</p></div></section>
         @if(filled($data['membership']->terms_and_conditions))
         <details class="mp-terms"><summary>Membership terms &amp; conditions<i data-lucide="chevron-down" aria-hidden="true"></i></summary><div>{!! nl2br(e($data['membership']->terms_and_conditions)) !!}</div></details>
         @endif

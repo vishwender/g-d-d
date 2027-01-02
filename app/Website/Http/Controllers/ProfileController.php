@@ -10,6 +10,12 @@ use Illuminate\Http\Request;
 
 class ProfileController extends Controller
 {
+    /** Member fields that may be sent to the browser. Keep contact details out. */
+    private const CARD_FIELDS = [
+        'id', 'profile_id', 'full_name', 'gender', 'height', 'religion', 'cast', 'mother_tongue',
+        'marital_status', 'education', 'occupation', 'city_living_in', 'state_living_in',
+    ];
+
     /**
      * Create a new controller instance.
      *
@@ -177,7 +183,7 @@ class ProfileController extends Controller
             $birthDate = Carbon::parse($recent->birth_date_time);
             $diff = $birthDate->diff(Carbon::parse($today));
 
-            $profile = $recent->toArray();
+            $profile = $recent->only(self::CARD_FIELDS);
             $profile['age_years'] = $diff->y;
             $profile['age_months'] = $diff->m;
 
@@ -338,7 +344,7 @@ class ProfileController extends Controller
             $birthDate = Carbon::parse($recent->birth_date_time);
             $diff = $birthDate->diff(Carbon::parse($today));
 
-            $profile = $recent->toArray();
+            $profile = $recent->only(self::CARD_FIELDS);
             $profile['age_years'] = $diff->y;
             $profile['age_months'] = $diff->m;
 

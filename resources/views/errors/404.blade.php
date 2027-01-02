@@ -4,7 +4,8 @@
 
 @push('head')
 <style>
-    .not-found { max-width: 640px; margin: 0 auto; padding: clamp(72px, 14vw, 150px) 24px; text-align: center; }
+    .public-main:has(> .not-found) { display: grid; align-items: center; }
+    .not-found { max-width: 640px; margin: 0 auto; padding: clamp(40px, 6vw, 72px) 24px; text-align: center; }
     .not-found h1 { margin: 0 0 16px; font-size: clamp(32px, 5vw, 48px); line-height: 1.15; }
     .not-found p { margin: 0 auto 32px; max-width: 44ch; font-size: 17px; line-height: 1.7; }
     .not-found-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }

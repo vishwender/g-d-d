@@ -4,78 +4,63 @@
 document.addEventListener("DOMContentLoaded", () => {
   if (window.lucide) window.lucide.createIcons();
 
-  initCarousel();
+  initPhotoViewer();
   initGallery();
   initLikeShortlist();
   initBottomBar();
 });
 
-/* ── CAROUSEL ── */
-function initCarousel() {
-  const slides = document.querySelectorAll(".pd-slide");
-  const dotsContainer = document.getElementById("slideDots");
-  const prevBtn = document.getElementById("slidePrev");
-  const nextBtn = document.getElementById("slideNext");
+/* ── FULL-SCREEN PHOTO VIEWER ── */
+function initPhotoViewer() {
+  const viewer = document.getElementById("photoViewer");
+  if (!viewer) return;
+
+  const photos = JSON.parse(viewer.dataset.photos);
+  const image = document.getElementById("photoViewerImage");
+  const count = document.getElementById("photoViewerCount");
   let current = 0;
-  let autoTimer;
+  let touchStartX = null;
 
-  if (!slides.length) return;
+  const show = (index) => {
+    current = (index + photos.length) % photos.length;
+    // Clear the old photo first, so it does not stay on screen while the next one loads.
+    image.removeAttribute("src");
+    image.dataset.photoFallback = viewer.dataset.fallback;
+    image.src = photos[current];
+    image.alt = `${viewer.getAttribute("aria-label")}, ${current + 1} of ${photos.length}`;
+    if (count) count.textContent = `${current + 1} of ${photos.length}`;
+  };
 
-  // Build dots
-  slides.forEach((_, i) => {
-    const dot = document.createElement("button");
-    dot.className = "pd-dot" + (i === 0 ? " active" : "");
-    dot.setAttribute("aria-label", `Photo ${i + 1}`);
-    dot.addEventListener("click", () => goTo(i));
-    dotsContainer.appendChild(dot);
+  document.querySelectorAll("[data-photo-index]").forEach((button) => {
+    button.addEventListener("click", () => {
+      show(Number(button.dataset.photoIndex));
+      viewer.showModal();
+    });
   });
 
-  function goTo(index) {
-    slides[current].classList.remove("active");
-    dotsContainer.children[current].classList.remove("active");
-    current = (index + slides.length) % slides.length;
-    slides[current].classList.add("active");
-    dotsContainer.children[current].classList.add("active");
-  }
-
-  function startAuto() {
-    autoTimer = setInterval(() => goTo(current + 1), 5000);
-  }
-
-  function stopAuto() {
-    clearInterval(autoTimer);
-  }
-
-  prevBtn?.addEventListener("click", (e) => {
-    e.stopPropagation();
-    stopAuto();
-    goTo(current - 1);
-    startAuto();
+  viewer.addEventListener("click", (event) => {
+    const action = event.target.closest("[data-viewer]")?.dataset.viewer;
+    if (action === "prev") show(current - 1);
+    else if (action === "next") show(current + 1);
+    else if (action === "close" || event.target === viewer) viewer.close();
   });
 
-  nextBtn?.addEventListener("click", (e) => {
-    e.stopPropagation();
-    stopAuto();
-    goTo(current + 1);
-    startAuto();
+  viewer.addEventListener("keydown", (event) => {
+    if (photos.length < 2) return;
+    if (event.key === "ArrowLeft") show(current - 1);
+    if (event.key === "ArrowRight") show(current + 1);
   });
 
-  // Swipe support
-  let touchStartX = 0;
-  const carousel = document.getElementById("heroCarousel");
-  carousel?.addEventListener("touchstart", (e) => {
-    touchStartX = e.changedTouches[0].screenX;
+  // Swipe with one finger; two fingers zoom the page as usual.
+  viewer.addEventListener("touchstart", (event) => {
+    touchStartX = event.touches.length === 1 ? event.touches[0].clientX : null;
   }, { passive: true });
-  carousel?.addEventListener("touchend", (e) => {
-    const diff = touchStartX - e.changedTouches[0].screenX;
-    if (Math.abs(diff) > 40) {
-      stopAuto();
-      diff > 0 ? goTo(current + 1) : goTo(current - 1);
-      startAuto();
-    }
-  });
-
-  startAuto();
+  viewer.addEventListener("touchend", (event) => {
+    if (touchStartX === null || photos.length < 2 || (window.visualViewport?.scale ?? 1) > 1.05) return;
+    const distance = event.changedTouches[0].clientX - touchStartX;
+    touchStartX = null;
+    if (Math.abs(distance) > 50) show(current + (distance < 0 ? 1 : -1));
+  }, { passive: true });
 }
 
 /* ── GALLERY LIGHTBOX ── */

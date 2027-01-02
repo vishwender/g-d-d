@@ -37,7 +37,7 @@
 
         border-radius: 24px;
 
-        padding: 42px 42px 38px;
+        padding: 32px;
 
         box-shadow:
             0 15px 50px rgba(218, 31, 102, 0.10);
@@ -570,8 +570,8 @@
     /* Align password recovery with the public authentication experience. */
     .public-site .forgot-password-page {
         --forgot-accent: var(--brand);
-        min-height: 680px;
-        padding: clamp(2.5rem, 6vw, 5rem) 1rem;
+        min-height: 0;
+        padding: clamp(1.5rem, 3vw, 2.5rem) 1rem;
         background: radial-gradient(circle at 12% 10%, color-mix(in srgb, var(--forgot-accent) 12%, transparent), transparent 28rem), var(--color-bg);
     }
     .public-site .forgot-password-card {

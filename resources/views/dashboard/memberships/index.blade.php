@@ -9,11 +9,9 @@
 @section('content')
 <section class="mp-page" aria-labelledby="membership-heading">
     <header class="mp-heading">
-        <span class="mp-eyebrow"><i data-lucide="heart-handshake" aria-hidden="true"></i> MADE FOR YOUR JOURNEY</span>
-        <h1 id="membership-heading">Your person is worth<br><span>taking the next step.</span></h1>
-        <p>Explore our memberships and find the right way to connect.</p>
+        <h1 id="membership-heading">Membership plans</h1>
+        <p>Compare memberships and choose the one that suits you.</p>
     </header>
-    <div class="mp-section-heading"><div><span class="mp-overline">START HERE</span><h2>Choose your membership</h2></div><span class="mp-detail">Compare plans, benefits &amp; validity</span></div>
     <div class="mp-grid mp-grid--memberships">
         @forelse($data['memberships'] as $membership)
         <a href="{{ route('plans', $membership->id) }}" class="mp-card mp-category">
@@ -27,7 +25,7 @@
         @endforelse
     </div>
     <section class="mp-help" aria-labelledby="membership-help">
-        <div class="mp-help-copy"><span class="mp-small-icon"><i data-lucide="headset" aria-hidden="true"></i></span><div><span class="mp-overline">LET’S TALK IT THROUGH</span><h2 id="membership-help">A little guidance goes a long way.</h2><p>Our team can help you compare memberships and answer your questions.</p></div></div>
+        <div class="mp-help-copy"><span class="mp-small-icon"><i data-lucide="headset" aria-hidden="true"></i></span><div><h2 id="membership-help">Need help choosing?</h2><p>Our team can help you compare memberships and answer your questions.</p></div></div>
         <div class="mp-help-action"><button type="button" id="callbackBtn" class="mp-button mp-button--primary" data-url="{{ route('callback.request') }}" data-status-url="{{ route('callback.status') }}">Request a Callback</button><p class="mp-cooldown"><i data-lucide="clock-3" aria-hidden="true"></i> Request cooldown <span id="timer" role="timer" aria-label="Time until another callback request">00:00</span></p></div>
     </section>
 </section>

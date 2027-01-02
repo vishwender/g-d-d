@@ -4,13 +4,10 @@
 
 /* ---- Layout ---- */
 .ss-main {
-  margin-top: var(--navbar-height, 64px);
-  padding: var(--space-6);
-  min-height: calc(100dvh - var(--navbar-height, 64px));
+  padding: 0 var(--page-gutter, 24px);
   background: var(--color-bg);
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
+  max-width: var(--content-max, 1320px);
+  margin: 0 auto;
 }
 
 /* ---- Page Header ---- */
@@ -787,15 +784,15 @@
 .public-site .ss-main {
   max-width: none;
   margin: 0;
-  padding: 0 0 clamp(4rem, 7vw, 6rem);
+  padding: 0 0 clamp(2rem, 3vw, 2.75rem);
   background: var(--color-bg);
 }
 
 .public-site .ss-page-header {
   position: relative;
   overflow: hidden;
-  margin: 0 0 clamp(2rem, 4vw, 3rem);
-  padding: clamp(3.5rem, 7vw, 6rem) max(24px, calc((100vw - var(--container-max)) / 2));
+  margin: 0 0 1.5rem;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem) max(24px, calc((100vw - var(--container-max)) / 2));
   background:
     radial-gradient(circle at 82% 18%, color-mix(in srgb, var(--color-primary) 13%, transparent) 0 9rem, transparent 9.1rem),
     linear-gradient(135deg, var(--color-primary-soft-2), var(--color-surface));
@@ -879,7 +876,7 @@
 }
 
 .public-site .ss-privacy-banner {
-  margin-bottom: 2rem;
+  margin-bottom: 1.25rem;
   padding: 1rem 1.25rem;
   background: var(--color-primary-soft-2);
   border-color: var(--color-border);
@@ -890,7 +887,7 @@
 .public-site .ss-card-heart,
 .public-site .ss-card-read-more { color: var(--brand-ink, var(--color-primary)); }
 
-.public-site .ss-grid { gap: 1.5rem; }
+.public-site .ss-grid { gap: 1.25rem; }
 .public-site .ss-card { border-radius: 1.5rem; }
 .public-site .ss-card-img-wrap { aspect-ratio: 4 / 3; }
 .public-site .ss-card-body { padding: 1.4rem 1.5rem 1.55rem; }
@@ -909,7 +906,7 @@
 
 /* Tokens for the public layout, without affecting its header or footer. */
 .public-success-stories {
-  --container-max: 1180px;
+  --container-max: 1320px;
   --color-bg: var(--page);
   --color-surface: var(--surface);
   --color-border: var(--border);

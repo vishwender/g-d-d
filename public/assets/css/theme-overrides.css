@@ -203,7 +203,7 @@
 }
 
 .sidebar .sidebar-header {
-  background: linear-gradient(135deg, var(--site-primary), var(--site-secondary));
+  background: var(--site-primary);
 }
 
 .sidebar .sidebar-plan-name {
@@ -260,4 +260,9 @@
   background: #ffffff;
   border-radius: 10px;
   filter: none;
+}
+
+/* The member footer lines up with the page above it. */
+@media (min-width: 901px) {
+  body:has(> .main-content) .public-footer > .wrap { width: min(calc(var(--content-max) - 2 * var(--page-gutter)), calc(100% - 2 * var(--page-gutter))); }
 }

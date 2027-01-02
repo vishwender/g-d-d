@@ -9,62 +9,40 @@
 @endsection
 
 @section('content')
+@php
+$profileFallback = asset('images/profile_photos/' . (strtolower(trim((string) $profile->gender)) === 'female' ? 'girl.jpg' : 'boy.jpg'));
+$viewerPhotos = collect(filled($profile->photo) ? [$profile->profile_photo_url] : [])
+    ->merge($profilegallery->map(fn ($photo) => \App\Website\Services\ProfilePhotoUrl::get($photo->photo)))
+    ->filter()->unique()->values();
+@endphp
 
 <div class="profile-view-page my-profile-page">
 <div class="mp-page pv-introduction">
     <a href="{{ route('home') }}" class="mp-back"><i data-lucide="arrow-left" aria-hidden="true"></i> Back to dashboard</a>
     <header class="mp-heading">
-        <span class="mp-eyebrow"><i data-lucide="user-round" aria-hidden="true"></i> YOUR STORY, YOUR PROFILE</span>
-        <h1>This is you.<br><span>Let your story shine.</span></h1>
-        <p>See how your profile comes together and keep your details and photos up to date.</p>
+        <h1>My profile</h1>
+        <p>This is how your profile looks to other members.</p>
     </header>
 </div>
-<!-- ===================== HERO / PHOTO CAROUSEL ===================== -->
-<section class="pd-hero">
-
-    <div class="pd-hero-carousel" id="heroCarousel">
-
-        <div class="pd-hero-bg"
-            style="background-image: url('{{ $profile->profile_photo_url }}');"></div>
-        <div class="pd-hero-overlay-bg"></div>
-
-        <div class="pd-profile-image-wrapper">
-            <div class="pd-profile-image">
-                <img src="{{ $profile->profile_photo_url }}"
-                    alt="{{ filled($profile->full_name) ? $profile->full_name : 'Not provided' }}"
-                    loading="eager"
-                    onerror="this.onerror=null;this.src='{{ asset('images/profile_photos/' . (strtolower(trim((string) $profile->gender)) === 'female' ? 'girl.jpg' : 'boy.jpg')) }}';">
-            </div>
-            @if($profile->member_type === 'Verified')
-            <span class="pd-profile-verified" title="Verified Profile">
-                <i data-lucide="check" width="22" height="22"></i>
-            </span>
-            @endif
-        </div>
-
-        <div class="pd-hero-info">
-
-            <div class="pd-hero-meta">
-
-                <p class="pd-hero-age"><i data-lucide="calendar-heart" width="15" height="15" aria-hidden="true"></i>{{ $profile->age_years !== null ? $profile->age_years . ' years' : 'Age not provided' }} · <i data-lucide="ruler" width="15" height="15" aria-hidden="true"></i> {{ filled($profile->formatted_height) ? $profile->formatted_height : 'Not provided' }}</p>
-
-                <h1 class="pd-hero-name">
-                    {{ filled($profile->full_name) ? $profile->full_name : 'Not provided' }}
-                    <span class="pd-hero-id">| {{ filled($profile->profile_id) ? $profile->profile_id : 'Not provided' }}</span>
-                </h1>
-
-                <p class="pd-hero-location">
-                    <i data-lucide="map-pin" width="14" height="14"></i>
-                    {{ filled($profile->city_living_in) ? $profile->city_living_in : 'Not provided' }}, {{ filled($profile->state_living_in) ? $profile->state_living_in : 'Not provided' }}
-
-                </p>
-
-            </div>
-        </div>
-
-    </div>
-
-</section>
+@include('dashboard.profile.partials.photo-header', [
+    'heading' => 'h2',
+    'name' => filled($profile->full_name) ? $profile->full_name : 'Name not provided',
+    'profileId' => $profile->profile_id,
+    'photo' => $profile->profile_photo_url,
+    'fallback' => $profileFallback,
+    'photos' => $viewerPhotos->all(),
+    'verified' => $profile->isVerified(),
+    'premium' => $profile->isPremium(),
+    'inactive' => strtolower(trim((string) $profile->active)) !== 'yes',
+    'facts' => [
+        ['calendar-heart', 'Age', $profile->age_years ? $profile->age_years . ' years' : null],
+        ['ruler', 'Height', filled($profile->height) ? $profile->formatted_height : null],
+        ['map-pin', 'Location', collect([$profile->city_living_in, $profile->state_living_in])->filter()->implode(', ')],
+        ['users', 'Community', collect([$profile->cast, $profile->religion])->filter()->implode(', ')],
+        ['graduation-cap', 'Education', $profile->education],
+        ['briefcase', 'Occupation', $profile->occupation],
+    ],
+])
 
 <!-- ===================== MAIN CONTENT ===================== -->
 <div class="pd-main container-xl">
@@ -73,18 +51,6 @@
         <!-- LEFT COLUMN: Detail Sections -->
         <div class="pd-details-col">
 
-            <!-- Premium / Verified badge strip -->
-            <div class="pd-badge-strip">
-                @if($profile->member_type === 'Verified')
-                <span class="pd-badge pd-badge-verified"><i data-lucide="badge-check" width="14" height="14"></i> Verified Profile</span>
-                @endif
-                @if($profile->membershipPlan)
-                <span class="pd-badge pd-badge-premium"><i data-lucide="star" width="14" height="14"></i> {{ $profile->membershipPlan->plan_name }}</span>
-                @endif
-                <span class="pd-badge {{ strtolower((string) $profile->active) === 'yes' ? 'pd-badge-active' : '' }}">
-                    <i data-lucide="circle" width="10" height="10"></i> {{ strtolower((string) $profile->active) === 'yes' ? 'Active' : 'Inactive' }}
-                </span>
-            </div>
 
             <!-- ── BASIC DETAILS ── -->
             <div class="pd-section" id="sec-basic">
@@ -575,23 +541,10 @@
 
         <aside class="pd-aside">
             <div class="pd-action-card">
-                <div class="pd-action-profile-thumb">
-                    <div class="pd-thumb-placeholder"><img src="{{ $profile->profile_photo_url }}" alt="{{ filled($profile->full_name) ? $profile->full_name : 'Not provided' }}" width="56" height="56" onerror="this.onerror=null;this.src='{{ asset('images/profile_photos/' . ($profile->gender === 'Female' ? 'girl.jpg' : 'boy.jpg')) }}';"></div>
-                    <div class="pd-action-name">
-                        <strong>{{ filled($profile->full_name) ? $profile->full_name : 'Not provided' }}</strong>
-                        <span>{{ $profile->age_years !== null ? $profile->age_years . ' yrs' : 'Age not provided' }} · {{ filled($profile->city_living_in) ? $profile->city_living_in : 'Not provided' }}</span>
-                    </div>
-                </div>
                 <div class="pd-action-btns">
                     <a href="{{ route('edit-profile') }}" class="pd-btn-interest pd-btn-edit-profile"><i data-lucide="pencil" width="17" height="17"></i> Edit Profile</a>
-                    <button type="button" class="pd-btn-shortlist" id="galleryActionBtn"><i data-lucide="images" width="17" height="17"></i> View Gallery</button>
+                    <button type="button" class="pd-btn-shortlist" id="galleryActionBtn"><i data-lucide="images" width="17" height="17"></i> Manage Photos</button>
                 </div>
-                <div class="pd-action-divider"></div>
-                <ul class="pd-quick-info" role="list">
-                    <li><i data-lucide="calendar" width="15" height="15"></i><span>{{ $profile->age_years !== null ? $profile->age_years . ' years old' : 'Age not provided' }}</span></li>
-                    <li><i data-lucide="map-pin" width="15" height="15"></i><span>{{ filled($profile->city_living_in) ? $profile->city_living_in : 'Not provided' }}, {{ filled($profile->state_living_in) ? $profile->state_living_in : 'Not provided' }}</span></li>
-                    <li><i data-lucide="mail" width="15" height="15"></i><span>{{ filled($profile->email) ? $profile->email : 'Not provided' }}</span></li>
-                </ul>
             </div>
         </aside>
     </div>

@@ -33,3 +33,9 @@
 .rate-message { margin: 16px 0 0; color: var(--color-error); font-size: 15px; }
 .rate-message:empty { display: none; }
 [data-theme="dark"] .rate-stars label:has(input:checked), [data-theme="dark"] .rate-stars label:has(~ label input:checked) { color: #f2b01e; }
+
+/* The rating question sits beside its form on wide screens. */
+@media (min-width: 900px) {
+    .member-status-page #rate-card:has(form) { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto 1fr; gap: 0 48px; max-width: none; }
+    .member-status-page #rate-card .rate-form { grid-column: 2; grid-row: 1 / 3; margin: 0; }
+}

@@ -8,39 +8,6 @@
 (function () {
   'use strict';
 
-  /* ----------------------------------------------------------------
-     MOCK DATA — mirrors allInterests from controller
-     Keys match Flutter: received_interest, sentInterest,
-     acceptedInterest, accepted_sent_interest,
-     rejectedInterest, rejected_sent_interest
-  ---------------------------------------------------------------- */
-  // const ALL_INTERESTS = {
-  //   received_interest: [
-  //     { id:'HR-20011', name:'Rahul Sharma',    age:29, height:"5'10\"", location:'Shimla, HP',      occupation:'Software Engineer', religion:'Hindu',  education:'B.Tech',  verified:true,  online:true,  seed:'m01', sentDate:'2 days ago'  },
-  //     { id:'HR-20012', name:'Amit Thakur',     age:31, height:"5'11\"", location:'Manali, HP',      occupation:'Doctor',           religion:'Hindu',  education:'MBBS',    verified:true,  online:false, seed:'m02', sentDate:'3 days ago'  },
-  //     { id:'HR-20013', name:'Rohan Verma',     age:28, height:"5'9\"",  location:'Dharamshala, HP', occupation:'CA',               religion:'Hindu',  education:'CA',      verified:false, online:true,  seed:'m03', sentDate:'5 days ago'  },
-  //     { id:'HR-20014', name:'Vikas Negi',      age:30, height:"6'0\"",  location:'Kullu, HP',       occupation:'IAS Officer',       religion:'Hindu',  education:'UPSC',    verified:true,  online:false, seed:'m04', sentDate:'1 week ago'  },
-  //     { id:'HR-20015', name:'Suresh Kumar',    age:27, height:"5'8\"",  location:'Mandi, HP',       occupation:'Engineer',          religion:'Hindu',  education:'B.E',     verified:false, online:true,  seed:'m05', sentDate:'1 week ago'  },
-  //     { id:'HR-20016', name:'Deepak Chauhan',  age:32, height:"5'10\"", location:'Solan, HP',       occupation:'Banker',            religion:'Hindu',  education:'MBA',     verified:true,  online:true,  seed:'m06', sentDate:'2 weeks ago' },
-  //   ],
-  //   sentInterest: [
-  //     { id:'HR-20021', name:'Karan Mehta',     age:29, height:"5'10\"", location:'Chandigarh',      occupation:'Architect',         religion:'Hindu',  education:'B.Arch',  verified:true,  online:true,  seed:'m11', sentDate:'1 day ago'   },
-  //     { id:'HR-20022', name:'Ajay Singh',      age:30, height:"5'11\"", location:'Shimla, HP',      occupation:'Govt. Officer',     religion:'Sikh',   education:'BA',      verified:false, online:false, seed:'m12', sentDate:'4 days ago'  },
-  //     { id:'HR-20023', name:'Mohit Pathak',    age:28, height:"5'9\"",  location:'Baddi, HP',       occupation:'Pharmacist',        religion:'Hindu',  education:'B.Pharma',verified:false, online:true,  seed:'m13', sentDate:'6 days ago'  },
-  //   ],
-  //   acceptedInterest: [
-  //     { id:'HR-20031', name:'Naveen Rawat',    age:30, height:"5'10\"", location:'Bilaspur, HP',    occupation:'Lawyer',            religion:'Hindu',  education:'LLB',     verified:true,  online:true,  seed:'m21', sentDate:'3 days ago'  },
-  //     { id:'HR-20032', name:'Arjun Bhatia',    age:28, height:"5'11\"", location:'Palampur, HP',    occupation:'Teacher',           religion:'Hindu',  education:'B.Ed',    verified:true,  online:false, seed:'m22', sentDate:'1 week ago'  },
-  //   ],
-  //   accepted_sent_interest: [
-  //     { id:'HR-20041', name:'Sachin Devi',     age:29, height:"5'10\"", location:'Hamirpur, HP',    occupation:'Engineer',          religion:'Hindu',  education:'B.E',     verified:false, online:true,  seed:'m31', sentDate:'5 days ago'  },
-  //   ],
-  //   rejectedInterest: [
-  //     { id:'HR-20051', name:'Praveen Gupta',   age:33, height:"5'8\"",  location:'Una, HP',         occupation:'Businessman',       religion:'Hindu',  education:'MBA',     verified:false, online:false, seed:'m41', sentDate:'2 weeks ago' },
-  //   ],
-  //   rejected_sent_interest: [],
-  // };
-
   const ALL_INTERESTS = window.ALL_INTERESTS || {};
 
   /* ----------------------------------------------------------------
@@ -48,6 +15,8 @@
   ---------------------------------------------------------------- */
   let currentMode = 'received'; // 'received' | 'sent'
   let currentTab  = 'pending';  // 'pending'  | 'accepted' | 'rejected'
+  const PAGE_SIZE = 20;
+  let visibleCount = PAGE_SIZE;
 
   /* ----------------------------------------------------------------
      DOM REFS
@@ -85,11 +54,10 @@
     accepted: document.getElementById('badgeAccepted'),
     rejected: document.getElementById('badgeRejected'),
   };
-  const counts = {
-    pending:  document.getElementById('cntPending'),
-    accepted: document.getElementById('cntAccepted'),
-    rejected: document.getElementById('cntRejected'),
-  };
+
+  const loadMoreWrap  = document.getElementById('intLoadMore');
+  const loadMoreBtn   = document.getElementById('intLoadMoreBtn');
+  const loadMoreCount = document.getElementById('intLoadMoreCount');
 
   const toastEl    = document.getElementById('intToast');
   const toastIcon  = document.getElementById('intToastIcon');
@@ -278,7 +246,7 @@ async function handleAction(profileId, action, cardEl) {
   ---------------------------------------------------------------- */
   function renderTab(tab) {
     const key      = getKey(currentMode, tab);
-    const profiles = (ALL_INTERESTS[key] || []).slice().reverse();
+    const profiles = ALL_INTERESTS[key] || []; // newest first
     const grid     = grids[tab];
     const empty    = empties[tab];
     const skel     = skels[tab];
@@ -288,18 +256,39 @@ async function handleAction(profileId, action, cardEl) {
 
     if (!profiles.length) {
       if (empty) empty.style.display  = '';
+      updateLoadMore(0);
       return;
     }
 
     if (empty) empty.style.display = 'none';
 
-    profiles.forEach(function (profile, i) {
-      const card = buildCard(profile, tab, i * 45);
-      grid.appendChild(card);
-    });
-
-    if (window.lucide) lucide.createIcons({ nodes: [grid] });
+    appendCards(tab, 0);
   }
+
+  function appendCards(tab, from) {
+    const profiles = ALL_INTERESTS[getKey(currentMode, tab)] || [];
+    profiles.slice(from, visibleCount).forEach(function (profile, i) {
+      grids[tab].appendChild(buildCard(profile, tab, i * 45));
+    });
+    if (window.lucide) lucide.createIcons({ nodes: [grids[tab]] });
+    updateLoadMore(profiles.length);
+  }
+
+  function updateLoadMore(total) {
+    const shown = Math.min(visibleCount, total);
+    loadMoreWrap.hidden = total <= PAGE_SIZE;
+    loadMoreBtn.hidden = shown >= total;
+    loadMoreCount.textContent = 'Showing ' + shown + ' of ' + total;
+  }
+
+  loadMoreBtn.addEventListener('click', function () {
+    const from = visibleCount;
+    visibleCount += PAGE_SIZE;
+    appendCards(currentTab, from);
+    /* Keep keyboard users at the first new card. */
+    const next = grids[currentTab].children[from];
+    if (next) next.focus({ preventScroll: true });
+  });
 
   /* ----------------------------------------------------------------
      Update badge counts + summary chips
@@ -314,7 +303,6 @@ async function handleAction(profileId, action, cardEl) {
     ['pending', 'accepted', 'rejected'].forEach(function (tab) {
       const n = (ALL_INTERESTS[tabKeys[tab]] || []).length;
       if (badges[tab]) badges[tab].textContent = n;
-      if (counts[tab]) counts[tab].textContent = n;
     });
   }
 
@@ -323,6 +311,7 @@ async function handleAction(profileId, action, cardEl) {
   ---------------------------------------------------------------- */
   function setMode(mode) {
     currentMode = mode;
+    visibleCount = PAGE_SIZE;
 
     btnReceived.classList.toggle('active', mode === 'received');
     btnReceived.setAttribute('aria-pressed', mode === 'received');
@@ -353,6 +342,7 @@ async function handleAction(profileId, action, cardEl) {
   ---------------------------------------------------------------- */
   function setTab(tab) {
     currentTab = tab;
+    visibleCount = PAGE_SIZE;
 
     Object.keys(tabs).forEach(function (t) {
       const isActive = t === tab;

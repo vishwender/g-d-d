@@ -11,18 +11,11 @@
 
 <section class="mp-page change-password-page" aria-labelledby="password-heading">
     <header class="mp-heading">
-        <span class="mp-eyebrow"><i data-lucide="shield-check" aria-hidden="true"></i> KEEP YOUR ACCOUNT SECURE</span>
-        <h1 id="password-heading">Your journey, protected.<br><span>A fresh password helps.</span></h1>
-        <p>Update your password to keep your profile and connections secure.</p>
+        <h1 id="password-heading">Change password</h1>
+        <p>Enter your current password, then choose a new one.</p>
     </header>
 
     <div class="mp-card password-card">
-
-        <div class="mp-card-top"><span class="mp-small-icon"><i data-lucide="key-round" aria-hidden="true"></i></span><span class="mp-overline">ACCOUNT SECURITY</span></div>
-        <div class="card-header-custom">
-            <h2>Change password</h2>
-            <p>Enter your current password, then choose a new one.</p>
-        </div>
 
         <form id="changePasswordForm" action="{{ route('update-password') }}" method="POST">
 

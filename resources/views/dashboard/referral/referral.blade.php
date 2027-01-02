@@ -20,14 +20,12 @@
 <section class="mp-page referral-page" aria-labelledby="referral-heading">
     <a href="{{ route('home') }}" class="mp-back"><i data-lucide="arrow-left" aria-hidden="true"></i> Back to dashboard</a>
     <header class="mp-heading">
-        <span class="mp-eyebrow"><i data-lucide="gift" aria-hidden="true"></i> REFER &amp; EARN</span>
-        <h1>A journey worth<br><span>sharing with friends.</span></h1>
-        <p>We’re working on a new way to refer friends to {{ $siteName }}.</p>
+        <h1 id="referral-heading">Refer a friend</h1>
+        <p>A new way to refer friends to {{ $siteName }}.</p>
     </header>
     <div class="mp-card referral-card">
         <span class="mp-small-icon referral-icon"><i data-lucide="users-round" aria-hidden="true"></i></span>
         <span class="referral-status"><i data-lucide="clock-3" aria-hidden="true"></i> Coming soon</span>
-        <h2 id="referral-heading">Something to look forward to.</h2>
         <p>Refer &amp; Earn is on its way. We’re getting the details ready and will share more when it’s available. Thank you for being part of our community.</p>
         <a href="{{ route('home') }}" class="mp-button mp-button--primary"><i data-lucide="arrow-left" aria-hidden="true"></i> Back to dashboard</a>
     </div>

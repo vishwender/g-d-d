@@ -1,5 +1,5 @@
 /* Homepage "Meet our verified members": a row of equal cards, swiped or moved with the arrows. */
-.public-home .members { padding: 36px 0 48px; text-align: center; }
+.public-home .members { padding: 24px 0 32px; text-align: center; }
 .members-slider { position: relative; margin-top: 18px; }
 /* Level with the middle of the photos, over each end of the row. */
 .members-arrow {

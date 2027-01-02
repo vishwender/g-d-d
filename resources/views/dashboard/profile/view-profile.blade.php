@@ -17,174 +17,25 @@ $publicShareText = \App\Website\Services\ProfileShareData::text($usr, $publicSha
 <div class="profile-view-page">
 <div class="mp-page pv-introduction">
     <a href="{{ route('home') }}" class="mp-back"><i data-lucide="arrow-left" aria-hidden="true"></i> Back to dashboard</a>
-    <header class="mp-heading">
-        <span class="mp-eyebrow"><i data-lucide="heart-handshake" aria-hidden="true"></i> GET TO KNOW THEM</span>
-        <h1>A closer look at<br><span>{{ $usr->full_name }}.</span></h1>
-        <p>Explore their story, interests, and what they’re looking for in a partner.</p>
-    </header>
 </div>
-<!-- ===================== HERO / PHOTO CAROUSEL ===================== -->
-<section class="pd-hero">
-
-    <div class="pd-hero-carousel" id="heroCarousel">
-
-        <!-- =========================================================
-             BLURRED BACKGROUND
-        ========================================================== -->
-        <div
-            class="pd-hero-bg"
-            id="heroBackground"
-            style="background-image: url('{{ $usr->photo }}');">
-        </div>
-
-
-        <!-- =========================================================
-             DARK / LIGHT OVERLAY
-        ========================================================== -->
-        <div class="pd-hero-overlay-bg"></div>
-
-
-        <!-- =========================================================
-             MAIN PROFILE IMAGE
-        ========================================================== -->
-        <div class="pd-profile-image-wrapper">
-
-            <div class="pd-profile-image">
-
-                <img
-                    id="mainProfileImage"
-                    src="{{ $usr->photo ?: $profileFallback }}" onerror="this.onerror=null;this.src='{{ $profileFallback }}';"
-                    alt="{{ $usr->full_name }}">
-
-            </div>
-
-
-            <!-- Verified badge -->
-            @if (!empty($usr->member_type))
-            <div
-                class="pd-profile-verified"
-                title="Verified Profile">
-                <i
-                    data-lucide="check"
-                    width="22"
-                    height="22"></i>
-            </div>
-            @endif
-        </div>
-
-
-        <!-- =========================================================
-             SLIDE INDICATORS
-            ========================================================== -->
-        <!-- <div
-                class="pd-slide-dots"
-                id="slideDots">
-            </div> -->
-
-
-        <!-- =========================================================
-             PREVIOUS BUTTON
-            ========================================================== -->
-        <!-- <button
-                class="pd-slide-nav pd-slide-prev"
-                id="slidePrev"
-                aria-label="Previous photo">
-                <i
-                    data-lucide="chevron-left"
-                    width="22"
-                    height="22"></i>
-            </button> -->
-
-
-        <!-- =========================================================
-             NEXT BUTTON
-            ========================================================== -->
-        <!-- <button
-                class="pd-slide-nav pd-slide-next"
-                id="slideNext"
-                aria-label="Next photo">
-                <i
-                    data-lucide="chevron-right"
-                    width="22"
-                    height="22"></i>
-            </button> -->
-
-
-        <!-- =========================================================
-             HERO INFORMATION
-        ========================================================== -->
-        <div class="pd-hero-info">
-
-            <div class="pd-hero-meta">
-
-                <p class="pd-hero-age">
-                    <i data-lucide="calendar-heart" width="15" height="15" aria-hidden="true"></i> {{$usr->age_years}} years
-                    @if(filled($usr->height)) · <i data-lucide="ruler" width="15" height="15" aria-hidden="true"></i> {{ $usr->height }} @endif
-                </p>
-
-
-                <h1 class="pd-hero-name">
-
-                    {{ $usr->full_name }} |
-
-                    <span class="pd-hero-id">{{ $usr->profile_id }}</span>
-
-                </h1>
-
-
-                <p class="pd-hero-location">
-
-                    <i
-                        data-lucide="map-pin"
-                        width="14"
-                        height="14"></i>
-
-                    {{$usr->city_living_in}},
-                    {{$usr->state_living_in}}
-
-                </p>
-
-            </div>
-
-
-            <!-- =====================================================
-                 RIGHT SIDE ACTION BUTTONS
-            ====================================================== -->
-            <div class="pd-hero-actions">
-
-                <!-- Like -->
-                <button
-                    class="pd-hero-fab"
-                    id="likeBtn"
-                    data-profile-id="{{$usr->id}}"
-                    aria-label="Like profile"
-                    title="Like">
-                    <i
-                        data-lucide="heart"
-                        width="20"
-                        height="20"></i>
-                </button>
-
-
-                <!-- Shortlist -->
-                <!-- <button
-                        class="pd-hero-fab"
-                        id="shortlistBtn"
-                        aria-label="Shortlist profile"
-                        title="Shortlist">
-                        <i
-                            data-lucide="bookmark"
-                            width="20"
-                            height="20"></i>
-                    </button> -->
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
+@include('dashboard.profile.partials.photo-header', [
+    'name' => $usr->full_name,
+    'profileId' => $usr->profile_id,
+    'photo' => $usr->photo ?: $profileFallback,
+    'fallback' => $profileFallback,
+    'photos' => $viewerPhotos->all(),
+    'verified' => $usr->is_verified,
+    'premium' => $usr->is_premium,
+    'likeId' => $usr->id,
+    'facts' => [
+        ['calendar-heart', 'Age', $usr->age_years ? $usr->age_years . ' years' : null],
+        ['ruler', 'Height', \App\Support\HeightFormatter::format($usr->height, '')],
+        ['map-pin', 'Location', collect([$usr->city_living_in, $usr->state_living_in])->filter()->implode(', ')],
+        ['users', 'Community', collect([$usr->cast, $usr->religion])->filter()->implode(', ')],
+        ['graduation-cap', 'Education', $usr->education],
+        ['briefcase', 'Occupation', $usr->occupation],
+    ],
+])
 
 <!-- ===================== MAIN CONTENT ===================== -->
 <div class="pd-main container-xl">
@@ -193,20 +44,6 @@ $publicShareText = \App\Website\Services\ProfileShareData::text($usr, $publicSha
         <!-- LEFT COLUMN: Detail Sections -->
         <div class="pd-details-col">
 
-            <!-- Premium / Verified badge strip -->
-            <div class="pd-badge-strip">
-                @if(!empty($usr->member_type))
-                <span class="pd-badge pd-badge-verified">
-                    <i data-lucide="badge-check" width="14" height="14"></i> Verified Profile
-                </span>
-                @endif
-                <span class="pd-badge pd-badge-premium">
-                    <i data-lucide="star" width="14" height="14"></i> Premium Member
-                </span>
-                <span class="pd-badge pd-badge-active">
-                    <i data-lucide="circle" width="10" height="10"></i> Active
-                </span>
-            </div>
 
             <!-- ── BASIC DETAILS ── -->
             <div class="pd-section" id="sec-basic">
@@ -256,28 +93,28 @@ $publicShareText = \App\Website\Services\ProfileShareData::text($usr, $publicSha
                             <i data-lucide="calendar-days" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">Date of Birth</span>
-                                <span class="pd-info-value">{{ $usr->birth_date ?: '-' }}</span>
+                                <span class="pd-info-value">{{ $usr->birth_date ?: 'Not provided' }}</span>
                             </div>
                         </div>
                         <div class="pd-info-row pd-field-card">
                             <i data-lucide="clock-3" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">Time of Birth</span>
-                                <span class="pd-info-value">{{ $usr->birth_time ?: '-' }}</span>
+                                <span class="pd-info-value">{{ $usr->birth_time ?: 'Not provided' }}</span>
                             </div>
                         </div>
                         <div class="pd-info-row pd-field-card">
                             <i data-lucide="map-pin" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">Place of Birth</span>
-                                <span class="pd-info-value">{{ $usr->birth_place ?: '-' }}</span>
+                                <span class="pd-info-value">{{ $usr->birth_place ?: 'Not provided' }}</span>
                             </div>
                         </div>
                         <div class="pd-info-row pd-field-card">
                             <i data-lucide="sparkles" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">Manglik</span>
-                                <span class="pd-info-value">{{ $usr->manglik ?: '-' }}</span>
+                                <span class="pd-info-value">{{ $usr->manglik ?: 'Not provided' }}</span>
                             </div>
                         </div>
                     </div>
@@ -298,35 +135,35 @@ $publicShareText = \App\Website\Services\ProfileShareData::text($usr, $publicSha
                             <i data-lucide="users" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">Community</span>
-                                <span class="pd-info-value">{{$usr->cast}}</span>
+                                <span class="pd-info-value">{{ filled($usr->cast) ? $usr->cast : 'Not provided' }}</span>
                             </div>
                         </div>
                         <div class="pd-info-row pd-field-card">
                             <i data-lucide="users-round" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">Sub Community</span>
-                                <span class="pd-info-value">{{$usr->sub_cast}}</span>
+                                <span class="pd-info-value">{{ filled($usr->sub_cast) ? $usr->sub_cast : 'Not provided' }}</span>
                             </div>
                         </div>
                         <div class="pd-info-row pd-field-card">
                             <i data-lucide="git-branch" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">Gotra</span>
-                                <span class="pd-info-value">{{$usr->gotra}}</span>
+                                <span class="pd-info-value">{{ filled($usr->gotra) ? $usr->gotra : 'Not provided' }}</span>
                             </div>
                         </div>
                         <div class="pd-info-row pd-field-card">
                             <i data-lucide="house" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">Native Place</span>
-                                <span class="pd-info-value">{{$usr->native_place}}</span>
+                                <span class="pd-info-value">{{ filled($usr->native_place) ? $usr->native_place : 'Not provided' }}</span>
                             </div>
                         </div>
                         <div class="pd-info-row pd-field-card">
                             <i data-lucide="languages" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">Mother Tongue</span>
-                                <span class="pd-info-value">{{$usr->mother_tongue}}</span>
+                                <span class="pd-info-value">{{ filled($usr->mother_tongue) ? $usr->mother_tongue : 'Not provided' }}</span>
                             </div>
                         </div>
                     </div>
@@ -396,56 +233,56 @@ $publicShareText = \App\Website\Services\ProfileShareData::text($usr, $publicSha
                             <i data-lucide="book-open" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">About Education & Career</span>
-                                <span class="pd-info-value">{{$usr->about_my_education}}</span>
+                                <span class="pd-info-value">{{ filled($usr->about_my_education) ? $usr->about_my_education : 'Not provided' }}</span>
                             </div>
                         </div>
                         <div class="pd-info-row pd-field-card">
                             <i data-lucide="graduation-cap" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">Education</span>
-                                <span class="pd-info-value">{{$usr->education}}</span>
+                                <span class="pd-info-value">{{ filled($usr->education) ? $usr->education : 'Not provided' }}</span>
                             </div>
                         </div>
                         <div class="pd-info-row pd-field-card">
                             <i data-lucide="award" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">Other Qualification</span>
-                                <span class="pd-info-value">{{$usr->any_other_qualifications}}</span>
+                                <span class="pd-info-value">{{ filled($usr->any_other_qualifications) ? $usr->any_other_qualifications : 'Not provided' }}</span>
                             </div>
                         </div>
                         <div class="pd-info-row pd-field-card">
                             <i data-lucide="building-2" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">Employed In</span>
-                                <span class="pd-info-value">{{$usr->employed_in}}</span>
+                                <span class="pd-info-value">{{ filled($usr->employed_in) ? $usr->employed_in : 'Not provided' }}</span>
                             </div>
                         </div>
                         <div class="pd-info-row pd-field-card">
                             <i data-lucide="briefcase-business" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">Occupation</span>
-                                <span class="pd-info-value">{{$usr->occupation}}</span>
+                                <span class="pd-info-value">{{ filled($usr->occupation) ? $usr->occupation : 'Not provided' }}</span>
                             </div>
                         </div>
                         <div class="pd-info-row pd-field-card">
                             <i data-lucide="building-2" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">Currently Working At</span>
-                                <span class="pd-info-value">{{$usr->organization_name}}</span>
+                                <span class="pd-info-value">{{ filled($usr->organization_name) ? $usr->organization_name : 'Not provided' }}</span>
                             </div>
                         </div>
                         <div class="pd-info-row pd-field-card">
                             <i data-lucide="map-pin" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">Job Location</span>
-                                <span class="pd-info-value">{{$usr->job_location}}</span>
+                                <span class="pd-info-value">{{ filled($usr->job_location) ? $usr->job_location : 'Not provided' }}</span>
                             </div>
                         </div>
                         <div class="pd-info-row pd-field-card">
                             <i data-lucide="indian-rupee" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">Annual Income</span>
-                                <span class="pd-info-value">{{$usr->annual_income}}</span>
+                                <span class="pd-info-value">{{ filled($usr->annual_income) ? $usr->annual_income : 'Not provided' }}</span>
                             </div>
                         </div>
                     </div>
@@ -466,21 +303,21 @@ $publicShareText = \App\Website\Services\ProfileShareData::text($usr, $publicSha
                             <i data-lucide="heart-handshake" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">About My Family</span>
-                                <span class="pd-info-value">{{$usr->about_family}}</span>
+                                <span class="pd-info-value">{{ filled($usr->about_family) ? $usr->about_family : 'Not provided' }}</span>
                             </div>
                         </div>
                         <div class="pd-info-row pd-field-card">
                             <i data-lucide="briefcase-business" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">Father's Occupation</span>
-                                <span class="pd-info-value">{{$usr->father_occupation}}</span>
+                                <span class="pd-info-value">{{ filled($usr->father_occupation) ? $usr->father_occupation : 'Not provided' }}</span>
                             </div>
                         </div>
                         <div class="pd-info-row pd-field-card">
                             <i data-lucide="briefcase-business" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">Mother's Occupation</span>
-                                <span class="pd-info-value">{{$usr->mother_occupation}}</span>
+                                <span class="pd-info-value">{{ filled($usr->mother_occupation) ? $usr->mother_occupation : 'Not provided' }}</span>
                             </div>
                         </div>
                         <div class="pd-info-row pd-field-card">
@@ -508,7 +345,7 @@ $publicShareText = \App\Website\Services\ProfileShareData::text($usr, $publicSha
                             <i data-lucide="house" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">Family Type</span>
-                                <span class="pd-info-value">{{$usr->family_type}}</span>
+                                <span class="pd-info-value">{{ filled($usr->family_type) ? $usr->family_type : 'Not provided' }}</span>
                             </div>
                         </div>
                     </div>
@@ -571,7 +408,7 @@ $publicShareText = \App\Website\Services\ProfileShareData::text($usr, $publicSha
                             <i data-lucide="heart" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">About My Partner</span>
-                                <span class="pd-info-value">{{$usr->about_my_partner}}</span>
+                                <span class="pd-info-value">{{ filled($usr->about_my_partner) ? $usr->about_my_partner : 'Not provided' }}</span>
                             </div>
                         </div>
                         <div class="pd-info-row pd-field-card">
@@ -592,7 +429,7 @@ $publicShareText = \App\Website\Services\ProfileShareData::text($usr, $publicSha
                             <i data-lucide="heart-handshake" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">Marital Status</span>
-                                <span class="pd-info-value">{{$usr->looking_for}}</span>
+                                <span class="pd-info-value">{{ filled($usr->looking_for) ? $usr->looking_for : 'Not provided' }}</span>
                             </div>
                         </div>
                         <div class="pd-info-row pd-field-card">
@@ -613,28 +450,28 @@ $publicShareText = \App\Website\Services\ProfileShareData::text($usr, $publicSha
                             <i data-lucide="users" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">Community</span>
-                                <span class="pd-info-value">{{$usr->partner_cast}}</span>
+                                <span class="pd-info-value">{{ filled($usr->partner_cast) ? $usr->partner_cast : 'Not provided' }}</span>
                             </div>
                         </div>
                         <div class="pd-info-row pd-field-card">
                             <i data-lucide="sparkles" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">Is Manglik</span>
-                                <span class="pd-info-value">{{$usr->is_partner_manglik}}</span>
+                                <span class="pd-info-value">{{ filled($usr->is_partner_manglik) ? $usr->is_partner_manglik : 'Not provided' }}</span>
                             </div>
                         </div>
                         <div class="pd-info-row pd-field-card">
                             <i data-lucide="graduation-cap" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">Highest Qualification</span>
-                                <span class="pd-info-value">{{$usr->partner_education}}</span>
+                                <span class="pd-info-value">{{ filled($usr->partner_education) ? $usr->partner_education : 'Not provided' }}</span>
                             </div>
                         </div>
                         <div class="pd-info-row pd-field-card">
                             <i data-lucide="briefcase-business" aria-hidden="true"></i>
                             <div class="pd-field-content">
                                 <span class="pd-info-label">Partner Occupation</span>
-                                <span class="pd-info-value">{{$usr->partner_occupation}}</span>
+                                <span class="pd-info-value">{{ filled($usr->partner_occupation) ? $usr->partner_occupation : 'Not provided' }}</span>
                             </div>
                         </div>
                         <div class="pd-info-row pd-field-card">
@@ -676,24 +513,7 @@ $publicShareText = \App\Website\Services\ProfileShareData::text($usr, $publicSha
         <!-- Action card: sticky sidebar on desktop, above details on mobile -->
         <aside class="pd-aside">
             <div class="pd-action-card">
-                <div class="pd-action-profile-thumb">
-                    <div class="pd-thumb-placeholder">
-                        <img src="{{ $usr->photo ?: $profileFallback }}"
-                            onerror="this.onerror=null;this.src='{{ $profileFallback }}';"
-                            alt="{{ $usr->full_name }}" width="56" height="56">
-                    </div>
-                    <div class="pd-action-name">
-                        <strong>{{$usr->full_name}}</strong>
-                        <span>{{$usr->age_years}} yrs · {{$usr->city_living_in}}</span>
-                    </div>
-                </div>
-
                 <div class="pd-action-btns" id="actionBtns">
-
-                    <button type="button" class="pd-btn-shortlist" id="galleryActionBtn">
-                        <i data-lucide="images" width="17" height="17"></i>
-                        View Gallery
-                    </button>
 
                     <button
                         type="button"
@@ -720,36 +540,6 @@ $publicShareText = \App\Website\Services\ProfileShareData::text($usr, $publicSha
                     </button>
                     @endif
                 </div>
-                <div class="pd-action-divider"></div>
-
-                <!-- Quick info -->
-                <ul class="pd-quick-info" role="list">
-                    <li>
-                        <i data-lucide="calendar" width="15" height="15"></i>
-                        <span>{{$usr->age_years}} years old</span>
-                    </li>
-                    <li>
-                        <i data-lucide="ruler" width="15" height="15"></i>
-                        <span>{{$usr->height}} ft</span>
-                    </li>
-                    <li>
-                        <i data-lucide="map-pin" width="15" height="15"></i>
-                        <span>{{$usr->city_living_in}}, {{$usr->state_living_in}}</span>
-                    </li>
-                    <li>
-                        <i data-lucide="briefcase" width="15" height="15"></i>
-                        <span>{{$usr->occupation}}</span>
-                    </li>
-                    <li>
-                        <i data-lucide="graduation-cap" width="15" height="15"></i>
-                        <span>{{$usr->education}}</span>
-                    </li>
-                    <li>
-                        <i data-lucide="users" width="15" height="15"></i>
-                        <span>{{$usr->cast}} · {{$usr->religion}}</span>
-                    </li>
-                </ul>
-
                 <div class="pd-action-divider"></div>
 
                 <button type="button" id="shareBtn" class="pd-btn-share-profile"
@@ -782,7 +572,6 @@ $publicShareText = \App\Website\Services\ProfileShareData::text($usr, $publicSha
 
 </div><!-- /profile-view-page -->
 
-<!-- ===================== GALLERY LIGHTBOX ===================== -->
 <dialog id="profileShareDialog" class="pd-share-dialog" aria-labelledby="profileShareTitle" aria-describedby="profileShareDescription">
     <div class="pd-share-heading">
         <span class="pd-share-symbol"><i data-lucide="share-2" aria-hidden="true"></i></span>
@@ -807,21 +596,6 @@ $publicShareText = \App\Website\Services\ProfileShareData::text($usr, $publicSha
     <p class="pd-share-hint">WhatsApp includes the full profile summary and preview link.</p>
     <p id="profileShareStatus" role="status" aria-live="polite"></p>
 </dialog>
-
-<div class="pd-gallery-overlay" id="galleryOverlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Profile Gallery">
-    <div class="pd-gallery-modal {{ $galleryPhotos->count() === 1 ? 'pd-gallery-modal-single' : '' }}">
-        <button class="pd-gallery-close" id="galleryClose" aria-label="Close gallery">
-            <i data-lucide="x" width="22" height="22"></i>
-        </button>
-        <div class="pd-gallery-grid" id="galleryGrid">
-            @foreach ($galleryPhotos as $photoUrl)
-            <div class="pd-gallery-item">
-                <img class="pd-gallery-image" data-photo-fallback="{{ $profileFallback }}" src="{{ $photoUrl }}" alt="{{ $usr->full_name }} gallery photo" loading="lazy">
-            </div>
-            @endforeach
-        </div>
-    </div>
-</div>
 
 <!-- ===================== UNLOCK MODAL ===================== -->
 <div class="pd-modal-overlay" id="unlockModalOverlay" aria-hidden="true" role="dialog" aria-modal="true">

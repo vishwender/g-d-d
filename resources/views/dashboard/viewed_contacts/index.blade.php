@@ -3,7 +3,7 @@
 @section('title', 'Viewed Contact - ' . $siteName)
 
 @section('styles')
-<link rel="stylesheet" href="{{ asset('assets/css/viewed-contact.css') }}" />
+<link rel="stylesheet" href="{{ asset('assets/css/viewed-contact.css') }}?v={{ filemtime(public_path('assets/css/viewed-contact.css')) }}" />
 @endsection
 
 @section('content')

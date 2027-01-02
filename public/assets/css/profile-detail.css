@@ -92,520 +92,6 @@
 .pd-icon-btn span { display: none; }
 @media (min-width: 640px) { .pd-icon-btn span { display: inline; } }
 
-/* ── HERO CAROUSEL ──────────────────────────────────────────── */
-/* =========================================================
-   HERO
-========================================================= */
-
-/* The shared dashboard layout supplies the site header. Let the profile hero
-   sit directly beneath it instead of inheriting standard page padding. */
-.main-content {
-  padding-top: 0;
-  padding-bottom: 0;
-}
-
-.pd-hero {
-  width: 100%;
-  position: relative;
-}
-
-
-.pd-hero-carousel {
-  position: relative;
-  width: 100%;
-  height: 435px;
-  overflow: hidden;
-  background: #f4adc7;
-}
-
-
-/* =========================================================
-   BLURRED BACKGROUND
-========================================================= */
-
-.pd-hero-bg {
-  position: absolute;
-  inset: -30px;
-
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
-
-  filter: blur(28px);
-
-  transform: scale(1.12);
-
-  opacity: 0.85;
-
-  z-index: 1;
-}
-
-
-/* =========================================================
-   BACKGROUND OVERLAY
-========================================================= */
-
-.pd-hero-overlay-bg {
-  position: absolute;
-  inset: 0;
-
-  background:
-    linear-gradient(to bottom,
-      rgba(255, 183, 211, 0.18) 0%,
-      rgba(50, 30, 40, 0.18) 55%,
-      rgba(25, 20, 25, 0.75) 100%);
-
-  z-index: 2;
-}
-
-
-/* =========================================================
-   PROFILE IMAGE
-========================================================= */
-
-.pd-profile-image-wrapper {
-  position: absolute;
-
-  top: 50%;
-  left: 50%;
-
-  transform: translate(-50%, -58%);
-
-  width: 295px;
-  height: 295px;
-
-  z-index: 5;
-}
-
-.pd-profile-image {
-  width: 100%;
-  height: 100%;
-
-  border-radius: 50%;
-  overflow: hidden;
-
-  border: 6px solid rgba(255, 255, 255, 0.95);
-
-  background: #f7dce7;
-
-  box-shadow:
-    0 15px 40px rgba(0, 0, 0, 0.25);
-}
-
-
-.pd-profile-image img {
-  width: 100%;
-  height: 100%;
-
-  display: block;
-
-  object-fit: cover;
-}
-
-
-/* =========================================================
-   VERIFIED BADGE
-========================================================= */
-
-.pd-profile-verified {
-  position: absolute;
-
-  right: 2px;
-  bottom: 8px;
-
-  width: 52px;
-  height: 52px;
-
-  border-radius: 50%;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  background: #15803d;
-
-  color: #ffffff;
-
-  border: 5px solid #ffffff;
-
-  box-shadow:
-    0 5px 15px rgba(0, 0, 0, 0.2);
-}
-
-
-.pd-profile-verified svg {
-  stroke-width: 3;
-}
-
-
-/* =========================================================
-   SLIDE DOTS
-========================================================= */
-
-.pd-slide-dots {
-  position: absolute;
-
-  left: 50%;
-  bottom: 76px;
-
-  transform: translateX(-50%);
-
-  display: flex;
-  align-items: center;
-  gap: 7px;
-
-  z-index: 10;
-}
-
-
-.pd-slide-dots span {
-  width: 10px;
-  height: 6px;
-
-  border-radius: 20px;
-
-  background: rgba(255, 255, 255, 0.55);
-
-  transition: all 0.25s ease;
-}
-
-
-.pd-slide-dots span.active {
-  width: 15px;
-
-  background: #e3266f;
-}
-
-
-/* =========================================================
-   PREVIOUS / NEXT
-========================================================= */
-
-.pd-slide-nav {
-  position: absolute;
-
-  top: 50%;
-
-  transform: translateY(-50%);
-
-  width: 48px;
-  height: 48px;
-
-  border: none;
-
-  border-radius: 50%;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  cursor: pointer;
-
-  color: #ffffff;
-
-  background: rgba(90, 65, 78, 0.55);
-
-  backdrop-filter: blur(8px);
-
-  z-index: 10;
-
-  transition:
-    transform 0.2s ease,
-    background 0.2s ease;
-}
-
-
-.pd-slide-nav:hover {
-  background: rgba(60, 40, 50, 0.75);
-
-  transform:
-    translateY(-50%) scale(1.06);
-}
-
-
-.pd-slide-prev {
-  left: 18px;
-}
-
-
-.pd-slide-next {
-  right: 18px;
-}
-
-
-/* =========================================================
-   HERO INFORMATION
-========================================================= */
-
-.pd-hero-info {
-  position: absolute;
-
-  left: 0;
-  right: 0;
-  bottom: 0;
-
-  min-height: 125px;
-
-  padding:
-    30px 30px 24px;
-
-  display: flex;
-
-  align-items: flex-end;
-  justify-content: space-between;
-
-  z-index: 10;
-}
-
-
-/* =========================================================
-   PROFILE META
-========================================================= */
-
-.pd-hero-meta {
-  color: #ffffff;
-}
-
-
-.pd-hero-age {
-  margin: 0 0 7px;
-
-  font-size: 14px;
-
-  color: rgba(255, 255, 255, 0.85);
-}
-
-
-.pd-hero-name {
-  margin: 0;
-
-  font-family: var(--font-display, "Inter", sans-serif);
-
-  font-size: 30px;
-
-  font-weight: 600;
-
-  line-height: 1.1;
-
-  color: #ffffff;
-}
-
-
-.pd-hero-id {
-  margin-left: 6px;
-
-  font-family: var(--font-body, "Inter", sans-serif);
-
-  font-size: 14px;
-
-  font-weight: 400;
-
-  color: rgba(255, 255, 255, 0.7);
-}
-
-
-.pd-hero-location {
-  margin: 8px 0 0;
-
-  display: flex;
-
-  align-items: center;
-
-  gap: 6px;
-
-  font-size: 14px;
-
-  color: rgba(255, 255, 255, 0.85);
-}
-
-
-/* =========================================================
-   LIKE / SHORTLIST
-========================================================= */
-#likeBtn.liked {
-    color: #e11d48;
-}
-
-#likeBtn.liked svg {
-    fill: currentColor;
-}
-
-.pd-hero-actions {
-  display: flex;
-
-  flex-direction: column;
-
-  gap: 12px;
-}
-
-
-
-.pd-hero-fab {
-  width: 44px;
-  height: 44px;
-
-  border: none;
-
-  border-radius: 50%;
-
-  display: flex;
-
-  align-items: center;
-  justify-content: center;
-
-  cursor: pointer;
-
-  color: #ffffff;
-
-  background:
-    rgba(60, 45, 55, 0.65);
-
-  backdrop-filter: blur(10px);
-
-  transition:
-    transform 0.2s ease,
-    background 0.2s ease;
-}
-
-
-.pd-hero-fab:hover {
-  transform: scale(1.08);
-
-  background:
-    rgba(40, 30, 40, 0.85);
-}
-
-
-.pd-hero-fab.active {
-  background: #e3266f;
-}
-
-
-.pd-hero-fab svg {
-  stroke-width: 2;
-}
-
-
-/* =========================================================
-   RESPONSIVE
-========================================================= */
-
-@media (max-width: 768px) {
-
-  .pd-hero-carousel {
-    height: 420px;
-  }
-
-
-  .pd-profile-image-wrapper {
-    width: 170px;
-    height: 170px;
-
-    transform:
-      translate(-50%, -62%);
-  }
-
-
-  .pd-profile-verified {
-    width: 42px;
-    height: 42px;
-
-    border-width: 4px;
-
-    right: 0;
-    bottom: 5px;
-  }
-
-
-  .pd-profile-verified svg {
-    width: 18px;
-    height: 18px;
-  }
-
-
-  .pd-hero-info {
-    padding:
-      25px 18px 18px;
-  }
-
-
-  .pd-hero-name {
-    font-size: 25px;
-  }
-
-
-  .pd-hero-id {
-    font-size: 12px;
-  }
-
-
-  .pd-slide-nav {
-    width: 42px;
-    height: 42px;
-  }
-
-
-  .pd-slide-prev {
-    left: 10px;
-  }
-
-
-  .pd-slide-next {
-    right: 10px;
-  }
-
-}
-
-
-@media (max-width: 480px) {
-
-  .pd-hero-carousel {
-    height: 390px;
-  }
-
-
-  .pd-profile-image-wrapper {
-    width: 145px;
-    height: 145px;
-
-    top: 42%;
-  }
-
-
-  .pd-hero-info {
-    min-height: 120px;
-
-    padding:
-      20px 14px 15px;
-  }
-
-
-  .pd-hero-age {
-    font-size: 12px;
-  }
-
-
-  .pd-hero-name {
-    font-size: 22px;
-  }
-
-
-  .pd-hero-location {
-    font-size: 12px;
-  }
-
-
-  .pd-hero-actions {
-    gap: 8px;
-  }
-
-
-  .pd-hero-fab {
-    width: 40px;
-    height: 40px;
-  }
-
-}
 
 /* ── MAIN LAYOUT ────────────────────────────────────────────── */
 .pd-main {
@@ -625,55 +111,6 @@
   .pd-layout { grid-template-columns: 1fr; }
 }
 
-/* ── BADGE STRIP ─────────────────────────────────────────────── */
-.pd-badge-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-bottom: 1.25rem;
-}
-
-.pd-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.45rem 0.85rem;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 700;
-}
-
-.pd-badge-verified {
-  background: #dcfce7;
-  color: #166534;
-}
-
-[data-theme="dark"] .pd-badge-verified {
-  background: rgba(22,163,74,0.15);
-  color: #4ade80;
-}
-
-.pd-badge-premium {
-  background: #fef9c3;
-  color: #854d0e;
-}
-
-[data-theme="dark"] .pd-badge-premium {
-  background: rgba(202,138,4,0.15);
-  color: #fbbf24;
-}
-
-.pd-badge-active {
-  background: #dcfce7;
-  color: #166534;
-  font-size: 0.78rem;
-}
-
-[data-theme="dark"] .pd-badge-active {
-  background: rgba(22,163,74,0.12);
-  color: #4ade80;
-}
-
 /* ── DETAIL SECTIONS ─────────────────────────────────────────── */
 .pd-section {
   background: var(--color-card, #fff);
@@ -686,7 +123,7 @@
 }
 
 .pd-section:hover {
-  box-shadow: 0 6px 24px rgba(217,39,104,0.08);
+  box-shadow: 0 6px 24px color-mix(in srgb, var(--color-primary) 8%, transparent);
 }
 
 [data-theme="dark"] .pd-section {
@@ -830,12 +267,12 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.75rem;
-  border: 1px dashed rgba(217,39,104,0.22);
+  border: 1px dashed color-mix(in srgb, var(--color-primary) 22%, transparent);
 }
 
 [data-theme="dark"] .pd-unlock-strip {
-  background: rgba(217,39,104,0.07);
-  border-color: rgba(217,39,104,0.2);
+  background: color-mix(in srgb, var(--color-primary) 7%, transparent);
+  border-color: color-mix(in srgb, var(--color-primary) 20%, transparent);
 }
 
 .pd-unlock-strip span {
@@ -859,7 +296,7 @@
   white-space: nowrap;
 }
 
-.pd-btn-unlock:hover { background: #be1f59; }
+.pd-btn-unlock:hover { background: var(--color-primary-hover); }
 
 .pd-btn-unlock-orange { background: #ea580c; }
 .pd-btn-unlock-orange:hover { background: #c2410c; }
@@ -963,59 +400,11 @@
   border-color: rgba(255,255,255,0.07);
 }
 
-.pd-action-profile-thumb {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  margin-bottom: 1.2rem;
-  min-width: 0;
-  overflow: hidden;
-}
 
-.pd-thumb-image {
-  display: block;
-  width: 56px !important;
-  min-width: 56px;
-  max-width: 56px;
-  height: 56px !important;
-  min-height: 56px;
-  max-height: 56px;
-  border-radius: 50%;
-  object-fit: cover;
-  flex: 0 0 56px;
-}
 
-.pd-thumb-placeholder {
-  overflow: hidden;
-  width: 56px;
-  height: 56px;
-  border-radius: 18px;
-  background: linear-gradient(135deg, #fde8f0, #f4adc7);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-primary, #D92768);
-  flex-shrink: 0;
-}
 
-.pd-action-name strong {
-  display: block;
-  font-size: 1rem;
-  font-weight: 700;
-  overflow-wrap: anywhere;
-  word-break: break-word;
-}
 
-.pd-action-name {
-  min-width: 0;
-  flex: 1 1 auto;
-}
 
-.pd-action-name span {
-  font-size: 0.84rem;
-  color: var(--color-text-muted, #888);
-  overflow-wrap: anywhere;
-}
 
 .pd-action-btns {
   display: flex;
@@ -1068,8 +457,8 @@
 }
 
 .pd-btn-shortlist.saved {
-  background: #fde8f0;
-  border-color: var(--color-primary, #D92768);
+  background: var(--color-primary-light);
+  border-color: var(--brand-ink, var(--color-primary));
   color: var(--color-primary, #D92768);
 }
 
@@ -1079,27 +468,8 @@
   margin: 1rem 0;
 }
 
-.pd-quick-info {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
 
-.pd-quick-info li {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  font-size: 0.9rem;
-  color: var(--color-text-muted, #666);
-}
 
-.pd-quick-info li svg {
-  flex-shrink: 0;
-  color: var(--brand-ink, var(--color-primary, #D92768));
-}
 
 .pd-btn-share-profile {
   background: #f1f5f9;
@@ -1128,7 +498,7 @@
 
 /* ── UPGRADE CARD ───────────────────────────────────────────── */
 .pd-upgrade-card {
-  background: linear-gradient(135deg, #D92768, #be1f59);
+  background: var(--color-primary);
   border-radius: 20px;
   padding: 1.4rem;
   color: #fff;
@@ -1173,8 +543,8 @@
 }
 
 .pd-btn-upgrade:hover {
-  background: #fde8f0;
-  color: #be1f59;
+  background: var(--color-primary-light);
+  color: var(--color-primary-hover);
 }
 
 /* ── BOTTOM ACTION BAR (Mobile) ─────────────────────────────── */
@@ -1221,7 +591,7 @@
   transition: background 0.18s;
 }
 
-.pd-bottom-interest:hover { background: #be1f59; }
+.pd-bottom-interest:hover { background: var(--color-primary-hover); }
 
 .pd-bottom-reject {
   min-height: 52px;
@@ -1456,11 +826,11 @@
   width: 52px;
   height: 52px;
   border-radius: 16px;
-  background: linear-gradient(135deg, #fde8f0, #f4adc7);
+  background: var(--color-primary-light);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-primary, #D92768);
+  color: var(--brand-ink, var(--color-primary));
 }
 
 .pd-modal-row,
@@ -1677,15 +1047,6 @@ body.pd-sharing { overflow: hidden; }
   outline-offset: 4px;
 }
 
-.pd-thumb-placeholder > img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: inherit;
-  object-fit: cover;
-  object-position: center top;
-  flex: none;
-}
 
 #unlockModalOverlay .pd-modal-avatar { width: 64px; height: 64px; flex-shrink: 0; overflow: hidden; background: var(--color-surface-offset); }
 #unlockModalOverlay .pd-modal-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; border-radius: inherit; }

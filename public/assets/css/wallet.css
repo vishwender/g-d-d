@@ -4,7 +4,7 @@
    ========================================= */
 
 /* ---- Page Layout ---- */
-.wlt-main.mp-page { max-width: 1240px; margin: 0 auto; padding: clamp(24px, 4vw, 56px) clamp(4px, 2vw, 24px) 60px; }
+.wlt-main.mp-page { max-width: var(--content-max); margin: 0 auto; padding: 0 var(--page-gutter); }
 .wlt-main, .wlt-modal-overlay {
   --wlt-accent: var(--site-primary, #b92c3d);
   --wlt-tint: color-mix(in srgb, var(--wlt-accent) 7%, var(--color-surface, #fff));
@@ -51,7 +51,7 @@
    ============================================= */
 .wlt-balance-card {
   position: relative;
-  background: linear-gradient(135deg, var(--wlt-tint), var(--color-surface));
+  background: var(--wlt-tint);
   border: 1px solid var(--color-border);
   border-radius: 20px;
   overflow: hidden;

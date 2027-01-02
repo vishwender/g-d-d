@@ -113,7 +113,8 @@
   --navbar-height:          68px;
   --navbar-logo-height:     50px;
   --sidebar-width:          300px;
-  --content-max:            1320px;
+  --content-max:            clamp(1384px, 86vw, 1600px);
+  --page-gutter:            clamp(16px, 3vw, 32px);
 }
 
 /* === DARK MODE === */
@@ -171,7 +172,7 @@
     --color-text-faint:          #9a9a9a;
     --color-primary:             #f05090;
     --color-primary-hover:       #d93a78;
-    --color-primary-light:       rgba(240,80,144,0.12);
+    --color-primary-light:       color-mix(in srgb, var(--color-primary) 12%, transparent);
     --color-stat-pink:           rgba(233,30,99,0.15);
     --color-stat-blue:           rgba(25,118,210,0.15);
     --color-stat-purple:         rgba(123,31,162,0.15);
@@ -203,21 +204,18 @@ body {
   font-family: var(--font-body);
   font-size: var(--text-base);
   color: var(--color-text);
-  background:
-    radial-gradient(circle at top, color-mix(in srgb, var(--color-primary) 10%, transparent), transparent 30%),
-    linear-gradient(180deg, color-mix(in srgb, var(--color-primary) 3%, var(--color-bg)) 0%, var(--color-bg) 100%);
+  background: var(--color-bg);
   line-height: 1.6;
   overflow-x: hidden;
 }
 
+/* Content is always visible; only its position moves, so fast scrolling never shows blank areas. */
 .reveal {
-  opacity: 0;
   transform: translateY(18px);
-  transition: opacity 0.55s ease, transform 0.55s ease;
+  transition: transform 0.55s ease;
 }
 
 .reveal.is-visible {
-  opacity: 1;
   transform: translateY(0);
 }
 
@@ -270,7 +268,7 @@ a, button, [role="button"] {
 .container-xxl {
   max-width: var(--content-max);
   margin-inline: auto;
-  padding-inline: clamp(var(--space-4), 3vw, var(--space-8));
+  padding-inline: var(--page-gutter);
 }
 
 /* ============================================================
@@ -441,11 +439,12 @@ a, button, [role="button"] {
   transform: translateX(-100%);
   transition: transform var(--transition-slow);
 }
+.sidebar:not(.open) { box-shadow: none; }
 .sidebar.open { transform: translateX(0); }
 
 .sidebar-header {
   position: relative;
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%);
+  background: var(--color-primary);
   padding: var(--space-8) var(--space-5) var(--space-5);
   flex-shrink: 0;
 }
@@ -609,11 +608,15 @@ a, button, [role="button"] {
 /* ============================================================
    MAIN CONTENT
    ============================================================ */
+/* One place sets the space above and below every member page. The footer stays at the
+   bottom of the screen on short pages. */
+body:has(> .main-content) { display: flex; flex-direction: column; min-height: 100dvh; }
+body > .main-content { flex: 1 0 auto; width: 100%; min-width: 0; }
 .main-content {
   padding-top: var(--space-6);
-  padding-bottom: var(--space-16);
-  min-height: calc(100dvh - var(--navbar-height));
+  padding-bottom: var(--space-10);
 }
+.main-content .main-content { padding-block: 0; }
 
 /* ============================================================
    PAGE HEADER BAR
@@ -741,7 +744,7 @@ a, button, [role="button"] {
 /* ============================================================
    PROFILE COMPLETION CARD
    ============================================================ */
-.profile-completion-section { margin-bottom: var(--space-8); }
+.profile-completion-section { margin-bottom: var(--space-5); }
 
 .pc-card {
   background: var(--color-surface);
@@ -760,7 +763,7 @@ a, button, [role="button"] {
   position: absolute;
   top: 0; left: 0; right: 0;
   height: 3px;
-  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  background: var(--color-primary);
 }
 
 .pc-left { flex-shrink: 0; }
@@ -821,7 +824,7 @@ a, button, [role="button"] {
 }
 .pc-progress-bar {
   height: 100%;
-  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  background: var(--color-primary);
   border-radius: var(--radius-full);
   transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -866,7 +869,7 @@ a, button, [role="button"] {
 /* ============================================================
    STATS GRID
    ============================================================ */
-.stats-section { margin-bottom: var(--space-8); }
+.stats-section { margin-bottom: var(--space-5); }
 
 .stats-grid {
   display: grid;
@@ -1012,6 +1015,7 @@ a, button, [role="button"] {
 
 /* Horizontal scroll track */
 .profile-scroll-track {
+  position: relative;
   display: flex;
   gap: var(--space-4);
   overflow-x: auto;
@@ -1212,16 +1216,16 @@ a, button, [role="button"] {
 /* ============================================================
    UPGRADE BANNER
    ============================================================ */
-.upgrade-banner-section { margin-bottom: var(--space-10); }
+.upgrade-banner-section { margin-bottom: 0; }
 .upgrade-banner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-6);
   flex-wrap: wrap;
-  background: linear-gradient(135deg, var(--color-primary) 0%, #9c1c53 100%);
+  background: var(--color-primary);
   border-radius: var(--radius-xl);
-  padding: var(--space-8) var(--space-10);
+  padding: var(--space-6) var(--space-8);
   color: white;
   position: relative;
   overflow: hidden;
@@ -1484,11 +1488,11 @@ a, button, [role="button"] {
 
 .profile-empty-state {
   width: 100%;
-  min-height: 240px;
+  min-height: 0;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 18px;
-  padding: 40px 30px;
+  padding: 24px;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -1865,7 +1869,7 @@ a, button, [role="button"] {
 .search-close { position: absolute; top: 22px; right: 22px; display: grid; width: 38px; height: 38px; place-items: center; padding: 0; border: 1px solid var(--color-border); border-radius: 50%; background: var(--color-surface-2); color: var(--color-text); cursor: pointer; transition: background .2s ease, color .2s ease, transform .2s ease; }
 .search-close:hover { background: var(--color-primary-soft); color: var(--brand-ink, var(--color-primary)); transform: rotate(90deg); }
 .search-input-wrapper { gap: 12px; margin-top: 24px; padding: 0 16px; border-color: var(--color-border); border-radius: 13px; background: var(--color-surface-2); color: var(--brand-ink, var(--color-primary)); transition: border-color .2s ease, box-shadow .2s ease; }
-.search-input-wrapper:focus-within { border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(217, 39, 104, .12); }
+.search-input-wrapper:focus-within { border-color: var(--color-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 12%, transparent); }
 .search-input-wrapper input { height: 58px; background: transparent; color: var(--color-text); }
 .search-input-wrapper input::placeholder { color: var(--color-text-faint); }
 .search-input-hint { margin: 9px 2px 0; color: var(--color-text-faint); font-size: 12px; }
@@ -1912,9 +1916,7 @@ body.search-modal-open { overflow: hidden; }
 .pc-card-complete {
   min-height: 145px;
 
-  background: linear-gradient(135deg,
-      #ffffff 0%,
-      #fff8fb 100%);
+  background: var(--color-surface);
 
   border-top: 3px solid var(--color-primary);
 
@@ -2074,9 +2076,7 @@ body.search-modal-open { overflow: hidden; }
 }
 
 .pc-progress-complete {
-  background: linear-gradient(90deg,
-      #d92368,
-      #20a36a);
+  background: var(--color-success);
 }
 
 

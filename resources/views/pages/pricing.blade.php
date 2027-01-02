@@ -25,8 +25,8 @@ html[data-theme="dark"] #hr-pricing{
 #hr-pricing *{box-sizing:border-box}
 #hr-pricing a{text-decoration:none;color:inherit}
 #hr-pricing svg{flex-shrink:0}
-#hr-pricing .container{width:min(1160px,calc(100% - 40px));margin:0 auto}
-#hr-pricing .section{padding:76px 0}
+#hr-pricing .container{width:min(1320px,calc(100% - 64px));margin:0 auto}
+#hr-pricing .section{padding:40px 0}
 #hr-pricing .section.alt{background:var(--surface-soft)}
 #hr-pricing .eyebrow{display:inline-flex;align-items:center;padding:.45rem .9rem;border-radius:var(--radius-full);background:var(--pr-soft);color:var(--pr-accent);font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
 #hr-pricing h1,#hr-pricing h2,#hr-pricing h3,#hr-pricing p{margin-top:0;color:inherit}
@@ -36,11 +36,11 @@ html[data-theme="dark"] #hr-pricing{
 #hr-pricing h2{font-size:clamp(26px,3vw,32px);font-weight:700;line-height:1.25;letter-spacing:-.025em;margin:14px 0 0;color:var(--text)}
 #hr-pricing h3{font-size:18px;font-weight:700;letter-spacing:-.02em;color:var(--text)}
 #hr-pricing .lead{max-width:560px;color:var(--muted);font-size:15px;line-height:1.75;margin:18px 0 26px}
-#hr-pricing .section-head{text-align:center;max-width:700px;margin:0 auto 40px}
+#hr-pricing .section-head{text-align:center;max-width:700px;margin:0 auto 24px}
 #hr-pricing .section-head p{color:var(--muted);font-size:15px;margin:12px auto 0}
 
 /* Hero (not called .hero: the home page's global .hero rules would apply) */
-#hr-pricing .pr-hero{padding:84px 0 76px;background:radial-gradient(ellipse at 88% 12%,color-mix(in srgb,var(--brand) 10%,transparent),transparent 40%),radial-gradient(ellipse at 6% 92%,color-mix(in srgb,var(--gold) 12%,transparent),transparent 36%),var(--page)}
+#hr-pricing .pr-hero{padding:44px 0 40px;background:radial-gradient(ellipse at 88% 12%,color-mix(in srgb,var(--brand) 10%,transparent),transparent 40%),radial-gradient(ellipse at 6% 92%,color-mix(in srgb,var(--gold) 12%,transparent),transparent 36%),var(--page)}
 #hr-pricing .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
 #hr-pricing .actions{display:flex;flex-wrap:wrap;gap:12px}
 #hr-pricing .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:var(--radius-full);font-size:14px;font-weight:700;border:1px solid transparent;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
@@ -94,7 +94,7 @@ html[data-theme="dark"] #hr-pricing{
 #hr-pricing .table-note{margin:12px 2px 0;color:var(--muted);font-size:12px}
 
 /* Help strip */
-#hr-pricing .help-strip{padding:36px 0;background:var(--surface);border-top:1px solid var(--pr-line);border-bottom:1px solid var(--pr-line)}
+#hr-pricing .help-strip{padding:24px 0;background:var(--surface);border-top:1px solid var(--pr-line);border-bottom:1px solid var(--pr-line)}
 #hr-pricing .help-inner{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
 #hr-pricing .help-inner h2{font-size:21px;line-height:1.3;margin:0}
 #hr-pricing .help-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px}
@@ -111,7 +111,7 @@ html[data-theme="dark"] #hr-pricing{
 #hr-pricing .benefit p{font-size:14px;line-height:1.7;color:var(--muted);margin:0}
 
 /* FAQ */
-#hr-pricing .faq{max-width:850px;margin:0 auto;padding:8px 28px;border:1px solid var(--pr-line);border-radius:var(--radius-xl);background:var(--surface)}
+#hr-pricing .faq{max-width:none;margin:0 auto;padding:8px 28px;border:1px solid var(--pr-line);border-radius:var(--radius-xl);background:var(--surface)}
 #hr-pricing details{border-bottom:1px solid var(--pr-line)}
 #hr-pricing details:last-child{border-bottom:0}
 #hr-pricing summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 0;cursor:pointer;font-size:16px;font-weight:600;color:var(--text)}
@@ -121,7 +121,7 @@ html[data-theme="dark"] #hr-pricing{
 #hr-pricing .answer{padding:0 48px 20px 0;color:var(--muted);font-size:15px;line-height:1.8}
 
 /* Call to action: same gradient as the site footer */
-#hr-pricing .cta{padding:72px 0;background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 88%,#000) 0%,var(--deep) 100%);color:#fff;text-align:center}
+#hr-pricing .cta{padding:44px 0;background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 88%,#000) 0%,var(--deep) 100%);color:#fff;text-align:center}
 #hr-pricing .cta .eyebrow{background:rgba(255,255,255,.12);color:#fff}
 #hr-pricing .cta h2{max-width:720px;margin:16px auto 12px;font-size:clamp(28px,4vw,42px);color:#fff}
 #hr-pricing .cta p{max-width:650px;margin:0 auto 26px;color:rgba(255,255,255,.82);font-size:15px}
@@ -131,6 +131,13 @@ html[data-theme="dark"] #hr-pricing{
 #hr-pricing .cta .btn-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
 #hr-pricing .cta .btn-outline:hover{background:rgba(255,255,255,.1);border-color:#fff}
 
+/* Four or five plans fit in one row on wide screens. */
+@media(min-width:1200px){
+  #hr-pricing .plans:has(.plan:nth-child(4)):not(:has(.plan:nth-child(5))) .plan{flex-basis:calc((100% - 3 * var(--gap)) / 4)}
+  #hr-pricing .plans:has(.plan:nth-child(5)):not(:has(.plan:nth-child(6))){--gap:16px}
+  #hr-pricing .plans:has(.plan:nth-child(5)):not(:has(.plan:nth-child(6))) .plan{flex-basis:calc((100% - 4 * var(--gap)) / 5);padding-inline:18px}
+  #hr-pricing .plans:has(.plan:nth-child(5)):not(:has(.plan:nth-child(6))) .btn{padding-inline:6px}
+}
 @media(max-width:900px){
   #hr-pricing .hero-grid{grid-template-columns:1fr;gap:36px}
   #hr-pricing .hero-visual{justify-items:start}
@@ -140,8 +147,8 @@ html[data-theme="dark"] #hr-pricing{
 @media(max-width:640px){
   #hr-pricing h1{font-size:clamp(30px,9vw,36px);line-height:1.12}
   #hr-pricing .container{width:calc(100% - 32px)}
-  #hr-pricing .section{padding:56px 0}
-  #hr-pricing .pr-hero{padding:56px 0 52px}
+  #hr-pricing .section{padding:32px 0}
+  #hr-pricing .pr-hero{padding:28px 0}
   #hr-pricing .hero-visual{justify-items:stretch}
   #hr-pricing .trust-card{width:100%;padding:24px 22px}
   #hr-pricing .trust-card h3{font-size:20px}

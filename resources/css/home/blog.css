@@ -16,7 +16,7 @@
     position: relative;
     overflow: hidden;
 
-    padding: 96px 0 88px;
+    padding: 44px 0 40px;
 
     background:
         radial-gradient(
@@ -51,11 +51,12 @@
     pointer-events: none;
 }
 
+.blog-page .wrap { width: min(1320px, calc(100% - 64px)); }
+@media (max-width: 700px) { .blog-page .wrap { width: calc(100% - 32px); } }
+
 .blog-hero .wrap {
     position: relative;
     z-index: 1;
-
-    max-width: 900px;
 }
 
 .blog-hero .editorial-kicker {
@@ -96,7 +97,7 @@
 .blog-hero p {
     max-width: 700px;
 
-    margin: 26px 0 0;
+    margin: 16px 0 0;
 
     color: var(--text-soft);
 
@@ -110,14 +111,14 @@
    ========================================================= */
 
 .blog-content {
-    padding: 90px 0 110px;
+    padding: 32px 0 44px;
 }
 
 .blog-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
 
-    gap: 30px;
+    gap: 20px;
 }
 
 
@@ -275,7 +276,7 @@
     max-width: 700px;
 
     margin: 0 auto;
-    padding: 80px 30px;
+    padding: 40px 24px;
 
     text-align: center;
 
@@ -325,7 +326,7 @@
    ========================================================= */
 
 .blog-pagination {
-    margin-top: 54px;
+    margin-top: 32px;
 }
 
 .blog-pagination nav {
@@ -354,7 +355,7 @@
 @media (max-width: 700px) {
 
     .blog-hero {
-        padding: 66px 0 60px;
+        padding: 28px 0;
     }
 
     .blog-hero h1 {
@@ -366,7 +367,7 @@
     }
 
     .blog-content {
-        padding: 60px 0 80px;
+        padding: 24px 0 32px;
     }
 
     .blog-grid {
@@ -382,4 +383,13 @@
         font-size: 23px;
     }
 
+}
+
+/* With one or two posts, each card lies on its side so the row is not left empty. */
+@media (min-width: 701px) {
+    .blog-grid:not(:has(> :nth-child(3))) { grid-template-columns: minmax(0, 1fr); }
+    .blog-grid:not(:has(> :nth-child(3))) .blog-card { flex-direction: row; }
+    .blog-grid:not(:has(> :nth-child(3))) .blog-card-image { flex: 0 0 38%; }
+    .blog-grid:not(:has(> :nth-child(3))) .blog-card-body { justify-content: center; min-width: 0; }
+    .blog-grid:not(:has(> :nth-child(3))) .blog-card h2 { text-align: left; }
 }

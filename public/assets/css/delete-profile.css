@@ -11,8 +11,8 @@
 .reason-item:hover { border-color: var(--mp-accent); }
 .reason-item input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .custom-radio { display: grid; place-items: center; width: 18px; height: 18px; flex-shrink: 0; border: 1.5px solid var(--color-text-faint); border-radius: 50%; }
-.reason-item input:checked + .custom-radio { border-color: var(--mp-accent); }
-.reason-item input:checked + .custom-radio::after { content: ''; width: 8px; height: 8px; background: var(--mp-accent); border-radius: 50%; }
+.reason-item input:checked + .custom-radio { border-color: var(--brand-ink, var(--mp-accent)); }
+.reason-item input:checked + .custom-radio::after { content: ''; width: 8px; height: 8px; background: var(--brand-ink, var(--mp-accent)); border-radius: 50%; }
 .reason-item:has(input:focus-visible) { outline: 3px solid var(--brand-ink, var(--mp-accent)); outline-offset: 3px; }
 .other-reason { margin-top: 20px; }
 .other-reason label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 600; }

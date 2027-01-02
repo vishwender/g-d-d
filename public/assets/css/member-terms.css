@@ -1,7 +1,7 @@
 .member-terms-page {
-  max-width: 920px;
+  max-width: var(--content-max);
   margin: 0 auto;
-  padding: clamp(2rem, 5vw, 4.5rem) clamp(1rem, 3vw, 1.5rem);
+  padding: 0 var(--page-gutter);
 }
 
 .member-terms-hero {
@@ -99,4 +99,12 @@
   .member-terms-page { padding-inline: .75rem; }
   .member-terms-card-header { align-items: flex-start; }
   .member-terms-icon { width: 42px; height: 42px; border-radius: 12px; }
+}
+
+/* Title beside the text on wide screens. */
+@media (min-width: 1000px) {
+  .member-terms-page { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(0, 3fr); gap: 32px; align-items: start; }
+  .member-terms-hero { position: sticky; top: calc(var(--navbar-height) + 24px); margin: 0; text-align: left; }
+  .member-terms-hero h1 { font-size: clamp(26px, 3vw, 34px); }
+  .member-terms-intro { margin-inline: 0; }
 }

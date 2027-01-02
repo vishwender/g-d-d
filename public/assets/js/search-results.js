@@ -86,8 +86,18 @@
       chip.className = 'sr-filter-chip';
       chip.setAttribute('role', 'listitem');
       chip.innerHTML =
-        '<span class="chip-label">' + cap(f.name) + '</span>' +
-        '&nbsp;' + cap(f.value);
+        '<span class="chip-label"></span>&nbsp;<span class="chip-value"></span>' +
+        '<button type="button" class="sr-filter-chip-remove"><svg data-lucide="x" width="14" height="14" aria-hidden="true"></svg></button>';
+      /* The name and value come from the address bar, so add them as text. */
+      chip.querySelector('.chip-label').textContent = cap(f.name);
+      chip.querySelector('.chip-value').textContent = cap(f.value);
+      const remove = chip.querySelector('button');
+      remove.setAttribute('aria-label', 'Remove filter: ' + f.name + ' ' + f.value);
+      remove.addEventListener('click', function () {
+        const url = new URL(window.location.href);
+        url.searchParams.delete(f.key);
+        window.location.assign(url);
+      });
       chipContainer.appendChild(chip);
     });
 
@@ -190,6 +200,7 @@
 
         if (resultGrid) resultGrid.style.display = '';
         if (countNum)   countNum.textContent     = TOTAL_RESULTS;
+        if (TOTAL_RESULTS === 1) document.getElementById('srCountLabel').textContent = 'profile found';
       }
 
       if (response.success && response.user.length) {

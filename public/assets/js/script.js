@@ -464,33 +464,6 @@ document.querySelector(".rate-submit").addEventListener("click", function () {
   });
 
 
-  /* ---- SCROLL REVEAL ANIMATION ---- */
-  const revealEls = document.querySelectorAll(
-    '.stat-card, .profile-card, .pc-card, .upgrade-banner, .section-header'
-  );
-
-  if ('IntersectionObserver' in window && revealEls.length) {
-    // Add initial hidden state via JS (not CSS) so it doesn't flash on slow loads
-    revealEls.forEach((el, i) => {
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(16px)';
-      el.style.transition = `opacity 420ms ease ${(i % 6) * 60}ms, transform 420ms cubic-bezier(0.16,1,0.3,1) ${(i % 6) * 60}ms`;
-    });
-
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.style.opacity = '1';
-          entry.target.style.transform = 'translateY(0)';
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
-
-    revealEls.forEach((el) => revealObserver.observe(el));
-  }
-
-
   /* ---- LUCIDE ICONS INIT ---- */
   if (typeof lucide !== 'undefined') {
     lucide.createIcons();

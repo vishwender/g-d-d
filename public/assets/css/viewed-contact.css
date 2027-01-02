@@ -1,13 +1,13 @@
 .vc-main {
 
-    max-width: 1500px;
+    max-width: var(--content-max);
     margin: auto;
-    padding: 40px;
+    padding: 0 var(--page-gutter);
 }
 
 .vc-header {
 
-    margin-bottom: 35px;
+    margin-bottom: 20px;
 }
 
 .vc-title {
@@ -19,7 +19,7 @@
 
 .vc-subtitle {
 
-    color: #777;
+    color: var(--color-text-muted);
 }
 
 .vc-grid {

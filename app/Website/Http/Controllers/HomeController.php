@@ -858,11 +858,13 @@ class HomeController extends Controller
 
         $results = DB::connection('site')->table('members')
             ->join('sent_interests', 'members.id', '=', $otherMemberColumn)
+            // These rows are printed into the page. Never select contact details or passwords here.
             ->select(
-                'members.*',
-                'sent_interests.member_id',
-                'sent_interests.created_at as interest_created_at',
-                DB::connection('site')->raw("DATE_FORMAT(members.birth_date_time, '%d-%m-%Y %I:%i:%S %p') as birthdatetime")
+                'members.id', 'members.profile_id', 'members.full_name', 'members.gender',
+                'members.photo', 'members.photo_approved', 'members.birth_date_time',
+                'members.member_type', 'members.city_living_in', 'members.state_living_in',
+                'members.occupation', 'members.religion', 'members.height',
+                'sent_interests.created_at as interest_created_at'
             )
             ->where($ownColumn, $user_id)
             ->where('members.profile_hide', '!=', 'yes')
@@ -895,14 +897,12 @@ class HomeController extends Controller
             } else {
                 $results[$key]->member_type = 'normal';
             }
-            if ($result->is_trusted === 'Trusted') {
-                $results[$key]->is_trusted = 'https://himrishtey.com/img/trusted.png';
-            }
             if (! empty($result->interest_created_at)) {
                 $results[$key]->sentDate = Carbon::parse($result->interest_created_at)->diffForHumans();
             } else {
                 $results[$key]->sentDate = '';
             }
+            unset($result->birth_date_time, $result->photo_approved, $result->interest_created_at);
         }
 
         return $results;
@@ -1192,17 +1192,11 @@ class HomeController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | Verified
+        | Badges
         |--------------------------------------------------------------------------
         */
-        if ($usr->member_type === 'Verified') {
-
-            $usr->member_type =
-                'https://himrishtey.com/img/promoted.png';
-        } else {
-
-            $usr->member_type = 'normal';
-        }
+        $usr->is_verified = $profilemain->isVerified();
+        $usr->is_premium = $profilemain->isPremium();
 
         /*
         |--------------------------------------------------------------------------
@@ -1387,12 +1381,14 @@ class HomeController extends Controller
         |--------------------------------------------------------------------------
         */
 
-        $galleryPhotos = collect([$usr->photo])
+        // The default pictures are not worth enlarging.
+        $viewerPhotos = collect([$usr->photo])
             ->merge($data['photos']
                 ->filter(fn($photo) => ! empty($photo->photo)
                     && ($photo->photo_approved === 'Yes' || trim((string) $photo->photo_approved) === ''))
                 ->map(fn($photo) => ProfilePhotoUrl::get($photo->photo)))
             ->filter()
+            ->reject(fn ($url) => in_array($url, ['/images/profile_photos/girl.jpg', '/images/profile_photos/boy.jpg'], true))
             ->unique()
             ->values();
 
@@ -1400,7 +1396,7 @@ class HomeController extends Controller
             'dashboard.profile.view-profile',
             compact(
                 'usr',
-                'galleryPhotos',
+                'viewerPhotos',
                 'data',
                 'wallet'
             )

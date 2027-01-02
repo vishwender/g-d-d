@@ -3,17 +3,20 @@
 @section('title', 'Search Matrimonial Profiles | ' . $siteName)
 
 @section('styles')
-<link rel="stylesheet" href="{{ asset('assets/css/search-results.css') }}?v=20260827-2" />
+<link rel="stylesheet" href="{{ asset('assets/css/search-results.css') }}?v={{ filemtime(public_path('assets/css/search-results.css')) }}" />
 @endsection
 
 @section('content')
 <!-- MAIN -->
 <div class="main-content" id="sr-main">
 
+    <header class="sr-header container-xxl">
+        <h1>Search results</h1>
+        <a href="{{ $searchReturnUrl }}" class="sr-new-search"><i data-lucide="search" width="16" height="16" aria-hidden="true"></i> New search</a>
+    </header>
+
     <!-- ── STICKY TOP BAR: active filters ── -->
     <div class="sr-topbar container-xxl">
-
-
 
         <!-- Active filter chips (horizontal scroll) -->
         <div class="sr-filters-row" id="srFilterChips" role="list" aria-label="Active filters">
@@ -24,10 +27,10 @@
         <div class="sr-meta-row">
             <span class="sr-count" id="srCount">
                 <i data-lucide="users" width="14" height="14"></i>
-                <span id="srCountNum">—</span> profiles found
+                <span id="srCountNum">—</span> <span id="srCountLabel">profiles found</span>
             </span>
             <div class="sr-sort-wrap">
-                <label for="srSort" class="sr-only">Sort by</label>
+                <label for="srSort">Sort by</label>
                 <select id="srSort" class="sr-sort-select" aria-label="Sort results">
                     <option value="relevance">Relevance</option>
                     <option value="newest">Newest First</option>
@@ -151,7 +154,6 @@
 <!-- Laravel search result data -->
 <script>
     window.searchResults = @json($searchedMembers);
-    console.log('Laravel Search Results:', window.searchResults);
     window.quickSearchUrl = @json(route('quick-search'));
     window.searchResultsUrl = @json(route('search-results'));
     window.searchReturnUrl = @json($searchReturnUrl);

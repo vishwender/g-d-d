@@ -1,13 +1,13 @@
 .verify-page {
     width: 100%;
-    padding: 0 var(--space-5) var(--space-8);
+    padding: 0 var(--page-gutter);
     color: var(--color-text);
     background: var(--color-bg);
     font-family: var(--font-body);
 }
 .verify-page .verify-container {
     width: 100%;
-    max-width: 1000px;
+    max-width: 1200px;
     margin: auto;
     display: grid;
     grid-template-columns: .9fr 1.1fr;
@@ -80,7 +80,6 @@
 .verify-page .secure-text { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--color-border); font-size: var(--text-xs); color: var(--color-text-muted); text-align: center; }
 .verify-page .secure-text svg { flex-shrink: 0; }
 @media (max-width: 768px) {
-    .verify-page { padding: 0 var(--space-4) var(--space-5); }
     .verify-page .verify-container { max-width: 560px; grid-template-columns: 1fr; }
     .verify-page .verify-left { padding: 24px; border-right: 0; border-bottom: 1px solid var(--color-border); }
     .verify-page .brand { margin: 0; text-align: left; width: 100%; }

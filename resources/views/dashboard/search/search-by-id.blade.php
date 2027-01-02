@@ -85,7 +85,7 @@
                     <line x1="126" y1="38" x2="133" y2="45" stroke="var(--color-primary)" stroke-width="2.5" stroke-linecap="round" />
                 </svg>
             </div>
-            <p class="sbid-idle-text">Enter a profile ID above to search for a member</p>
+            <p class="sbid-idle-text">Enter a profile ID to find a member</p>
         </div>
 
         <!-- LOADING STATE -->
