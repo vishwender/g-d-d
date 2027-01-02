@@ -40,6 +40,7 @@ class WebsiteServiceProvider extends ServiceProvider
             $view->with('siteMetaDescription', ($site['meta_description'] ?? null) ?: 'Find genuine matrimonial profiles with '.$siteName.'. Discover brides, grooms, and trusted matchmaking services for your perfect life partner.');
             $view->with('siteTagline', $site['tagline'] ?? 'Connecting hearts across Himachal Pradesh & beyond.');
             $view->with('siteFooterText', $site['footer_text'] ?? 'Trusted matrimony services for families.');
+            $view->with('siteFooterScene', $site['footer_scene'] ?? null);
             $view->with('siteLogo', $siteLogo = $site['logo'] ?? 'assets/images/himrishtey-logo.png');
             // A smaller .webp saved next to the logo, when there is one.
             $siteLogoWebp = is_string($siteLogo) && str_starts_with($siteLogo, 'assets/images/')

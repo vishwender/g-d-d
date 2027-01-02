@@ -22,6 +22,8 @@ return [
             'logo' => env('SITE_LOGO', 'assets/images/logo/gallpakki-logo.png'),
             'tagline' => env('SITE_TAGLINE', 'Matrimony for families and communities that value culture.'),
             'footer_text' => env('SITE_FOOTER_TEXT', 'Trusted relationships for the Gallpakki community.'),
+            // Picture behind the public footer.
+            'footer_scene' => 'assets/images/footer/gallpakki-footer.webp',
             'about_intro_title' => env('SITE_ABOUT_INTRO_TITLE', 'A modern platform,'),
             'about_intro_title_secondary' => env('SITE_ABOUT_INTRO_TITLE_SECONDARY', 'grounded in family values.'),
             'hero_badge' => env('SITE_HERO_BADGE', 'Community-first matchmaking'),
@@ -68,6 +70,8 @@ return [
             'logo' => env('SITE_LOGO', 'assets/images/logo/devbhoomirishtey-logo.png'),
             'tagline' => env('SITE_TAGLINE', 'Connecting the Dev Bhoomi community with trusted matches.'),
             'footer_text' => env('SITE_FOOTER_TEXT', 'A modern matrimony platform for Dev Bhoomi families.'),
+            // Picture behind the public footer.
+            'footer_scene' => 'assets/images/footer/devbhoomirishtey-footer.webp',
             'about_intro_title' => env('SITE_ABOUT_INTRO_TITLE', 'A modern platform,'),
             'about_intro_title_secondary' => env('SITE_ABOUT_INTRO_TITLE_SECONDARY', 'grounded in family values.'),
             'hero_badge' => env('SITE_HERO_BADGE', 'Sacred traditions. Modern connections.'),
@@ -114,6 +118,8 @@ return [
             'logo' => env('SITE_LOGO', 'assets/images/logo/dogririshtey-logo.png'),
             'tagline' => env('SITE_TAGLINE', 'Rooted in tradition, built for modern matches.'),
             'footer_text' => env('SITE_FOOTER_TEXT', 'Finding meaningful matches for Dogri families.'),
+            // Picture behind the public footer.
+            'footer_scene' => 'assets/images/footer/dogririshtey-footer.webp',
             'about_intro_title' => env('SITE_ABOUT_INTRO_TITLE', 'A modern platform,'),
             'about_intro_title_secondary' => env('SITE_ABOUT_INTRO_TITLE_SECONDARY', 'grounded in family values.'),
             'hero_badge' => env('SITE_HERO_BADGE', 'Dogri culture. Trusted relationships.'),

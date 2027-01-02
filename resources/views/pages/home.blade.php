@@ -484,7 +484,7 @@
              </section>
          </div>
      </main>
-     @include('partials.public-footer')
+     @include('partials.public-footer', ['withScene' => true])
      @if ($siteAndroidAppUrl || $siteIosAppUrl)
      @include('partials.app-popup')
      @endif

@@ -1,4 +1,12 @@
-<footer class="public-footer">
+{{-- Only public pages ask for the scene; members' pages keep the plain footer. --}}
+@php
+$footerScene = ($withScene ?? false) ? $siteFooterScene : null;
+@endphp
+<footer @class(['public-footer', 'has-scene' => $footerScene])>
+
+    @if ($footerScene)
+    <img class="footer-scene" src="{{ asset($footerScene) }}" alt="" width="2172" height="724" fetchpriority="low" decoding="async">
+    @endif
 
     <div class="wrap">
 

@@ -1,2 +1,58 @@
 /* Shared by the homepage, public pages, and member dashboard. */
 @import "../../../public/assets/css/public-footer.css";
+
+/* Public pages can have a picture behind the footer. It stays still against the
+   bottom of the screen while the footer, tinted in the site's colour, rolls over it. */
+.public-footer.has-scene {
+    --footer-tint: color-mix(in srgb, var(--brand) 82%, #000000);
+    position: relative;
+    isolation: isolate;
+    /* Limits the fixed picture to the footer's own area. */
+    clip-path: inset(0);
+    background: var(--footer-tint);
+}
+
+.footer-scene {
+    position: fixed;
+    z-index: -2;
+    right: 0;
+    bottom: 0;
+    width: max(100%, 1100px);
+    max-width: none;
+    height: auto;
+    /* Softer colours, so the blue sky does not change the site's colour. */
+    filter: saturate(0.45);
+    -webkit-mask-image: linear-gradient(transparent, #000 30%);
+    mask-image: linear-gradient(transparent, #000 30%);
+}
+
+.public-footer.has-scene::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    /* Covers the top border as well. */
+    inset: -1px 0 0;
+    background: var(--footer-tint);
+    opacity: 0.76;
+    pointer-events: none;
+}
+
+html[data-theme="dark"] .public-footer.has-scene {
+    --footer-tint: color-mix(in srgb, var(--brand) 55%, #000000);
+    background: var(--footer-tint);
+}
+
+.public-footer.has-scene .public-footer-grid :is(a, p),
+.public-footer.has-scene .copyright {
+    color: #ffffff;
+}
+
+.public-footer.has-scene .copyright {
+    border-top-color: rgb(255 255 255 / 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .footer-scene {
+        position: absolute;
+    }
+}
