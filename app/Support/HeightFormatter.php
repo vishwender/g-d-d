@@ -23,6 +23,10 @@ final class HeightFormatter
      *
      * Older profiles hold feet ("5" to "5.6"); the slider holds positions 1–28.
      * A decimal on either end, or both ends within 5–7, means feet.
+     *
+     * The columns are numeric, so 5.10 is stored as 5.1. That is read as 10 in
+     * where 1 in is impossible: below the lowest choice (4 ft 6 in), or as an
+     * upper end that would fall under the lower one.
      */
     public static function partnerBounds(mixed $from, mixed $to, string $emptyValue = '-'): array
     {
@@ -35,9 +39,39 @@ final class HeightFormatter
         $inFeet = str_contains(implode('', $given), '.')
             || array_diff($given, ['5', '6', '7']) === [];
 
+        if ($inFeet) {
+            $ends = array_map(static fn (string $end): string => $end === '4.1' ? '4.10' : $end, $ends);
+            if (preg_match('/^\d+\.1$/', $ends[1]) && self::inches($ends[0]) > self::inches($ends[1])) {
+                $ends[1] .= '0';
+            }
+        }
+
         return array_map(static fn (string $end): string => $inFeet
             ? self::format($end, $emptyValue)
             : self::formatPartnerRange($end, $emptyValue), $ends);
+    }
+
+    /** Total inches of a height in any saved form, or null when it is not a height. */
+    public static function inches(mixed $height): ?int
+    {
+        return preg_match('/^(\d+) ft (\d+) in$/', self::format($height, ''), $parts)
+            ? (int) $parts[1] * 12 + (int) $parts[2]
+            : null;
+    }
+
+    /** Every way the heights from $min to $max inches are saved on profiles: 5.6, 5'6, and 5 for 5.0. */
+    public static function savedForms(int $min, int $max): array
+    {
+        $forms = [];
+        for ($total = max(0, $min); $total <= min(119, $max); $total++) {
+            [$feet, $inches] = [intdiv($total, 12), $total % 12];
+            array_push($forms, "{$feet}.{$inches}", "{$feet}'{$inches}");
+            if ($inches === 0) {
+                $forms[] = (string) $feet;
+            }
+        }
+
+        return $forms;
     }
 
     public static function partnerRange(mixed $from, mixed $to, string $emptyValue = 'Not provided'): string

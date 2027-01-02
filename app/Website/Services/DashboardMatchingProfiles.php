@@ -55,12 +55,10 @@ final class DashboardMatchingProfiles
             }
         }
 
-        // The website saves height slider positions; the API scorer expects heights.
-        foreach (['partner_height_from', 'partner_height_to'] as $field) {
-            $preferences->$field = is_numeric($member->$field) && (float) $member->$field > 0
-                ? HeightFormatter::formatPartnerRange($member->$field)
-                : null;
-        }
+        // Saved as feet or as slider positions; the scorer expects heights.
+        [$from, $to] = HeightFormatter::partnerBounds($member->partner_height_from, $member->partner_height_to, '');
+        $preferences->partner_height_from = $from ?: null;
+        $preferences->partner_height_to = $to ?: null;
 
         return $preferences;
     }

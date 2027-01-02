@@ -399,16 +399,7 @@ class HomeController extends Controller
             };
             $minHeight = $toInches((string) $request->input('height_from', '0'));
             $maxHeight = $toInches((string) $request->input('height_to', '9'));
-            $heights = [];
-            for ($inches = max(0, $minHeight); $inches <= min(119, $maxHeight); $inches++) {
-                $feet = intdiv($inches, 12);
-                $remainder = $inches % 12;
-                $heights[] = $feet . '.' . $remainder;
-                if ($remainder === 0) {
-                    $heights[] = (string) $feet;
-                }
-            }
-            $query->whereIn('height', $heights);
+            $query->whereIn('height', \App\Support\HeightFormatter::savedForms($minHeight, $maxHeight));
         }
         // Don't show current member
         $query->where('id', '!=', $member->id);

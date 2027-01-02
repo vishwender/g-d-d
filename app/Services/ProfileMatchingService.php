@@ -90,8 +90,8 @@ class ProfileMatchingService
             $bindings[] = $asOf->copy()->subYears($to + 1)->addDay()->format('Y-m-d');
             $bindings[] = $asOf->copy()->subYears($from)->addDay()->format('Y-m-d');
         }
-        $heightFrom = $this->partnerHeightInches($member->partner_height_from);
-        $heightTo = $this->partnerHeightInches($member->partner_height_to);
+        [$heightFrom, $heightTo] = array_map(HeightFormatter::inches(...),
+            HeightFormatter::partnerBounds($member->partner_height_from, $member->partner_height_to, ''));
         if ($heightFrom !== null || $heightTo !== null) {
             // Evaluate the small distinct legacy height domain, never full member records.
             $heights = Member::query()->whereNotNull('height')->distinct()->pluck('height')
@@ -170,30 +170,6 @@ class ProfileMatchingService
     private function positiveNumber($value): ?float
     {
         return is_numeric($value) && (float) $value > 0 ? (float) $value : null;
-    }
-
-    /**
-     * Inches of a partner height preference, or null when not set.
-     *
-     * Whole numbers 1-28 are the slider positions the website and the API
-     * save (1 = 4 ft 6 in); HeightFormatter turns every stored form, those
-     * included, into "5 ft 10 in". Callers may also pass such text.
-     */
-    private function partnerHeightInches($value): ?float
-    {
-        if (! $this->hasValue($value)) {
-            return null;
-        }
-
-        if (is_numeric($value)) {
-            if ((float) $value <= 0) {
-                return null;
-            }
-
-            $value = HeightFormatter::formatPartnerRange($value);
-        }
-
-        return $this->heightToInches($value);
     }
 
     /**
