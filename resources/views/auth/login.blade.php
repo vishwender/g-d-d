@@ -55,7 +55,7 @@
         <div class="login-tab-panel active" id="panel-login" role="tabpanel" aria-labelledby="tab-login">
           <form class="login-form" id="loginForm" novalidate>
 
-            <div class="login-form-message" id="loginFormMessage" role="alert" aria-live="assertive" hidden></div>
+            <div class="login-form-message" id="loginFormMessage" role="alert" aria-live="assertive" @if(! session('account_blocked')) hidden @endif>@if(session('account_blocked')){{ session('account_blocked') }} <a href="{{ route('contact-us') }}">Contact Us</a>@endif</div>
 
             <!-- Mobile Number/ Email/ ProfileId -->
             <div class="form-group">

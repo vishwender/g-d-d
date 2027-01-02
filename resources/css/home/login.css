@@ -700,6 +700,13 @@
     line-height: 1.45;
 }
 
+.login-form-message a {
+    color: var(--brand-ink, var(--brand));
+    font-weight: 700;
+    text-decoration: underline;
+    white-space: nowrap;
+}
+
 
 /* =========================================================
    PASSWORD STRENGTH

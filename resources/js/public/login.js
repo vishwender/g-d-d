@@ -179,11 +179,20 @@ const Login = {
 
 };
 
-function setLoginMessage(message) {
+function setLoginMessage(message, contactUrl) {
     if (!Login.formMessage) return;
 
     Login.formMessage.textContent = message || '';
     Login.formMessage.hidden = !message;
+
+    if (message && contactUrl) {
+        const link = document.createElement('a');
+        link.href = contactUrl;
+        link.textContent = 'Contact Us';
+        Login.formMessage.append(' ', link);
+        // The message sits above the fields, which can be off screen on a phone
+        Login.formMessage.scrollIntoView({ block: 'center' });
+    }
 }
 
 function validateLogin() {
@@ -329,6 +338,11 @@ async function loginMember() {
                 'Incorrect captcha. Please try again.'
             );
 
+        }
+
+        if (data.blocked) {
+            setLoginMessage(data.message, data.contact_url);
+            return;
         }
 
         const message = data.message || 'Invalid username or password.';
@@ -914,7 +928,6 @@ if (loginOtp) {
     loginOtp.addEventListener("input", function () {
 
         this.value = this.value.replace(/\D/g, "");
-        console.log(this.value);
 
         if (this.value.length === 4) {
             verifyLoginOtp(this.value);
@@ -924,7 +937,6 @@ if (loginOtp) {
 }
 
 async function verifyLoginOtp(otp) {
-    console.log(otp);
 
     loginOtpError.textContent = "";
 
@@ -963,7 +975,16 @@ async function verifyLoginOtp(otp) {
 
         const data = await response.json();
 
-        console.log("Verify OTP:", data);
+        if (data.blocked) {
+            clearInterval(loginOtpCountdown);
+            loginOtpTimer.textContent = "";
+            loginOtp.value = "";
+            loginOtpGroup.style.display = "none";
+            loginOtpSubmitBtn.disabled = false;
+            if (buttonText) buttonText.textContent = "Login with OTP";
+            setLoginMessage(data.message, data.contact_url);
+            return;
+        }
 
         if (!response.ok ||
             data.status !== "success") {

@@ -73,19 +73,28 @@ class LoginController extends Controller
         }
 
         // Find member
-        $member = Member::where('email', $login)
+        $matches = Member::where(fn ($query) => $query->where('email', $login)
             ->orWhere('mobile_number', $login)
-            ->orWhere('profile_id', $login)
-            ->first();
+            ->orWhere('profile_id', $login))
+            ->usableFirst()->get();
+
+        // The member's usable account, or else a blocked one, which only gets an explanation.
+        $member = collect([$matches->first(), $matches->first(fn ($match) => $match->isBlocked())])
+            ->filter()
+            ->first(fn ($match) => hash_equals((string) $match->password, $password));
 
         // Validate credentials
-        if (! $member || ! hash_equals((string) $member->password, $password)) {
+        if (! $member) {
 
             return response()->json([
                 'success' => false,
                 'message' => 'Invalid username or password.',
                 'captcha' => $this->generateCaptcha(),
             ], 401);
+        }
+
+        if ($member->isBlocked()) {
+            return response()->json($member->blockedResponse(), 403);
         }
 
         // Login
@@ -151,9 +160,13 @@ class LoginController extends Controller
     {
         $googleUser = Socialite::driver('google')->user();
 
-        $member = Member::where('google_id', $googleUser->id)
-            ->orWhere('email', $googleUser->email)
-            ->first();
+        $member = Member::where(fn ($query) => $query->where('google_id', $googleUser->id)
+            ->orWhere('email', $googleUser->email))
+            ->usableFirst()->first();
+
+        if ($member?->isBlocked()) {
+            return redirect()->route('login-form')->with('account_blocked', $member->blockedMessage());
+        }
 
         if (! $member) {
 

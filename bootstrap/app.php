@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\SetRobotsHeader;
+use App\Website\Http\Middleware\BlockBannedMembers;
 use App\Website\Http\Middleware\ResolveWebsite;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -16,6 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->append(SetRobotsHeader::class);
         $middleware->prependToGroup('web', ResolveWebsite::class);
+        $middleware->appendToGroup('web', BlockBannedMembers::class);
         $middleware->trimStrings(except: ['new_password', 'new_password_confirmation']);
         // Homepage searches by guests go to register; see App\Website\Support\PendingSearch.
         $middleware->redirectGuestsTo(fn (Request $request) => route(

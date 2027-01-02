@@ -64,6 +64,44 @@ class Member extends Authenticatable
         return $this->belongsTo(MembershipPlan::class, 'plan_id');
     }
 
+    /** Staff set these two values in `active`; such a member may not sign in. */
+    public const BLOCKED_STATUSES = ['banned', 'deleted'];
+
+    public function isBlocked(): bool
+    {
+        return in_array(strtolower(trim((string) $this->active)), self::BLOCKED_STATUSES, true);
+    }
+
+    public function blockedMessage(): string
+    {
+        return strtolower(trim((string) $this->active)) === 'banned'
+            ? 'Your profile has been banned, so you cannot log in. If you think this is a mistake, our team can help.'
+            : 'Your profile has been deleted, so you cannot log in. If you want to use it again, our team can help.';
+    }
+
+    /** What the login page needs to show the message with its contact link. */
+    public function blockedResponse(): array
+    {
+        return [
+            'success' => false,
+            'status' => 'error',
+            'blocked' => true,
+            'message' => $this->blockedMessage(),
+            'contact_url' => route('contact-us'),
+        ];
+    }
+
+    /**
+     * Many members share an email or mobile number with an older banned or deleted
+     * account, so the account they can still use has to be found first.
+     */
+    public function scopeUsableFirst($query)
+    {
+        return $query
+            ->orderByRaw("CASE WHEN LOWER(TRIM(COALESCE(active, ''))) IN (?, ?) THEN 1 ELSE 0 END", self::BLOCKED_STATUSES)
+            ->orderBy('id');
+    }
+
     public function isVerified(): bool
     {
         return strtolower(trim((string) $this->member_type)) === 'verified';

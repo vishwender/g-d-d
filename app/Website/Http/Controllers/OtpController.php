@@ -71,10 +71,10 @@ class OtpController extends Controller
     |--------------------------------------------------------------------------
     */
 
-        $member = Member::where('mobile_number', $login)
+        $member = Member::where(fn ($query) => $query->where('mobile_number', $login)
             ->orWhere('email', $login)
-            ->orWhere('profile_id', $login)
-            ->first();
+            ->orWhere('profile_id', $login))
+            ->usableFirst()->first();
 
         if (! $member) {
 
@@ -129,9 +129,14 @@ class OtpController extends Controller
             'otp' => 'required|numeric|min:0',
         ]);
 
-        $member = Member::where('mobile_number', OtpCodes::verify('login', $request->otp))->first();
+        $member = Member::where('mobile_number', OtpCodes::verify('login', $request->otp))->usableFirst()->first();
         if (! $member) {
             return response()->json(['status' => 'error', 'message' => 'Account not found.'], 404);
+        }
+
+        // Said only after the OTP, so nobody can look up whether someone else is banned.
+        if ($member->isBlocked()) {
+            return response()->json($member->blockedResponse(), 403);
         }
 
         auth('member')->login($member);
