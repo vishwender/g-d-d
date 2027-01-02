@@ -5,7 +5,7 @@ export function initializeNavigation() {
     if (!header || !menuButton || !mobileMenu || menuButton.dataset.navigationReady) return;
     menuButton.dataset.navigationReady = 'true';
 
-    const desktop = window.matchMedia('(min-width: 1051px)');
+    const desktop = window.matchMedia('(min-width: 1221px)');
     const setOpen = (open) => {
         mobileMenu.classList.toggle('open', open);
         menuButton.setAttribute('aria-expanded', String(open));

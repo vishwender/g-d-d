@@ -13,14 +13,12 @@
   --pr-soft:color-mix(in srgb,var(--brand) 9%,var(--surface));
   --pr-line:var(--border);
   --pr-gold:var(--gold);
-  --pr-green:#27856a;
   color:var(--text);background:var(--page);font-family:var(--font-body,"Inter",sans-serif);line-height:1.65;overflow:hidden
 }
 html[data-theme="dark"] #hr-pricing{
   /* The brand colour is too dark to read as text on dark surfaces. */
   --pr-accent:color-mix(in srgb,var(--brand) 45%,#ffffff);
   --pr-soft:color-mix(in srgb,var(--brand) 22%,var(--surface));
-  --pr-green:#6fcf9f;
 }
 #hr-pricing *{box-sizing:border-box}
 #hr-pricing a{text-decoration:none;color:inherit}
@@ -51,7 +49,7 @@ html[data-theme="dark"] #hr-pricing{
 #hr-pricing .btn-outline:hover{border-color:var(--pr-accent);background:var(--pr-soft)}
 #hr-pricing .trust{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:26px;color:var(--muted);font-size:13px}
 #hr-pricing .trust span{display:inline-flex;align-items:center;gap:8px}
-#hr-pricing .trust span:before{content:"";width:6px;height:6px;background:var(--pr-green);border-radius:50%}
+#hr-pricing .trust span:before{content:"";width:6px;height:6px;background:var(--pr-accent);border-radius:50%}
 
 #hr-pricing .hero-visual{display:grid;place-items:center}
 #hr-pricing .trust-card{width:min(380px,100%);padding:28px;border:1px solid var(--pr-line);border-radius:var(--radius-xl);background:var(--surface);box-shadow:var(--shadow)}
@@ -76,7 +74,7 @@ html[data-theme="dark"] #hr-pricing{
 #hr-pricing .plan-rule{height:1px;background:var(--pr-line);margin-bottom:16px}
 #hr-pricing .features{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:11px;flex:1}
 #hr-pricing .features li{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.5;color:var(--text)}
-#hr-pricing .check{width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--pr-green) 14%,var(--surface));color:var(--pr-green)}
+#hr-pricing .check{width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--pr-accent) 14%,var(--surface));color:var(--pr-accent)}
 #hr-pricing .check svg{width:12px;height:12px;stroke-width:3}
 #hr-pricing .plan .btn{width:100%;font-size:13px}
 #hr-pricing .section-note{text-align:center;color:var(--muted);font-size:12px;margin:22px 0 0}

@@ -1152,3 +1152,8 @@ footer,
 .public-site h2 .heading-accent {
     color: var(--brand-ink);
 }
+
+/* Phones zoom the whole page in when a field's text is smaller than 16px. */
+@media (max-width: 900px) {
+  :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="submit"], [type="button"]), select, textarea) { font-size: 16px !important; }
+}

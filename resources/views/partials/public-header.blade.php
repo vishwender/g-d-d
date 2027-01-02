@@ -35,6 +35,10 @@
             Success Stories
         </a>
 
+        <a href="{{ auth('member')->check() ? route('memberships') : route('pricing') }}">
+            Pricing
+        </a>
+
         <a href="{{ route('about-us') }}">
             About Us
         </a>
@@ -137,8 +141,8 @@
         Success Stories
     </a>
 
-    <a href="{{ route('pricing') }}">
-        Membership
+    <a href="{{ auth('member')->check() ? route('memberships') : route('pricing') }}">
+        Pricing
     </a>
 
     <a href="{{ route('about-us') }}">
@@ -147,6 +151,10 @@
 
     <a href="{{ route('blog.index') }}">
         Blog
+    </a>
+
+    <a href="{{ route('contact-us') }}">
+        Contact Us
     </a>
 
     @guest('member')

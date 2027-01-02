@@ -403,8 +403,10 @@
             </div>
             <!-- captcha -->
             <div class="form-group">
-              <i data-lucide="shield-check" width="14" height="14"></i>
-              <label class="form-label">Security Check</label>
+              <label class="form-label" for="regCaptcha">
+                <i data-lucide="shield-check" width="14" height="14"></i>
+                Security Check
+              </label>
               <div class="captcha-container">
                 <div class="captcha-box">
                   <span id="registerCaptchaQuestion">{{ $captcha }} = </span>

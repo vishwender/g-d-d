@@ -266,3 +266,8 @@
 @media (min-width: 901px) {
   body:has(> .main-content) .public-footer > .wrap { width: min(calc(var(--content-max) - 2 * var(--page-gutter)), calc(100% - 2 * var(--page-gutter))); }
 }
+
+/* Phones zoom the whole page in when a field's text is smaller than 16px. */
+@media (max-width: 900px) {
+  :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="submit"], [type="button"]), select, textarea) { font-size: 16px !important; }
+}
