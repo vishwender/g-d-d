@@ -14,6 +14,7 @@ $profileFallback = asset('images/profile_photos/' . (strtolower(trim((string) $p
 $viewerPhotos = collect(filled($profile->photo) ? [$profile->profile_photo_url] : [])
     ->merge($profilegallery->map(fn ($photo) => \App\Website\Services\ProfilePhotoUrl::get($photo->photo)))
     ->filter()->unique()->values();
+$accountStatus = strtolower(trim((string) $profile->active));
 @endphp
 
 <div class="profile-view-page my-profile-page">
@@ -33,7 +34,8 @@ $viewerPhotos = collect(filled($profile->photo) ? [$profile->profile_photo_url] 
     'photos' => $viewerPhotos->all(),
     'verified' => $profile->isVerified(),
     'premium' => $profile->isPremium(),
-    'inactive' => strtolower(trim((string) $profile->active)) !== 'yes',
+    'inactive' => $accountStatus !== 'yes',
+    'activateUrl' => $accountStatus === 'yes' ? null : route('memberships'),
     'facts' => [
         ['calendar-heart', 'Age', $profile->age_years ? $profile->age_years . ' years' : null],
         ['ruler', 'Height', filled($profile->height) ? $profile->formatted_height : null],
@@ -546,6 +548,15 @@ $viewerPhotos = collect(filled($profile->photo) ? [$profile->profile_photo_url] 
                     <button type="button" class="pd-btn-shortlist" id="galleryActionBtn"><i data-lucide="images" width="17" height="17"></i> Manage Photos</button>
                 </div>
             </div>
+            @if($accountStatus !== 'yes')
+            <div class="pd-upgrade-card pd-activate-card">
+                <div class="pd-upgrade-icon"><i data-lucide="power" width="24" height="24" aria-hidden="true"></i></div>
+                <h3>Activate your profile</h3>
+                <p>Your profile is inactive, so other members can't find it. Choose a membership plan to activate it.</p>
+                <a href="{{ route('memberships') }}" class="pd-btn-upgrade"><i data-lucide="zap" width="15" height="15" aria-hidden="true"></i> Activate Profile</a>
+                <p class="pd-activate-help">Already paid? <a href="{{ url('contact-us') }}">Contact us</a></p>
+            </div>
+            @endif
         </aside>
     </div>
 </div>

@@ -4,6 +4,7 @@
     $photos   photo addresses for the full-screen viewer, main photo first; empty when there is only the default picture
     $facts    [icon, label, value] rows
     $heading  'h1' or 'h2';  $likeId  member id for the like button, or null;  $inactive  show the Inactive badge
+    $activateUrl  page for the Activate Profile button beside that badge, or null
 --}}
 @php($heading ??= 'h1')
 <section class="pv-hero" aria-label="Profile summary">
@@ -38,6 +39,7 @@
             @if($verified)<span class="pv-badge pv-badge--verified"><i data-lucide="badge-check" aria-hidden="true"></i> Verified Profile</span>@endif
             @if($premium)<span class="pv-badge pv-badge--premium"><i data-lucide="star" aria-hidden="true"></i> Premium Member</span>@endif
             @if($inactive ?? false)<span class="pv-badge">Inactive</span>@endif
+            @isset($activateUrl)<a href="{{ $activateUrl }}" class="btn-primary-sm pv-activate"><i data-lucide="zap" width="15" height="15" aria-hidden="true"></i> Activate Profile</a>@endisset
         </div>
         @endif
         <dl class="pv-facts">

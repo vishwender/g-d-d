@@ -117,3 +117,9 @@ body:has(.pv-viewer[open]) { overflow: hidden; }
  .pv-viewer-prev, .pv-viewer-next { top: auto; bottom: 18px; }
  .pv-viewer-count { bottom: 30px; }
 }
+
+/* Inactive member's own profile */
+.pv-badges:has(.pv-activate) { align-items: center; }
+.pv-activate { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.profile-view-page .pd-upgrade-card .pd-activate-help { margin: 14px 0 0; }
+.pd-activate-help a { color: var(--brand-ink, var(--pv-accent)); font-weight: 700; text-decoration: underline; }
