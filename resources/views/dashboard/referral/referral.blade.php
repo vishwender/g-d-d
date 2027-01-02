@@ -8,7 +8,7 @@
     .referral-page .referral-card { max-width: 680px; margin: 0 auto; padding: clamp(24px, 4vw, 40px); text-align: center; align-items: center; }
     .referral-page .referral-icon { width: 64px; height: 64px; border-radius: 18px; margin-bottom: 24px; }
     .referral-page .referral-icon svg { width: 30px; height: 30px; }
-    .referral-page .referral-status { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; margin-bottom: 16px; border: 1px solid var(--mp-border); border-radius: 30px; background: var(--mp-tint); color: var(--mp-accent); font-size: 11px; font-weight: 650; }
+    .referral-page .referral-status { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; margin-bottom: 16px; border: 1px solid var(--mp-border); border-radius: 30px; background: var(--mp-tint); color: var(--brand-ink, var(--mp-accent)); font-size: 11px; font-weight: 650; }
     .referral-page .referral-status svg { width: 13px; height: 13px; }
     .referral-page .referral-card h2 { margin: 0 0 12px; font-size: 24px; font-weight: 700; }
     .referral-page .referral-card p { max-width: 480px; margin: 0 0 28px; font-size: 14px; line-height: 1.8; color: var(--color-text-muted); }

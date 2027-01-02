@@ -104,7 +104,7 @@
 }
 
 .rate-submit:focus-visible {
-    outline: 3px solid var(--site-primary);
+    outline: 3px solid var(--brand-ink, var(--site-primary));
     outline-offset: 3px;
 }
 

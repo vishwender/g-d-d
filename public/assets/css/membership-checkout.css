@@ -46,7 +46,7 @@
 }
 
 .checkout-heading h1 span {
-    color: var(--site-primary, #b92c3d);
+    color: var(--brand-ink, var(--site-primary, #b92c3d));
 }
 
 .checkout-heading p {

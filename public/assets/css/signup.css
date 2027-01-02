@@ -39,7 +39,7 @@ body.signup-body {
 .su-brand { display: flex; align-items: center; }
 .su-navbar-right { display: flex; align-items: center; gap: var(--space-4); }
 .su-navbar-text { font-size: var(--text-sm); color: var(--color-text-muted); }
-.su-navbar-link { color: var(--color-primary); font-weight: 700; }
+.su-navbar-link { color: var(--brand-ink, var(--color-primary)); font-weight: 700; }
 .su-navbar-link:hover { text-decoration: underline; }
 
 /* ============================================================
@@ -118,14 +118,14 @@ body.signup-body {
   color: white;
 }
 .su-step.is-active .su-step-label,
-.su-step.is-complete .su-step-label { color: var(--color-primary); }
+.su-step.is-complete .su-step-label { color: var(--brand-ink, var(--color-primary)); }
 .su-step.is-complete:not(:last-child)::after { background: var(--color-primary); }
 
 .su-step-caption {
   text-align: center;
   font-size: var(--text-sm);
   font-weight: 500;
-  color: var(--color-primary);
+  color: var(--brand-ink, var(--color-primary));
 }
 
 /* ============================================================
@@ -226,11 +226,11 @@ body.signup-body {
 .su-pill-option input:checked + .su-pill-inner {
   border-color: var(--color-primary);
   background: var(--color-primary-light);
-  color: var(--color-primary);
+  color: var(--brand-ink, var(--color-primary));
 }
 .su-pill-option:hover .su-pill-inner { border-color: var(--color-primary); }
 .su-pill-option input:focus-visible + .su-pill-inner {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--brand-ink, var(--color-primary));
   outline-offset: 2px;
 }
 
@@ -267,7 +267,7 @@ body.signup-body {
 }
 .btn-su-secondary:hover {
   border-color: var(--color-primary);
-  color: var(--color-primary);
+  color: var(--brand-ink, var(--color-primary));
   background: var(--color-primary-light);
 }
 

@@ -211,7 +211,7 @@ $publicShareText = \App\Website\Services\ProfileShareData::text($usr, $publicSha
             <!-- ── BASIC DETAILS ── -->
             <div class="pd-section" id="sec-basic">
                 <div class="pd-section-header">
-                    <div class="pd-section-icon" style="--icon-color: var(--color-primary);">
+                    <div class="pd-section-icon" style="--icon-color: var(--brand-ink);">
                         <i data-lucide="user-circle" width="20" height="20"></i>
                     </div>
                     <h2 class="pd-section-title">Basic Details</h2>

@@ -145,7 +145,7 @@
         font-weight: 600;
 
         background: #f5f5f5;
-        color: #999;
+        color: #666666;
 
         border: 1px solid #e8e8e8;
     }
@@ -170,7 +170,7 @@
 
         font-size: 12px;
 
-        color: #999;
+        color: #666666;
 
         white-space: nowrap;
     }
@@ -432,7 +432,7 @@
 
         font-size: 14px;
 
-        color: #777;
+        color: #606060;
     }
 
 

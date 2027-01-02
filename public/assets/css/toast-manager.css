@@ -27,7 +27,7 @@
   transform: translateY(0);
 }
 
-.hr-toast__icon { color: var(--color-primary, #e21d68); font-size: 1.1rem; }
+.hr-toast__icon { color: var(--brand-ink, var(--color-primary, #e21d68)); font-size: 1.1rem; }
 .hr-toast--error { border-left-color: #dc3545; }
 .hr-toast--error .hr-toast__icon { color: #dc3545; }
 .hr-toast--info { border-left-color: #1976d2; }

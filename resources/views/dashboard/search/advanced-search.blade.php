@@ -305,11 +305,11 @@
 
                 <!-- Tips card -->
                 <div style="margin-top: var(--space-4); background: var(--color-primary-light); border-radius: var(--radius-xl); padding: var(--space-5); border: 1px solid rgba(217,39,104,0.15);">
-                    <div style="font-family:var(--font-display);font-size:var(--text-base);font-weight:700;color:var(--color-primary);margin-bottom:var(--space-2);">💡 Search Tips</div>
+                    <div style="font-family:var(--font-display);font-size:var(--text-base);font-weight:700;color:var(--brand-ink, var(--color-primary));margin-bottom:var(--space-2);">💡 Search Tips</div>
                     <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:var(--space-2);">
-                        <li style="font-size:var(--text-xs);color:var(--color-text-medium);display:flex;gap:6px;align-items:flex-start;"><span style="color:var(--color-primary);font-weight:700;flex-shrink:0;">→</span>Leave fields blank to broaden results</li>
-                        <li style="font-size:var(--text-xs);color:var(--color-text-medium);display:flex;gap:6px;align-items:flex-start;"><span style="color:var(--color-primary);font-weight:700;flex-shrink:0;">→</span>Multi-select dropdowns let you pick multiple values</li>
-                        <li style="font-size:var(--text-xs);color:var(--color-text-medium);display:flex;gap:6px;align-items:flex-start;"><span style="color:var(--color-primary);font-weight:700;flex-shrink:0;">→</span>Use Profile ID for a direct lookup</li>
+                        <li style="font-size:var(--text-xs);color:var(--color-text-medium);display:flex;gap:6px;align-items:flex-start;"><span style="color:var(--brand-ink, var(--color-primary));font-weight:700;flex-shrink:0;">→</span>Leave fields blank to broaden results</li>
+                        <li style="font-size:var(--text-xs);color:var(--color-text-medium);display:flex;gap:6px;align-items:flex-start;"><span style="color:var(--brand-ink, var(--color-primary));font-weight:700;flex-shrink:0;">→</span>Multi-select dropdowns let you pick multiple values</li>
+                        <li style="font-size:var(--text-xs);color:var(--color-text-medium);display:flex;gap:6px;align-items:flex-start;"><span style="color:var(--brand-ink, var(--color-primary));font-weight:700;flex-shrink:0;">→</span>Use Profile ID for a direct lookup</li>
                     </ul>
                 </div>
             </aside>

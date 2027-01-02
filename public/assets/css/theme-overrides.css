@@ -10,10 +10,13 @@
   --color-primary-light: color-mix(in srgb, var(--site-primary) 12%, #ffffff);
   --color-secondary: var(--site-secondary);
   --color-gold: var(--site-accent);
+  /* Brand colour for text and icons. Filled buttons keep --color-primary. */
+  --brand-ink: var(--site-primary);
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
+  --brand-ink: color-mix(in srgb, var(--site-primary) 45%, #ffffff);
   --color-primary-light: color-mix(in srgb, var(--site-primary) 14%, var(--color-surface));
 }
 
@@ -130,7 +133,7 @@
 [data-theme="dark"] .ep-tab-btn.active,
 [data-theme="dark"] .ep-mobile-tab.active {
   background-color: var(--color-primary-light);
-  color: var(--color-primary);
+  color: var(--brand-ink, var(--color-primary));
 }
 
 [data-theme="dark"] :is(.rate-modal-overlay, .modal-backdrop, .sidebar-overlay, .pqv-backdrop) {
@@ -245,4 +248,16 @@
   color: #fff;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* Every site's logo has dark lettering, so it needs a light plate in the
+   footer and in the dark theme's header (the public pages do the same). */
+[data-theme="dark"] .navbar-logo,
+.public-footer .public-logo img {
+  box-sizing: border-box;
+  width: auto;
+  padding: 4px 10px;
+  background: #ffffff;
+  border-radius: 10px;
+  filter: none;
 }

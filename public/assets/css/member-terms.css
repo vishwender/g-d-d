@@ -12,7 +12,7 @@
 
 .member-terms-kicker {
   margin: 0 0 .65rem;
-  color: var(--color-primary);
+  color: var(--brand-ink, var(--color-primary));
   font-size: .75rem;
   font-weight: 700;
   letter-spacing: .14em;
@@ -60,7 +60,7 @@
   place-items: center;
   border-radius: 14px;
   background: var(--color-primary-light);
-  color: var(--color-primary);
+  color: var(--brand-ink, var(--color-primary));
 }
 
 .member-terms-card-header h2 {

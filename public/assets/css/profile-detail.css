@@ -59,7 +59,7 @@
   text-decoration: none;
 }
 
-.text-primary-accent { color: var(--color-primary, #D92768); }
+.text-primary-accent { color: var(--brand-ink, var(--color-primary, #D92768)); }
 
 .pd-navbar-actions {
   display: flex;
@@ -222,7 +222,7 @@
   align-items: center;
   justify-content: center;
 
-  background: #22c55e;
+  background: #15803d;
 
   color: #ffffff;
 
@@ -892,7 +892,7 @@
 
 .pd-lifestyle-chip > svg {
   flex-shrink: 0;
-  color: var(--color-primary, #D92768);
+  color: var(--brand-ink, var(--color-primary, #D92768));
 }
 
 .pd-lc-label {
@@ -931,6 +931,7 @@
 }
 
 .pd-report-btn:hover { background: rgba(220,38,38,0.07); }
+[data-theme="dark"] .pd-report-btn { color: var(--color-error, #ff9d97); }
 
 /* ── ASIDE / ACTION CARD ─────────────────────────────────────── */
 .pd-aside {
@@ -1063,7 +1064,7 @@
 
 .pd-btn-shortlist:hover {
   border-color: var(--color-primary, #D92768);
-  color: var(--color-primary, #D92768);
+  color: var(--brand-ink, var(--color-primary, #D92768));
 }
 
 .pd-btn-shortlist.saved {
@@ -1097,7 +1098,7 @@
 
 .pd-quick-info li svg {
   flex-shrink: 0;
-  color: var(--color-primary, #D92768);
+  color: var(--brand-ink, var(--color-primary, #D92768));
 }
 
 .pd-btn-share-profile {
@@ -1522,7 +1523,7 @@
 }
 
 .pd-modal-confirm:hover { background: color-mix(in srgb, var(--unlock-accent) 85%, #000); }
-.pd-modal-confirm:focus-visible { outline: 3px solid var(--unlock-accent); outline-offset: 3px; }
+.pd-modal-confirm:focus-visible { outline: 3px solid var(--brand-ink, var(--unlock-accent)); outline-offset: 3px; }
 .pd-modal-confirm:disabled { opacity: .65; cursor: wait; }
 
 /* ── REPORT BOTTOM SHEET ─────────────────────────────────────── */
@@ -1603,7 +1604,7 @@
   transition: color 0.15s;
 }
 
-.pd-report-list button:hover { color: var(--color-primary, #D92768); }
+.pd-report-list button:hover { color: var(--brand-ink, var(--color-primary, #D92768)); }
 
 /* ── TOAST ──────────────────────────────────────────────────── */
 .pd-toast {
@@ -1672,7 +1673,7 @@ body.pd-sharing { overflow: hidden; }
   color: #fff;
 }
 .pd-btn-interest.pd-btn-edit-profile:focus-visible {
-  outline: 2px solid var(--site-primary, var(--color-primary));
+  outline: 2px solid var(--brand-ink, var(--site-primary, var(--color-primary)));
   outline-offset: 4px;
 }
 
