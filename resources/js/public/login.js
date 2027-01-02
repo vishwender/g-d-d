@@ -332,11 +332,16 @@ async function loginMember() {
 
             Login.captcha.value = '';
 
-            showError(
-                Login.captcha,
-                Login.captchaError,
-                'Incorrect captcha. Please try again.'
-            );
+            // A wrong password also brings a new question; only 422 means the answer was wrong
+            if (response.status === 422) {
+                showError(
+                    Login.captcha,
+                    Login.captchaError,
+                    'Incorrect captcha. Please try again.'
+                );
+            } else {
+                clearError(Login.captcha, Login.captchaError);
+            }
 
         }
 
