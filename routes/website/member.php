@@ -10,7 +10,7 @@ use App\Website\Http\Controllers\WalletController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('auth:member')->group(function () {
-    Route::get('/home', [HomeController::class, 'index'])->name('home');
+    Route::get('/dashboard', [HomeController::class, 'index'])->name('home');
     Route::get('search-home-member', [MyMemberController::class, 'search_home_member'])->name('search-home-member');
     Route::get('search-home-profile', [MyMemberController::class, 'search_home_profile'])->name('search-home-profile');
     Route::get('quick-search', [HomeController::class, 'quick_search'])->name('quick-search');

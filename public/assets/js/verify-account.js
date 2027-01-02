@@ -250,7 +250,7 @@ const otpTimer = document.getElementById('otpTimer');
 
                     window.location.href =
                         data.redirect ||
-                        '/home';
+                        '/dashboard';
 
 
                 } catch (error) {

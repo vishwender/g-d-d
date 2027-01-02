@@ -33,6 +33,7 @@ foreach ([
     'member/privacy-policy' => 'privacy-policy',
     'advance-search' => 'advanced-search',
     'view-my-profile' => 'my-profile',
+    'home' => 'dashboard',
     'profile' => 'my-profile',
     'user-rating' => 'rate-us',
     'stats-profiles' => 'profile-activity',

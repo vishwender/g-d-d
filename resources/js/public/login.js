@@ -1005,7 +1005,7 @@ async function verifyLoginOtp(otp) {
                 "Login Successful";
         }
 
-        window.location.href = data.redirect || '/home';
+        window.location.href = data.redirect || '/dashboard';
 
     } catch (error) {
 

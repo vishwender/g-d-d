@@ -112,7 +112,7 @@
     <nav class="sidebar-nav" aria-label="Main navigation">
       <span class="sidebar-nav-section-label">Menu</span>
       <ul role="list">
-        <li><a href="{{ route('home') }}" class="sidebar-nav-item"><i data-lucide="home" width="18" height="18"></i><span>Home</span></a></li>
+        <li><a href="{{ route('home') }}" class="sidebar-nav-item"><i data-lucide="home" width="18" height="18"></i><span>Dashboard</span></a></li>
         <li><a href="{{ route('memberships') }}" class="sidebar-nav-item"><i data-lucide="shield" width="18" height="18"></i><span>Membership</span></a></li>
         <li><a href="{{ route('edit-profile') }}" class="sidebar-nav-item"><i data-lucide="edit-3" width="18" height="18"></i><span>Edit Profile</span></a></li>
         <li><a href="{{ route('quick-search') }}" class="sidebar-nav-item"><i data-lucide="search" width="18" height="18"></i><span>Quick Search</span></a></li>

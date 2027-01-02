@@ -627,7 +627,7 @@ class MyMemberController extends Controller
         $member_mobile = $user->mobile_number;
 
         if ($user->member_type === 'Verified') {
-            return redirect('/home');
+            return redirect()->route('home');
         }
 
         Session::put('verify_phone', $member_mobile);

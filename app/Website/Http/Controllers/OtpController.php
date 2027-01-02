@@ -51,7 +51,7 @@ class OtpController extends Controller
 
         return response()->json([
             'message' => 'Mobile number verified successfully.',
-            'redirect' => '/home',
+            'redirect' => '/dashboard',
         ]);
     }
 
@@ -297,7 +297,7 @@ class OtpController extends Controller
 
         return response()->json([
             'message' => 'Account verified successfully.',
-            'redirect' => '/home',
+            'redirect' => '/dashboard',
         ]);
     }
 }
