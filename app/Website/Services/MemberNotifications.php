@@ -41,7 +41,7 @@ class MemberNotifications
             [
                 'title' => 'Profile views',
                 'items' => $views,
-                'all' => url('stats-profiles?profile=profile_viewed'),
+                'all' => route('stats-profiles', ['profile' => 'profile_viewed']),
                 'allText' => 'View all',
             ],
         ], fn (array $group) => $group['items'] !== []));

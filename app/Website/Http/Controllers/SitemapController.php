@@ -2,6 +2,7 @@
 
 namespace App\Website\Http\Controllers;
 
+use App\Website\Models\Post;
 use App\Website\Support\CanonicalUrl;
 use Illuminate\Http\Response;
 
@@ -13,13 +14,12 @@ class SitemapController extends Controller
 
         $routes = [
             'welcome',
-            'login-form',
-            'register-form',
             'about-us',
             'success-stories',
             'pricing',
             'contact-us',
             'faqs',
+            'blog.index',
             'privacy-policy',
             'terms-and-conditions',
             'refund-policy',
@@ -31,6 +31,20 @@ class SitemapController extends Controller
         foreach ($routes as $route) {
             $urls[] = [
                 'loc' => $baseUrl . route($route, [], false),
+            ];
+        }
+
+        $posts = Post::query()
+            ->published()
+            ->whereNotNull('slug')
+            ->where('slug', '!=', '')
+            ->orderByRaw('COALESCE(published_at, created_at) DESC')
+            ->get(['slug', 'updated_at']);
+
+        foreach ($posts as $post) {
+            $urls[] = [
+                'loc' => $baseUrl . route('blog.show', $post->slug, false),
+                'lastmod' => $post->updated_at?->toDateString(),
             ];
         }
 

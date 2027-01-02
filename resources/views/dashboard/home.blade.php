@@ -296,7 +296,7 @@
     <div class="stats-grid">
 
         <!-- Profile Views -->
-        <a href="{{ url('stats-profiles?profile=profile_viewed') }}" class="stat-card pink">
+        <a href="{{ route('stats-profiles', ['profile' => 'profile_viewed']) }}" class="stat-card pink">
             <div class="stat-card-header">
                 <span class="stat-label">Profile Views</span>
 
@@ -317,7 +317,7 @@
 
 
         <!-- Likes -->
-        <a href="{{ url('stats-profiles?profile=likes') }}" class="stat-card blue">
+        <a href="{{ route('stats-profiles', ['profile' => 'likes']) }}" class="stat-card blue">
             <div class="stat-card-header">
                 <span class="stat-label">Likes Received</span>
 
@@ -359,7 +359,7 @@
 
 
         <!-- Contacts -->
-        <a href="{{ url('stats-profiles?profile=contacts') }}" class="stat-card green">
+        <a href="{{ route('stats-profiles', ['profile' => 'contacts']) }}" class="stat-card green">
             <div class="stat-card-header">
                 <span class="stat-label">Contacts Viewed</span>
 
