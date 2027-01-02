@@ -124,12 +124,11 @@
   color: var(--color-text);
 }
 
-[data-theme="dark"] :is(.sidebar-nav-item:hover, .ep-tab-btn:hover, .ep-mobile-tab:hover, .dropdown-item:hover) {
+[data-theme="dark"] :is(.ep-tab-btn:hover, .ep-mobile-tab:hover, .dropdown-item:hover) {
   background-color: var(--color-surface-offset);
   color: var(--color-text);
 }
 
-[data-theme="dark"] .sidebar-nav-item.active,
 [data-theme="dark"] .ep-tab-btn.active,
 [data-theme="dark"] .ep-mobile-tab.active {
   background-color: var(--color-primary-light);
@@ -193,32 +192,6 @@
   background: rgba(255,255,255,0.12);
   color: #fff;
   border: 1px solid rgba(255,255,255,0.12);
-}
-
-/* Dashboard sidebar follows the current site's palette. */
-.sidebar {
-  --color-primary: var(--site-primary);
-  --color-primary-hover: color-mix(in srgb, var(--site-primary) 80%, #000);
-  --color-primary-light: color-mix(in srgb, var(--site-primary) 14%, var(--color-surface));
-}
-
-.sidebar .sidebar-header {
-  background: var(--site-primary);
-}
-
-.sidebar .sidebar-plan-name {
-  background: none;
-  -webkit-text-fill-color: currentColor;
-  color: #fff;
-}
-
-.sidebar .sidebar-user-name,
-.sidebar .sidebar-value {
-  color: #fff;
-}
-
-.sidebar .sidebar-label {
-  color: rgba(255, 255, 255, .78);
 }
 
 /* Dashboard footer shares the public footer's per-site palette. */

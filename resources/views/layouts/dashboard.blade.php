@@ -59,90 +59,82 @@
   <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
   <!-- SIDEBAR / SIDE DRAWER -->
   <aside class="sidebar" id="sidebar" role="complementary" aria-label="Navigation menu">
+    @php($sidebarIsActive = strtolower(trim((string) $dashboardMember?->active)) === 'yes')
     <div class="sidebar-header">
-      <div class="sidebar-profile-card">
-        <div class="sidebar-avatar-wrap">
-          <img
-            data-photo-fallback="{{ asset('images/profile_photos/' . (strtolower(trim((string) $dashboardMember?->gender)) === 'female' ? 'girl.jpg' : 'boy.jpg')) }}" src="{{ $dashboardMember?->photo ? \App\Website\Services\ProfilePhotoUrl::get($dashboardMember->photo) : asset('images/profile_photos/' . (strtolower(trim((string) $dashboardMember?->gender)) === 'female' ? 'girl.jpg' : 'boy.jpg')) }}"
-            alt="{{ $dashboardMember?->full_name ?? 'User' }}"
-            width="80"
-            height="80"
-            loading="lazy"
-            class="sidebar-avatar"
-            id="profileAvatar" />
-          <span class="sidebar-avatar-badge" aria-hidden="true">
-            <i data-lucide="camera" width="12" height="12"></i>
-          </span>
-          <input
-            type="file"
-            id="profilePhotoInput"
-            accept="image/*"
-            hidden>
-        </div>
-        <div class="sidebar-user-info">
-          <h2 class="sidebar-user-name">{{ $dashboardMember?->full_name ?? 'User' }}</h2>
-          @if(strtolower(trim((string) $dashboardMember?->member_type)) === 'verified')
-          <span class="account-verified-badge">
-            <i data-lucide="shield-check" width="14" height="14" aria-hidden="true"></i>
-            Account verified
-          </span>
-          @endif
-        </div>
-        <dl class="sidebar-user-details">
-          <div class="sidebar-detail-row">
-            <dt class="sidebar-label">Profile ID</dt>
-            <dd class="sidebar-value">{{ $dashboardMember?->profile_id ?? 'N/A' }}</dd>
-          </div>
-          <div class="sidebar-detail-row">
-            <dt class="sidebar-label">Membership</dt>
-            @php($sidebarIsActive = strtolower(trim((string) $dashboardMember?->active)) === 'yes')
-            <dd><span class="sidebar-status {{ $sidebarIsActive ? 'active' : 'inactive' }}">{{ $sidebarIsActive ? 'Active' : 'Inactive' }}</span></dd>
-          </div>
-          <div class="sidebar-detail-row">
-            <dt class="sidebar-label">Plan</dt>
-            <dd class="sidebar-plan-name">{{ $dashboardPlan?->plan_name ?? 'Free' }}</dd>
-          </div>
-        </dl>
-      </div>
-      <button class="sidebar-close-btn" id="sidebarClose" aria-label="Close menu">
+      <button type="button" class="sidebar-close-btn" id="sidebarClose" aria-label="Close menu">
         <i data-lucide="x" width="20" height="20"></i>
       </button>
+      <div class="sidebar-avatar-wrap">
+        <img
+          data-photo-fallback="{{ asset('images/profile_photos/' . (strtolower(trim((string) $dashboardMember?->gender)) === 'female' ? 'girl.jpg' : 'boy.jpg')) }}" src="{{ $dashboardMember?->photo ? \App\Website\Services\ProfilePhotoUrl::get($dashboardMember->photo) : asset('images/profile_photos/' . (strtolower(trim((string) $dashboardMember?->gender)) === 'female' ? 'girl.jpg' : 'boy.jpg')) }}"
+          alt="{{ $dashboardMember?->full_name ?? 'User' }}"
+          width="52"
+          height="52"
+          loading="lazy"
+          class="sidebar-avatar"
+          id="profileAvatar" />
+        <button type="button" class="sidebar-avatar-badge" aria-label="Change profile photo">
+          <i data-lucide="camera" width="12" height="12" aria-hidden="true"></i>
+        </button>
+        <input type="file" id="profilePhotoInput" accept="image/*" hidden>
+      </div>
+      <div class="sidebar-user-info">
+        <h2 class="sidebar-user-name">{{ $dashboardMember?->full_name ?? 'User' }}</h2>
+        <p class="sidebar-user-id">{{ $dashboardMember?->profile_id ?? 'N/A' }}</p>
+      </div>
+      <div class="sidebar-chips">
+        <span class="sidebar-chip {{ $sidebarIsActive ? 'is-active' : 'is-inactive' }}"><span class="visually-hidden">Profile status: </span>{{ $sidebarIsActive ? 'Active' : 'Inactive' }}</span>
+        @if(strtolower(trim((string) $dashboardMember?->member_type)) === 'verified')
+        <span class="sidebar-chip"><i data-lucide="badge-check" aria-hidden="true"></i> Verified</span>
+        @endif
+        <span class="sidebar-chip"><i data-lucide="crown" aria-hidden="true"></i><span class="visually-hidden">Plan: </span>{{ $dashboardPlan?->plan_name ?? 'Free' }}</span>
+      </div>
     </div>
 
     <nav class="sidebar-nav" aria-label="Main navigation">
-      <span class="sidebar-nav-section-label">Menu</span>
+      {{-- Each link: route name, icon, text. --}}
+      @foreach([
+        '' => [['home', 'home', 'Dashboard']],
+        'Find a match' => [
+          ['quick-search', 'search', 'Quick Search'],
+          ['advance-search', 'sliders', 'Advanced Search'],
+          ['search-by-profile-id', 'user-search', 'Search by Profile ID'],
+        ],
+        'Activity' => [
+          ['interest-box', 'inbox', 'Interest Box'],
+          ['viewed-contacts', 'phone', 'Viewed Contacts'],
+        ],
+        'My account' => [
+          ['view-my-profile', 'user-round', 'My Profile'],
+          ['edit-profile', 'pencil', 'Edit Profile'],
+          ['memberships', 'crown', 'Membership'],
+          ['change-password', 'key-round', 'Change Password'],
+          ['delete-profile', 'user-x', 'Delete Profile'],
+        ],
+      ] as $sidebarGroup => $sidebarLinks)
+      @if($sidebarGroup)
+      <h3 class="sidebar-nav-label">{{ $sidebarGroup }}</h3>
+      @endif
       <ul role="list">
-        <li><a href="{{ route('home') }}" class="sidebar-nav-item"><i data-lucide="home" width="18" height="18"></i><span>Dashboard</span></a></li>
-        <li><a href="{{ route('memberships') }}" class="sidebar-nav-item"><i data-lucide="shield" width="18" height="18"></i><span>Membership</span></a></li>
-        <li><a href="{{ route('edit-profile') }}" class="sidebar-nav-item"><i data-lucide="edit-3" width="18" height="18"></i><span>Edit Profile</span></a></li>
-        <li><a href="{{ route('quick-search') }}" class="sidebar-nav-item"><i data-lucide="search" width="18" height="18"></i><span>Quick Search</span></a></li>
-        <li><a href="{{ route('advance-search') }}" class="sidebar-nav-item"><i data-lucide="sliders" width="18" height="18"></i><span>Advanced Search</span></a></li>
-        <li><a href="{{ route('search-by-profile-id') }}" class="sidebar-nav-item"><i data-lucide="user-search" width="18" height="18"></i><span>Search by Profile ID</span></a></li>
-        <li><a href="{{ route('interest-box') }}" class="sidebar-nav-item"><i data-lucide="inbox" width="18" height="18"></i><span>Interest Box</span></a></li>
-        <li><a href="{{ route('view-my-profile') }}" class="sidebar-nav-item"><i data-lucide="eye" width="18" height="18"></i><span>View My Profile</span></a></li>
-        <li><a href="{{ route('change-password') }}" class="sidebar-nav-item"><i data-lucide="key-round" width="18" height="18"></i><span>Change Password</span></a></li>
-        <li><a href="{{ route('viewed-contacts') }}" class="sidebar-nav-item"><i data-lucide="phone" width="18" height="18"></i><span>Viewed Contact</span></a></li>
-        {{-- <li><a href="{{ route('referral') }}" class="sidebar-nav-item"><i data-lucide="gift" width="18" height="18"></i><span>Refer &amp; Earn</span></a></li> --}}
-        <li><a href="{{ route('delete-profile') }}" class="sidebar-nav-item"><i data-lucide="user-x" width="18" height="18"></i><span>Delete Profile</span></a></li>
-        <li><a href="javascript:void(0)" class="sidebar-nav-item" id="openRateModal"><i data-lucide="star" width="18" height="18"></i><span>Rate Us</span></a></li>
+        @foreach($sidebarLinks as [$linkRoute, $linkIcon, $linkText])
+        <li><a href="{{ route($linkRoute) }}" class="sidebar-nav-item" @if(request()->routeIs($linkRoute) || ($linkRoute === 'memberships' && request()->routeIs('plans', 'membership.*'))) aria-current="page" @endif><i data-lucide="{{ $linkIcon }}" aria-hidden="true"></i><span>{{ $linkText }}</span></a></li>
+        @endforeach
+      </ul>
+      @endforeach
+
+      <h3 class="sidebar-nav-label">Help</h3>
+      <ul role="list">
         @if($siteSupportPhone)
-        <li>
-          <a href="tel:{{ preg_replace('/[^0-9+]/', '', $siteSupportPhone) }}" class="sidebar-nav-item">
-            <i data-lucide="phone-call" width="18" height="18"></i>
-            <span>Helpline: {{ preg_replace('/^\+91\s*/', '', $siteSupportPhone) }}</span>
-          </a>
-        </li>
+        <li><a href="tel:{{ preg_replace('/[^0-9+]/', '', $siteSupportPhone) }}" class="sidebar-nav-item"><i data-lucide="phone-call" aria-hidden="true"></i><span>Helpline: {{ preg_replace('/^\+91\s*/', '', $siteSupportPhone) }}</span></a></li>
         @endif
-        <li>
-          <form method="POST" action="{{ route('member-logout') }}" class="d-inline">
-            @csrf
-            <button type="submit" class="sidebar-nav-item sidebar-logout-btn">
-              <i data-lucide="log-out" width="18" height="18"></i><span>Logout</span>
-            </button>
-          </form>
-        </li>
+        <li><a href="javascript:void(0)" class="sidebar-nav-item" id="openRateModal"><i data-lucide="star" aria-hidden="true"></i><span>Rate Us</span></a></li>
       </ul>
     </nav>
+
+    <form class="sidebar-footer" method="POST" action="{{ route('member-logout') }}">
+      @csrf
+      <button type="submit" class="sidebar-nav-item sidebar-logout-btn"><i data-lucide="log-out" aria-hidden="true"></i><span>Log Out</span></button>
+    </form>
   </aside>
   <!-- TOP NAVBAR -->
   <header class="top-navbar" role="banner">
