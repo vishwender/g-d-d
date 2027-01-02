@@ -110,10 +110,15 @@ class Member extends Authenticatable
     /** Holds a plan from the Premium Membership range that has not run out. */
     public function isPremium(): bool
     {
+        return $this->hasRunningPlan()
+            && str_contains(strtolower((string) $this->membershipPlan->membershipType?->plan_name), 'premium');
+    }
+
+    public function hasRunningPlan(): bool
+    {
         $plan = $this->membershipPlan;
         $activated = strtotime((string) $this->plan_activation_date);
-        if (! $plan || ! $activated || $activated <= 0
-            || ! str_contains(strtolower((string) $plan->membershipType?->plan_name), 'premium')) {
+        if (! $plan || ! $activated || $activated <= 0) {
             return false;
         }
 

@@ -403,18 +403,20 @@
 'shortlisted' => $data['shortlist']
 ])
 
-<!-- UPGRADE BANNER -->
-<section class="upgrade-banner-section container-xxl" aria-label="Upgrade membership">
+{{-- Membership card: depends on the member's plan, hidden for Premium members --}}
+@if($planOffer = \App\Website\Services\PlanOffer::for($member))
+<section class="upgrade-banner-section container-xxl" aria-label="Membership">
     <div class="upgrade-banner">
         <div class="upgrade-banner-text">
-            <h3 class="upgrade-title">Unlock Full Access</h3>
-            <p>See who liked you, view contact numbers, and get priority matching with a premium plan.</p>
+            <h3 class="upgrade-title">{{ $planOffer['title'] }}</h3>
+            <p>{{ $planOffer['text'] }}</p>
         </div>
         <div class="upgrade-banner-actions">
-            <a href="{{route('memberships')}}" class="btn-upgrade">View Plans</a>
+            <a href="{{ $planOffer['url'] }}" class="btn-upgrade">{{ $planOffer['button'] }}</a>
         </div>
     </div>
 </section>
+@endif
 
 <!-- Upload Photos Modal -->
 <div id="photoUploadModal" class="photo-modal-overlay" aria-hidden="true">
