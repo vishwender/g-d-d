@@ -183,6 +183,8 @@
         if (!response.success || !response.user.length) {
           if (emptyState) emptyState.style.display = '';
           if (countNum)   countNum.textContent     = '0';
+          /* Stop here, or the scroll observer reloads the empty page forever. */
+          allLoaded = true;
           return;
         }
 
@@ -214,7 +216,7 @@
       isLoading = false;
       if (loadMoreEl) loadMoreEl.style.display = 'none';
 
-      if (allLoaded && endMsgEl) {
+      if (allLoaded && TOTAL_RESULTS && endMsgEl) {
         endMsgEl.style.display = '';
         if (window.lucide) lucide.createIcons({ nodes: [endMsgEl] });
       }

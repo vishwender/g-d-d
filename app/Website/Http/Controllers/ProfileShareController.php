@@ -16,10 +16,11 @@ class ProfileShareController extends Controller
             ->where(fn($query) => $query->whereNull('profile_hide')->orWhereRaw('LOWER(profile_hide) != ?', ['yes']))
             ->firstOrFail();
 
+        $photoFallback = asset('images/profile_photos/' . (strtolower(trim((string) $profile->gender)) === 'female' ? 'girl.jpg' : 'boy.jpg'));
         $photo = ! empty($profile->photo)
             && ($profile->photo_approved === 'Yes' || trim((string) $profile->photo_approved) === '')
             ? ProfilePhotoUrl::get($profile->photo)
-            : asset('images/profile_photos/' . (strtolower(trim((string) $profile->gender)) === 'female' ? 'girl.jpg' : 'boy.jpg'));
+            : $photoFallback;
 
         $description = collect([
             $profile->profile_id,
@@ -35,6 +36,7 @@ class ProfileShareController extends Controller
             'profileId' => $profile->profile_id,
             'name' => $profile->full_name,
             'photo' => $photo,
+            'photoFallback' => $photoFallback,
             'description' => $description,
             'previewUrl' => $request->fullUrl(),
             'profileUrl' => route('view-profile', $profile->profile_id),

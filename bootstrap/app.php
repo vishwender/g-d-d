@@ -6,6 +6,7 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -25,4 +26,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
+        // A missing image or script needs no full page.
+        $exceptions->render(fn (NotFoundHttpException $e, Request $request) => preg_match(
+            '/\.(?:png|jpe?g|webp|gif|svg|ico|css|js|map|woff2?)$/i', $request->path()
+        ) ? response('Not found', 404, ['Content-Type' => 'text/plain']) : null);
     })->create();

@@ -634,7 +634,7 @@
             <div class="pd-gallery-item">
 
                 <img
-                    src="{{ \App\Website\Services\ProfilePhotoUrl::get($photo->photo) }}"
+                    data-photo-fallback="{{ asset('images/profile_photos/' . (strtolower(trim((string) $profile->gender)) === 'female' ? 'girl.jpg' : 'boy.jpg')) }}" src="{{ \App\Website\Services\ProfilePhotoUrl::get($photo->photo) }}"
                     alt="Profile Photo"
                     class="pd-gallery-image"
                     loading="lazy">

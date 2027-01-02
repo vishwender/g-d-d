@@ -10,7 +10,7 @@
     const title = name + (age !== null && age !== undefined && age !== '' ? ', ' + age : '');
     const details = [['map-pin', 'Location', location], ['briefcase-business', 'Occupation', profile.occupation], ['sun', 'Religion', profile.religion], ['ruler', 'Height', profile.height]];
     return '<div class="profile-card-img-wrap"><a href="' + escape(url) + '" aria-label="View ' + escape(name) + ' profile">' +
-      '<img src="' + escape(window.profilePhotoUrl(profile.photo_url || profile.photo, profile.gender)) + '" alt="' + escape(name) + '" width="250" height="300" loading="lazy" class="profile-card-img"></a>' +
+      '<img data-photo-fallback="' + window.profilePhotoUrl(null, profile.gender) + '" src="' + escape(window.profilePhotoUrl(profile.photo_url || profile.photo, profile.gender)) + '" alt="' + escape(name) + '" width="250" height="300" loading="lazy" class="profile-card-img"></a>' +
       (verified ? '<span class="dashboard-card-verified"><i data-lucide="badge-check" aria-hidden="true"></i> Verified</span>' : '') +
       '</div><div class="profile-card-body"><h3 class="profile-card-name"><a href="' + escape(url) + '">' + escape(title) + '</a></h3>' +
       '<dl class="dashboard-card-details">' + details.map(([icon, label, value]) => '<div><dt><i data-lucide="' + icon + '" aria-hidden="true"></i><span class="visually-hidden">' + label + '</span></dt><dd>' + escape(value || label + ' not specified') + '</dd></div>').join('') + '</dl></div>';

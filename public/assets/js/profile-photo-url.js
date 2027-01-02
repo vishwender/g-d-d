@@ -9,3 +9,12 @@ window.profilePhotoUrl = function (photo, gender) {
     if (/^(?:photos|storage|images|img|uploads)\//.test(path)) return '/' + path;
     return '/photos/photo/' + path;
 };
+
+// Show the default picture when a member photo fails to load.
+document.addEventListener('error', function (event) {
+    const image = event.target;
+    const fallback = image instanceof HTMLImageElement && image.dataset.photoFallback;
+    if (!fallback) return;
+    delete image.dataset.photoFallback;
+    image.src = fallback;
+}, true);

@@ -24,7 +24,7 @@
         </header>
         <main>
             <section class="share-hero" aria-labelledby="profileName">
-                <div class="share-photo"><img src="{{ $photo }}" alt="{{ $name }} profile photo"></div>
+                <div class="share-photo"><img src="{{ $photo }}" onerror="this.onerror=null;this.src='{{ $photoFallback }}';" alt="{{ $name }} profile photo"></div>
                 <div class="share-intro">
                     <span class="share-eyebrow">A meaningful connection starts here</span>
                     <h1 id="profileName">{{ $name }}</h1>

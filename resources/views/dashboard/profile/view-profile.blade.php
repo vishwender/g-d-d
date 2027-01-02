@@ -816,7 +816,7 @@ $publicShareText = \App\Website\Services\ProfileShareData::text($usr, $publicSha
         <div class="pd-gallery-grid" id="galleryGrid">
             @foreach ($galleryPhotos as $photoUrl)
             <div class="pd-gallery-item">
-                <img class="pd-gallery-image" src="{{ $photoUrl }}" alt="{{ $usr->full_name }} gallery photo" loading="lazy">
+                <img class="pd-gallery-image" data-photo-fallback="{{ $profileFallback }}" src="{{ $photoUrl }}" alt="{{ $usr->full_name }} gallery photo" loading="lazy">
             </div>
             @endforeach
         </div>

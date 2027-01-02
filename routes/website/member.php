@@ -29,7 +29,7 @@ Route::middleware('auth:member')->group(function () {
     Route::delete('/success-stories/{id}', [HomeController::class, 'destroy'])->name('stories_delete');
     Route::post('callback', [MembershipController::class, 'sendSms'])->name('callback');
     Route::get('plans/{id}', [MembershipController::class, 'plans'])->name('plans');
-    Route::get('profile', [MyMemberController::class, 'myProfile'])->name('profile');
+    Route::redirect('profile', '/home')->name('profile');
     Route::get('interest-box', [HomeController::class, 'interest_box'])->name('interest-box');
     Route::get('view-my-profile', [HomeController::class, 'view_my_profile'])->name('view-my-profile');
     Route::get('viewed-contacts', [HomeController::class, 'viewed_contacts'])->name('viewed-contacts');

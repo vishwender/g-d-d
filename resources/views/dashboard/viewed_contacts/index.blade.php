@@ -15,6 +15,14 @@
         <p class="vc-subtitle">Profiles whose contact details you've viewed.</p>
     </div>
 
+    @if(empty($data['contacts']))
+    <div class="profile-empty-state">
+        <div class="profile-empty-icon"><i data-lucide="phone" width="32" height="32" aria-hidden="true"></i></div>
+        <h2>No contacts viewed yet</h2>
+        <p>When you view a member's contact details, they will be saved here.</p>
+        <a href="{{ route('quick-search') }}" class="btn btn-primary">Search profiles</a>
+    </div>
+    @else
     <div class="vc-grid">
 
         @foreach($data['contacts'] as $member)
@@ -24,6 +32,7 @@
         @endforeach
 
     </div>
+    @endif
 
 </div>
 @endsection

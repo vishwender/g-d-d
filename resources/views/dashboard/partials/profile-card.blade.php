@@ -15,7 +15,7 @@ $details = [
     <article class="profile-card dashboard-profile-card">
         <div class="profile-card-img-wrap">
             <a href="{{ $profileUrl }}" aria-label="View {{ $profileName }} profile">
-                <img src="{{ \App\Website\Services\ProfilePhotoUrl::get($profile['photo'] ?? null) ?? asset('images/profile_photos/' . (strtolower($profile['gender'] ?? '') === 'female' ? 'girl.jpg' : 'boy.jpg')) }}" alt="{{ $profileName }}" width="250" height="300" loading="lazy" class="profile-card-img">
+                <img data-photo-fallback="{{ asset('images/profile_photos/' . (strtolower(trim((string) ($profile['gender'] ?? ''))) === 'female' ? 'girl.jpg' : 'boy.jpg')) }}" src="{{ \App\Website\Services\ProfilePhotoUrl::get($profile['photo'] ?? null) ?? asset('images/profile_photos/' . (strtolower($profile['gender'] ?? '') === 'female' ? 'girl.jpg' : 'boy.jpg')) }}" alt="{{ $profileName }}" width="250" height="300" loading="lazy" class="profile-card-img">
             </a>
             @if($verified)
             <span class="dashboard-card-verified">

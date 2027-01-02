@@ -1509,7 +1509,7 @@ a, button, [role="button"] {
   margin-bottom: 20px;
 }
 
-.profile-empty-state h3 {
+.profile-empty-state :is(h2, h3) {
   margin: 0;
   font-size: 24px;
   font-weight: 700;
@@ -1527,6 +1527,15 @@ a, button, [role="button"] {
 .profile-empty-state .btn {
   border-radius: 999px;
   padding: 12px 26px;
+}
+
+.profile-empty-state .btn-primary {
+  --bs-btn-bg: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-bg: var(--color-primary-hover);
+  --bs-btn-hover-border-color: var(--color-primary-hover);
+  --bs-btn-active-bg: var(--color-primary-hover);
+  --bs-btn-active-border-color: var(--color-primary-hover);
 }
 
 /* ===========================

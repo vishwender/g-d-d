@@ -74,6 +74,7 @@
                 item.href = `view-profile/${encodeURIComponent(profile.profile_id)}`;
 
                 const image = document.createElement('img');
+                image.dataset.photoFallback = window.profilePhotoUrl(null, profile.gender);
                 image.src = window.profilePhotoUrl(profile.photo, profile.gender);
                 image.alt = profile.full_name ? `${profile.full_name}'s profile photo` : 'Profile photo';
 
