@@ -91,7 +91,7 @@ main :is(.public-cta, [id="hr-pricing"] .btn):not(#_) {
 .main-content .btn-upgrade:not(#_) { border-color: #ffffff; }
 
 /* Small buttons inside cards, headings and menus. Accept and Decline keep their own colours. */
-:is(.section-view-all-right, .rp-search-link, .sr-new-search, .pqv-link-btn, .help-link, .wlt-buy-btn, .pd-btn-unlock, .verify-banner-btn, .int-action-btn):not(#_) {
+:is(.section-view-all-right, .rp-search-link, .sr-new-search, .help-link, .wlt-buy-btn, .pd-btn-unlock, .verify-banner-btn, .int-action-btn):not(#_) {
   min-height: 40px;
   padding: 9px 16px;
   border-radius: 9999px;
@@ -100,13 +100,13 @@ main :is(.public-cta, [id="hr-pricing"] .btn):not(#_) {
   line-height: 1.2;
 }
 
-:is(.section-view-all-right, .rp-search-link, .sr-new-search, .pqv-link-btn, .help-link):not(#_) {
+:is(.section-view-all-right, .rp-search-link, .sr-new-search, .help-link):not(#_) {
   border: 1px solid var(--brand-ink, var(--brand));
   background: var(--color-surface, var(--surface, #ffffff));
   color: var(--brand-ink, var(--brand));
 }
 
-:is(.section-view-all-right, .rp-search-link, .sr-new-search, .pqv-link-btn, .help-link):not(#_):hover {
+:is(.section-view-all-right, .rp-search-link, .sr-new-search, .help-link):not(#_):hover {
   background: color-mix(in srgb, var(--brand, var(--site-primary)) 7%, var(--color-surface, var(--surface, #ffffff)));
 }
 
@@ -114,7 +114,7 @@ main :is(.public-cta, [id="hr-pricing"] .btn):not(#_) {
 .int-action-btn:not(#_) { padding-inline: 8px; }
 
 @media (max-width: 900px) {
-  :is(.section-view-all-right, .rp-search-link, .sr-new-search, .pqv-link-btn, .help-link, .wlt-buy-btn, .pd-btn-unlock, .verify-banner-btn, .int-action-btn):not(#_) { min-height: 44px; }
+  :is(.section-view-all-right, .rp-search-link, .sr-new-search, .help-link, .wlt-buy-btn, .pd-btn-unlock, .verify-banner-btn, .int-action-btn):not(#_) { min-height: 44px; }
 }
 
 :is(
@@ -123,7 +123,7 @@ main :is(.public-cta, [id="hr-pricing"] .btn):not(#_) {
   .adv-search-btn, .adv-bottom-search, .adv-reset-btn, .adv-bottom-reset, .qs-search-btn, .qs-reset-btn, .sbid-search-btn, .sbid-try-again-btn, .rp-load-more-btn, .sr-empty-btn,
   .pd-btn-interest, .pd-btn-shortlist, .pd-btn-share-profile, .pd-btn-upgrade, .pd-modal-confirm, .pd-modal-cancel, .pd-btn-unlock,
   .wlt-add-money-btn, .wlt-btn-primary, .wlt-btn-ghost, .wlt-buy-btn, [id="pay-button"], .share-button,
-  .section-view-all-right, .rp-search-link, .sr-new-search, .pqv-link-btn, .help-link, .verify-banner-btn, .int-action-btn
+  .section-view-all-right, .rp-search-link, .sr-new-search, .help-link, .verify-banner-btn, .int-action-btn
 ):not(#_):focus-visible {
   outline: 3px solid var(--brand-ink, var(--brand));
   outline-offset: 3px;

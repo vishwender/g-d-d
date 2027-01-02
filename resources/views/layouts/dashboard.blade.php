@@ -164,7 +164,11 @@
         <button class="theme-toggle-btn" data-theme-toggle aria-label="Switch to dark mode">
           <i data-lucide="moon" width="18" height="18"></i>
         </button>
-        <button class="profile-avatar-btn" id="profileQuickViewBtn" aria-label="Open profile quick view" aria-expanded="false" aria-controls="profileQuickView">
+        <button class="theme-toggle-btn notif-btn" id="notifBtn" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="notifPanel">
+          <i data-lucide="bell" width="20" height="20"></i>
+          <span class="notif-count" id="notifCount" aria-hidden="true" hidden></span>
+        </button>
+        <button class="profile-avatar-btn" id="profileQuickViewBtn" aria-label="Your account" aria-expanded="false" aria-controls="profileQuickView">
           <img data-photo-fallback="{{ asset('images/profile_photos/' . (strtolower(trim((string) $dashboardMember?->gender)) === 'female' ? 'girl.jpg' : 'boy.jpg')) }}" src="{{ $dashboardMember?->photo ? \App\Website\Services\ProfilePhotoUrl::get($dashboardMember->photo) : asset('images/profile_photos/' . (strtolower(trim((string) $dashboardMember?->gender)) === 'female' ? 'girl.jpg' : 'boy.jpg')) }}" alt="{{ $dashboardMember?->full_name ?? 'User' }}" width="40" height="40" class="navbar-avatar" loading="lazy" id="navbarProfileAvatar" />
           <span class="online-dot" aria-hidden="true"></span>
         </button>
@@ -172,70 +176,59 @@
     </div>
   </header>
 
-  <!-- PROFILE QUICK VIEW POPUP -->
-  <div class="pqv-backdrop" id="pqvBackdrop" aria-hidden="true"></div>
-  <div class="profile-quickview" id="profileQuickView" role="dialog" aria-modal="true" aria-label="Profile Quick View" aria-hidden="true">
-    <div class="pqv-inner">
-      <button class="pqv-close" id="pqvClose" aria-label="Close">
-        <i data-lucide="x" width="18" height="18"></i>
-      </button>
-
-      <div class="pqv-heading"><h2>Your account</h2></div>
-      <div class="pqv-user-row">
-        <div class="pqv-avatar-wrap">
-          <img data-photo-fallback="{{ asset('images/profile_photos/' . (strtolower(trim((string) $dashboardMember?->gender)) === 'female' ? 'girl.jpg' : 'boy.jpg')) }}" src="{{ $dashboardMember?->photo ? \App\Website\Services\ProfilePhotoUrl::get($dashboardMember->photo) : asset('images/profile_photos/' . (strtolower(trim((string) $dashboardMember?->gender)) === 'female' ? 'girl.jpg' : 'boy.jpg')) }}" alt="{{ $dashboardMember?->full_name ?? 'User' }}" width="104" height="104" loading="lazy" class="pqv-avatar" id="quickViewProfileAvatar" />
-        </div>
-        <div class="pqv-user-text">
-          <div class="pqv-name-row">
-            <strong class="pqv-name">{{ $dashboardMember?->full_name ?? 'User' }}</strong>
-            <span class="pqv-profile-id">{{ $dashboardMember?->profile_id ?? 'N/A' }}</span>
-          </div>
-          <span class="pqv-email">{{ $dashboardMember?->email ?? 'email@example.com' }}</span>
-          @if(strtolower(trim((string) $dashboardMember?->member_type)) === 'verified')
-          <span class="account-verified-badge">
-            <i data-lucide="shield-check" width="14" height="14" aria-hidden="true"></i>
-            Account verified
-          </span>
+  <!-- NOTIFICATIONS, opened by the bell in the top bar -->
+  <div class="profile-quickview notif-panel" id="notifPanel" role="dialog" aria-labelledby="notifTitle" aria-hidden="true" data-member="{{ $dashboardMember?->id }}">
+    <strong class="notif-title" id="notifTitle">Notifications</strong>
+    @forelse($dashboardNotifications as $group)
+    <section class="notif-group">
+      <div class="notif-head">
+        <span>{{ $group['title'] }}</span>
+        <a href="{{ $group['all'] }}">{{ $group['allText'] }}</a>
+      </div>
+      @foreach($group['items'] as $item)
+      <a class="notif-item" href="{{ $item['url'] }}" data-key="{{ $item['key'] }}" @if($item['recent']) data-recent @endif>
+        <img src="{{ $item['photo'] }}" data-photo-fallback="{{ $item['fallback'] }}" alt="" width="40" height="40" loading="lazy" />
+        <span class="notif-text">
+          <span><strong>{{ $item['name'] }}</strong> {{ $item['text'] }}</span>
+          @if($item['time'])
+          <small>{{ $item['time'] }}</small>
           @endif
-          <a href="{{route('view-my-profile')}}" class="pqv-link-btn">View Your Profile <i data-lucide="arrow-up-right" width="14" height="14" aria-hidden="true"></i></a>
+        </span>
+        <span class="notif-dot"><span class="visually-hidden">New</span></span>
+      </a>
+      @endforeach
+    </section>
+    @empty
+    <p class="notif-empty" tabindex="-1">No notifications yet. New interests and profile views will show here.</p>
+    @endforelse
+  </div>
+
+  <!-- ACCOUNT MENU, opened by the photo in the top bar -->
+  <div class="profile-quickview" id="profileQuickView" role="dialog" aria-label="Your account" aria-hidden="true">
+    <div class="pqv-user">
+      <img data-photo-fallback="{{ asset('images/profile_photos/' . (strtolower(trim((string) $dashboardMember?->gender)) === 'female' ? 'girl.jpg' : 'boy.jpg')) }}" src="{{ $dashboardMember?->photo ? \App\Website\Services\ProfilePhotoUrl::get($dashboardMember->photo) : asset('images/profile_photos/' . (strtolower(trim((string) $dashboardMember?->gender)) === 'female' ? 'girl.jpg' : 'boy.jpg')) }}" alt="" width="48" height="48" loading="lazy" class="pqv-avatar" id="quickViewProfileAvatar" />
+      <div class="pqv-user-text">
+        <div class="pqv-name-row">
+          <strong class="pqv-name">{{ $dashboardMember?->full_name ?? 'User' }}</strong>
+          <span class="pqv-status {{ $sidebarIsActive ? 'is-active' : 'is-inactive' }}"><span class="visually-hidden">Profile status: </span>{{ $sidebarIsActive ? 'Active' : 'Inactive' }}</span>
         </div>
+        <span class="pqv-profile-id">{{ $dashboardMember?->profile_id ?? 'N/A' }}</span>
+        @if($dashboardMember?->isVerified())
+        <span class="pqv-verified"><i data-lucide="badge-check" aria-hidden="true"></i> Verified</span>
+        @endif
       </div>
-
-      <hr class="pqv-divider" />
-
-      <div class="pqv-info-row">
-        <div class="pqv-info-icon"><i data-lucide="wallet" width="22" height="22"></i></div>
-        <div class="pqv-info-content">
-          <strong class="pqv-info-title">Wallet</strong>
-          <div class="pqv-info-meta-row">
-            <span class="pqv-info-label">Wallet Balance</span>
-            <strong class="pqv-info-value">₹{{ $dashboardMember?->wallet_balance ?? '0' }}</strong>
-          </div>
-          <a href="{{route('wallet.index')}}" class="pqv-link-btn">View Wallet <i data-lucide="arrow-up-right" width="14" height="14" aria-hidden="true"></i></a>
-        </div>
-      </div>
-
-      <hr class="pqv-divider" />
-
-      <div class="pqv-info-row">
-        <div class="pqv-info-icon"><i data-lucide="shield-check" width="22" height="22"></i></div>
-        <div class="pqv-info-content">
-          <div class="pqv-info-title-row">
-            <strong class="pqv-info-title">Membership</strong>
-            <span class="pqv-badge {{ $sidebarIsActive ? 'active' : 'inactive' }}">{{ $sidebarIsActive ? 'Active' : 'Inactive' }}</span>
-          </div>
-          <div class="pqv-info-meta-row">
-            <span class="pqv-info-label">Plan name</span>
-            <strong class="pqv-info-value">{{ $dashboardPlan?->plan_name ?? 'Free' }}</strong>
-          </div>
-          <a href="{{route('memberships')}}" class="pqv-link-btn">View Membership Plans <i data-lucide="arrow-up-right" width="14" height="14" aria-hidden="true"></i></a>
-        </div>
-      </div>
-
-      <hr class="pqv-divider" />
-
-
     </div>
+    <nav class="pqv-menu" aria-label="Your account">
+      <a href="{{ route('view-my-profile') }}"><i data-lucide="user-round" aria-hidden="true"></i> My Profile</a>
+      <a href="{{ route('edit-profile') }}"><i data-lucide="pencil" aria-hidden="true"></i> Edit Profile</a>
+      <a href="{{ route('wallet.index') }}"><i data-lucide="wallet" aria-hidden="true"></i> Wallet <span class="pqv-value">₹{{ $dashboardMember?->wallet_balance ?? '0' }}</span></a>
+      <a href="{{ route('memberships') }}"><i data-lucide="crown" aria-hidden="true"></i> Membership <span class="pqv-value">{{ $dashboardPlan?->plan_name ?? 'Free' }}</span></a>
+      <a href="{{ route('change-password') }}"><i data-lucide="key-round" aria-hidden="true"></i> Change Password</a>
+    </nav>
+    <form class="pqv-menu pqv-logout" method="POST" action="{{ route('member-logout') }}">
+      @csrf
+      <button type="submit"><i data-lucide="log-out" aria-hidden="true"></i> Log Out</button>
+    </form>
   </div>
 
   <!-- MAIN CONTENT -->

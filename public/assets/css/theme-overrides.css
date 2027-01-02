@@ -136,7 +136,7 @@
   color: var(--brand-ink, var(--color-primary));
 }
 
-[data-theme="dark"] :is(.rate-modal-overlay, .modal-backdrop, .sidebar-overlay, .pqv-backdrop) {
+[data-theme="dark"] :is(.rate-modal-overlay, .modal-backdrop, .sidebar-overlay) {
   background-color: rgba(0, 0, 0, 0.68);
 }
 

@@ -273,7 +273,7 @@ document.querySelector(".rate-submit").addEventListener("click", function () {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (sidebar && sidebar.classList.contains('open')) closeSidebar();
-      if (profileQuickView && profileQuickView.classList.contains('active')) closePQV();
+      topbarMenus.forEach((menu) => menu.close());
     }
   });
 
@@ -293,51 +293,85 @@ document.querySelector(".rate-submit").addEventListener("click", function () {
   }
 
 
-  /* ---- PROFILE QUICK VIEW ---- */
-  const profileQuickViewBtn = document.getElementById('profileQuickViewBtn');
-  const profileQuickView    = document.getElementById('profileQuickView');
-  const pqvClose            = document.getElementById('pqvClose');
-  const pqvBackdrop         = document.getElementById('pqvBackdrop');
+  /* ---- TOP BAR MENUS: notifications and account ---- */
+  const topbarMenus = [
+    setupTopbarMenu('notifBtn', 'notifPanel'),
+    setupTopbarMenu('profileQuickViewBtn', 'profileQuickView'),
+  ].filter(Boolean);
 
-  function openPQV() {
-    if (!profileQuickView) return;
-    profileQuickView.classList.add('active');
-    profileQuickView.removeAttribute('aria-hidden');
-    pqvBackdrop.classList.add('active');
-    pqvBackdrop.removeAttribute('aria-hidden');
-    profileQuickViewBtn.setAttribute('aria-expanded', 'true');
-    // Focus close button
-    if (pqvClose) pqvClose.focus();
-  }
+  function setupTopbarMenu(btnId, panelId) {
+    const btn = document.getElementById(btnId);
+    const panel = document.getElementById(panelId);
+    if (!btn || !panel) return null;
 
-  function closePQV() {
-    if (!profileQuickView) return;
-    profileQuickView.classList.remove('active');
-    profileQuickView.setAttribute('aria-hidden', 'true');
-    pqvBackdrop.classList.remove('active');
-    pqvBackdrop.setAttribute('aria-hidden', 'true');
-    profileQuickViewBtn.setAttribute('aria-expanded', 'false');
-    profileQuickViewBtn.focus();
-  }
-
-  if (profileQuickViewBtn) profileQuickViewBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    profileQuickView.classList.contains('active') ? closePQV() : openPQV();
-  });
-  if (pqvClose)    pqvClose.addEventListener('click', closePQV);
-  if (pqvBackdrop) pqvBackdrop.addEventListener('click', closePQV);
-
-  // Close PQV on outside click
-  document.addEventListener('click', (e) => {
-    if (
-      profileQuickView &&
-      profileQuickView.classList.contains('active') &&
-      !profileQuickView.contains(e.target) &&
-      e.target !== profileQuickViewBtn
-    ) {
-      closePQV();
+    const isOpen = () => panel.classList.contains('active');
+    function set(open) {
+      if (open === isOpen()) return;
+      panel.classList.toggle('active', open);
+      panel.setAttribute('aria-hidden', String(!open));
+      btn.setAttribute('aria-expanded', String(open));
+      if (open) panel.dispatchEvent(new Event('menu:open'));
     }
-  });
+
+    btn.addEventListener('click', () => set(!isOpen()));
+
+    // Close on a click outside, or when the keyboard moves past the menu
+    document.addEventListener('click', (e) => {
+      if (!panel.contains(e.target) && !btn.contains(e.target)) set(false);
+    });
+    panel.addEventListener('focusout', (e) => {
+      if (e.relatedTarget && !panel.contains(e.relatedTarget) && e.relatedTarget !== btn) set(false);
+    });
+    // The menus sit right after the top bar, so Tab from an open button goes into its menu
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || (e.key === 'Tab' && !e.shiftKey && isOpen())) {
+        const first = panel.querySelector('a, [tabindex="-1"]');
+        if (!first) return;
+        e.preventDefault();
+        set(true);
+        requestAnimationFrame(() => first.focus());
+      }
+    });
+
+    return {
+      close() {
+        if (!isOpen()) return;
+        const hadFocus = panel.contains(document.activeElement);
+        set(false);
+        if (hadFocus) btn.focus();
+      },
+    };
+  }
+
+  /* ---- NOTIFICATION COUNT ----
+     Which items were already seen is remembered in this browser only. */
+  const notifPanel = document.getElementById('notifPanel');
+  const notifCount = document.getElementById('notifCount');
+  if (notifPanel && notifCount) {
+    const storeKey = 'notif-seen-' + notifPanel.dataset.member;
+    const items = [...notifPanel.querySelectorAll('.notif-item')];
+    let seen = null;
+    try { seen = JSON.parse(localStorage.getItem(storeKey)); } catch (e) { /* storage blocked */ }
+
+    const fresh = items.filter((item) => Array.isArray(seen)
+      ? !seen.includes(item.dataset.key)
+      : item.hasAttribute('data-recent'));
+    fresh.forEach((item) => item.classList.add('is-new'));
+
+    if (fresh.length) {
+      notifCount.textContent = fresh.length > 9 ? '9+' : fresh.length;
+      notifCount.hidden = false;
+      document.getElementById('notifBtn').setAttribute('aria-label', `Notifications, ${fresh.length} new`);
+    }
+
+    notifPanel.addEventListener('menu:open', () => {
+      notifCount.hidden = true;
+      document.getElementById('notifBtn').setAttribute('aria-label', 'Notifications');
+      const keys = items.map((item) => item.dataset.key);
+      const older = (Array.isArray(seen) ? seen : []).filter((key) => !keys.includes(key));
+      try { localStorage.setItem(storeKey, JSON.stringify([...keys, ...older].slice(0, 100))); } catch (e) { /* storage blocked */ }
+    });
+  }
 
 
   /* ---- STAT COUNTER ANIMATION ---- */

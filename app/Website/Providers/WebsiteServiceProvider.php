@@ -3,6 +3,7 @@
 namespace App\Website\Providers;
 
 use App\Website\Auth\MemberTokenUserProvider;
+use App\Website\Services\MemberNotifications;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -80,6 +81,10 @@ class WebsiteServiceProvider extends ServiceProvider
 
             $view->with('dashboardMember', $member);
             $view->with('dashboardPlan', $member?->membershipPlan);
+            // A problem reading notifications must never stop the page itself from opening.
+            $view->with('dashboardNotifications', $member
+                ? rescue(fn () => MemberNotifications::for($member->id), [])
+                : []);
         });
     }
 }
