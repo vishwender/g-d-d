@@ -12,6 +12,8 @@ class SiteContentSettings
     {
         $site['instagram'] = array_replace([
             'enabled' => config('instagram.enabled', true),
+            'user_id' => config('instagram.user_id'),
+            'access_token' => config('instagram.access_token'),
             'api_base_url' => config('instagram.base_url', 'https://graph.instagram.com'),
             'api_version' => config('instagram.api_version'),
             'cache_minutes' => config('instagram.cache_minutes', 60),

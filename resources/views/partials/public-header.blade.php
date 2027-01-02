@@ -28,7 +28,7 @@
         </a>
 
         <a href="{{ route('welcome') }}#why">
-            Why Choose {{$siteName}}
+            Why Us
         </a>
 
         <a href="{{ route('welcome') }}#stories">

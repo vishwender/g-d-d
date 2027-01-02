@@ -501,64 +501,6 @@
 
 
 /* =========================================================
-   DOWNLOAD DETAILS
-========================================================= */
-
-.app-download-meta {
-    margin-top: 10px;
-}
-
-.app-download-meta p {
-    margin: 0 0 5px;
-
-    font-size: 16px;
-    color: rgba(255, 255, 255, 0.96);
-}
-
-.app-download-meta .download-count {
-    margin-bottom: 12px;
-    font-weight: 500;
-}
-
-
-.app-rating {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-
-    margin-top: 5px;
-}
-
-.rating-number {
-    font-family: "Inter", sans-serif;
-
-    font-size: 34px;
-    line-height: 1;
-    font-weight: 600;
-}
-
-.stars {
-    margin-bottom: 3px;
-
-    font-size: 31px;
-    line-height: 1;
-
-    letter-spacing: 1px;
-
-    color: #ffc900;
-}
-
-.stars span {
-    color: #d6d4dc;
-}
-
-.app-rating small {
-    font-size: 13px;
-    color: rgba(255, 255, 255, 0.9);
-}
-
-
-/* =========================================================
    RIGHT SIDE / PHONE MOCKUPS
 ========================================================= */
 
@@ -600,45 +542,6 @@
 
 .phone-mockup-secondary {
     margin-top: 48px;
-}
-
-
-/* =========================================================
-   DECORATIVE CIRCLES
-========================================================= */
-
-.app-decoration {
-    position: absolute;
-
-    border-radius: 50%;
-
-    pointer-events: none;
-}
-
-.app-decoration-one {
-    width: 130px;
-    height: 130px;
-
-    right: 6%;
-    top: 80px;
-
-    background:
-        color-mix(in srgb,
-            var(--site-accent) 35%,
-            transparent);
-}
-
-.app-decoration-two {
-    width: 180px;
-    height: 180px;
-
-    left: 34%;
-    bottom: -100px;
-
-    background:
-        color-mix(in srgb,
-            var(--site-primary) 25%,
-            transparent);
 }
 
 
@@ -692,10 +595,6 @@
         justify-content: center;
     }
 
-    .app-rating {
-        justify-content: center;
-    }
-
 
     .app-phone-showcase {
         max-width: 340px;
@@ -728,14 +627,6 @@
 
     .app-store-btn strong {
         font-size: 14px;
-    }
-
-    .stars {
-        font-size: 24px;
-    }
-
-    .rating-number {
-        font-size: 30px;
     }
 
     .app-phone-showcase {

@@ -424,23 +424,6 @@
 }
 
 
-/*
-|--------------------------------------------------------------------------
-| Very Small Screens
-|--------------------------------------------------------------------------
-*/
-
-@media (max-width: 420px) {
-
-    .public-footer .public-footer-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .public-footer .public-footer-grid > div:first-child {
-        grid-column: auto;
-    }
-
-}
 .public-footer .footer-social svg.social-pinterest { color: #e60023; }
 .public-footer .footer-social a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 

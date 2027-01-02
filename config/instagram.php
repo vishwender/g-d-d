@@ -12,6 +12,10 @@ return [
     */
     'enabled' => env('INSTAGRAM_FEED_ENABLED', true),
 
+    // This installation's account. Values saved in site_content_settings take precedence.
+    'user_id' => env('INSTAGRAM_USER_ID'),
+    'access_token' => env('INSTAGRAM_ACCESS_TOKEN'),
+
     'base_url' => env('INSTAGRAM_API_BASE_URL', 'https://graph.instagram.com'),
     'api_version' => env('INSTAGRAM_API_VERSION'),
 

@@ -26,7 +26,6 @@ body,
 .finder,
 .split > article,
 .story-grid article,
-.trust-strip,
 .public-footer,
 .public-mobile-nav {
     transition:
@@ -253,35 +252,6 @@ html[data-theme="dark"] h2 {
 
 /*
 |--------------------------------------------------------------------------
-| Dark Theme — Trust Strip
-|--------------------------------------------------------------------------
-*/
-
-html[data-theme="dark"] .trust-strip {
-    background: transparent;
-}
-
-html[data-theme="dark"] .trust-strip article {
-    background: var(--surface);
-    border-color: var(--border);
-}
-
-html[data-theme="dark"] .trust-strip b {
-    color: #f7eff1;
-}
-
-html[data-theme="dark"] .trust-strip small {
-    color: #c4b5b8;
-}
-
-html[data-theme="dark"] .trust-strip article > .trust-icon {
-    background: #352428;
-    color: var(--brand-ink);
-}
-
-
-/*
-|--------------------------------------------------------------------------
 | Dark Theme — Profile Cards
 |--------------------------------------------------------------------------
 */
@@ -362,25 +332,6 @@ html[data-theme="dark"] .story-grid p {
 
 html[data-theme="dark"] .story-grid small {
     color: #c4b5b8;
-}
-
-
-/*
-|--------------------------------------------------------------------------
-| Dark Theme — Communities
-|--------------------------------------------------------------------------
-*/
-
-html[data-theme="dark"] .community-grid a {
-    box-shadow:
-        0 10px 28px
-        rgba(0, 0, 0, 0.32);
-}
-
-html[data-theme="dark"] .community-grid a:hover {
-    box-shadow:
-        0 16px 38px
-        rgba(0, 0, 0, 0.42);
 }
 
 

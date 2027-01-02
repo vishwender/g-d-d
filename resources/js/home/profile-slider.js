@@ -1,70 +1,39 @@
-import Swiper from 'swiper';
-import { A11y, Autoplay, EffectCreative, Navigation, Pagination } from 'swiper/modules';
-import 'swiper/css';
-import 'swiper/css/effect-creative';
-import 'swiper/css/a11y';
-
+/** Arrow buttons for the homepage member row. Swiping and keyboard scrolling are native. */
 export function initializeProfileSlider() {
     const section = document.querySelector('[data-profile-slider]');
-    const element = section?.querySelector('.featuredSwiper');
-    if (!element || element.swiper) return;
+    const row = section?.querySelector('[data-members-row]');
+    if (!row) return;
 
-    const count = element.querySelectorAll('.swiper-slide').length;
-    if (!count) return;
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    // Small collections can rewind without duplicating member profiles.
-    const loop = count >= 7;
-    const swiper = new Swiper(element, {
-        modules: [A11y, Autoplay, EffectCreative, Navigation, Pagination],
-        effect: 'creative',
-        slidesPerView: 'auto',
-        centeredSlides: true,
-        initialSlide: loop ? 0 : Math.floor(count / 2),
-        loop,
-        rewind: !loop,
-        speed: motion.matches ? 0 : 600,
-        grabCursor: count > 1,
-        watchOverflow: true,
-        creativeEffect: {
-            perspective: false,
-            limitProgress: 3,
-            prev: { translate: ['-85%', 24, 0], scale: 0.76, opacity: 0.8 },
-            next: { translate: ['85%', 24, 0], scale: 0.76, opacity: 0.8 },
-        },
-        autoplay: {
-            enabled: !motion.matches && count > 1,
-            delay: 4500,
-            disableOnInteraction: true,
-            pauseOnMouseEnter: true,
-        },
-        navigation: {
-            prevEl: section.querySelector('.featured-swiper-prev'),
-            nextEl: section.querySelector('.featured-swiper-next'),
-        },
-        pagination: {
-            el: section.querySelector('.featured-swiper-pagination'),
-            clickable: true,
-            bulletElement: 'button',
-            renderBullet: (index, className) => `<button type="button" class="${className}" aria-label="Show profile ${index + 1}"></button>`,
-        },
-        a11y: {
-            prevSlideMessage: 'Previous profile',
-            nextSlideMessage: 'Next profile',
-            paginationBulletMessage: 'Show profile {{index}}',
-        },
-    });
+    const previous = section.querySelector('[data-members-prev]');
+    const next = section.querySelector('[data-members-next]');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const end = () => row.scrollWidth - row.clientWidth;
 
-    element.addEventListener('keydown', (event) => {
-        if (event.target !== element) return;
-        if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
-            event.preventDefault();
-            swiper.autoplay.stop();
-            event.key === 'ArrowRight' ? swiper.slideNext() : swiper.slidePrev();
+    const update = () => {
+        previous.hidden = next.hidden = end() <= 1;
+    };
+
+    const move = (direction) => {
+        const card = row.firstElementChild;
+        const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
+        const step = card.offsetWidth + gap;
+        const visible = Math.max(1, Math.floor((row.clientWidth + gap) / step));
+        const atStart = row.scrollLeft <= 1;
+        const atEnd = row.scrollLeft >= end() - 1;
+
+        // Past the last card comes the first again, and the other way round.
+        // Jump there with a short fade instead of rewinding past every card.
+        if (direction > 0 ? atEnd : atStart) {
+            row.scrollTo({ left: direction > 0 ? 0 : end(), behavior: 'instant' });
+            if (!reducedMotion.matches) row.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350, easing: 'ease-out' });
+            return;
         }
-    });
-    section.addEventListener('focusin', () => swiper.autoplay.stop());
-    motion.addEventListener('change', () => {
-        swiper.params.speed = motion.matches ? 0 : 600;
-        if (motion.matches) swiper.autoplay.stop();
-    });
+
+        row.scrollBy({ left: direction * visible * step, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+    };
+
+    previous.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    new ResizeObserver(update).observe(row);
+    update();
 }

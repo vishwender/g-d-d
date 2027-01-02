@@ -1,6 +1,6 @@
 export function initializeRevealAnimations() {
     const revealElements = Array.from(document.querySelectorAll(
-        'section, .profile-card, .story-grid article, .community-grid a, .app-cta, .trust-strip article, .finder'
+        'section, .profile-card, .story-grid article, .app-cta, .finder'
     )).filter((element) => !element.closest('[data-profile-slider]'));
 
     revealElements.forEach((element) => {

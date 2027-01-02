@@ -61,7 +61,6 @@ html[data-theme="dark"] body {
 
 .profile-card,
 .story-grid article,
-.community-grid a,
 .stat-card,
 .pc-card,
 .sidebar-nav-item,
@@ -75,7 +74,6 @@ html[data-theme="dark"] body {
 
 .profile-card:hover,
 .story-grid article:hover,
-.community-grid a:hover,
 .stat-card:hover,
 .pc-card:hover {
     transform: translateY(-4px);
@@ -418,53 +416,6 @@ textarea {
     font-weight: 600;
 }
 
-
-/*
-|--------------------------------------------------------------------------
-| Trust Strip
-|--------------------------------------------------------------------------
-*/
-
-.trust-strip {
-    width: min(1160px, calc(100% - 40px));
-
-    margin: 0 auto 15px;
-    padding: 20px 8px;
-
-    display: grid;
-    grid-template-columns:
-        repeat(4, minmax(0, 1fr));
-
-    gap: 24px;
-
-}
-
-.trust-strip article {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-    padding: 24px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    box-shadow: var(--site-shadow);
-}
-
-.trust-strip b {
-    text-align: center;
-    color: var(--text);
-    font-size: 15px;
-    line-height: 1.4;
-}
-
-.trust-strip small {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-.trust-strip div,
 .profile-card > div:last-child,
 .why-grid span {
     display: flex;
@@ -496,15 +447,6 @@ h2 {
     font-weight: 700;
 
     text-align: center;
-}
-
-.ornament {
-    display: flex;
-    justify-content: center;
-
-    margin: 7px 0 18px;
-
-    color: var(--brand-ink);
 }
 
 
@@ -757,60 +699,6 @@ h2 {
 
 /*
 |--------------------------------------------------------------------------
-| Communities
-|--------------------------------------------------------------------------
-*/
-
-.communities {
-    padding-bottom: 24px;
-}
-
-.community-grid {
-    display: grid;
-    grid-template-columns:
-        repeat(6, minmax(0, 1fr));
-
-    gap: 16px;
-
-    margin-top: 14px;
-}
-
-.community-grid a {
-    height: 98px;
-
-    display: flex;
-    align-items: flex-end;
-
-    padding: 15px;
-
-    overflow: hidden;
-
-    color: #ffffff;
-
-    background:
-        linear-gradient(
-            0deg,
-            rgba(0, 0, 0, 0.65),
-            rgba(0, 0, 0, 0)
-        ),
-        var(--bg)
-        center / cover
-        no-repeat;
-
-    border-radius: 6px;
-
-    font-size: 13px;
-
-    transition: transform 0.2s ease;
-}
-
-.community-grid a:hover {
-    transform: translateY(-2px);
-}
-
-
-/*
-|--------------------------------------------------------------------------
 | App CTA
 |--------------------------------------------------------------------------
 */
@@ -1029,8 +917,7 @@ footer,
         grid-column: 1 / -1;
     }
 
-    .trust-strip,
-    .why-grid {
+        .why-grid {
         grid-template-columns:
             repeat(2, minmax(0, 1fr));
     }
@@ -1038,11 +925,6 @@ footer,
     .split,
     .story-grid {
         grid-template-columns: 1fr;
-    }
-
-    .community-grid {
-        grid-template-columns:
-            repeat(3, minmax(0, 1fr));
     }
 
     .footer-grid {
@@ -1166,18 +1048,6 @@ footer,
 
     /*
     |--------------------------------------------------------------------------
-    | Trust Strip
-    |--------------------------------------------------------------------------
-    */
-
-    .trust-strip {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
-    }
-
-
-    /*
-    |--------------------------------------------------------------------------
     | Profiles
     |--------------------------------------------------------------------------
     */
@@ -1230,11 +1100,6 @@ footer,
         height: 180px;
     }
 
-    .community-grid {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
-    }
-
 
     /*
     |--------------------------------------------------------------------------
@@ -1272,13 +1137,6 @@ footer,
 
     .footer-grid > div:first-child {
         grid-column: 1 / -1;
-    }
-}
-
-@media (max-width: 600px) {
-    .trust-strip {
-        grid-template-columns: 1fr;
-        gap: 16px;
     }
 }
 

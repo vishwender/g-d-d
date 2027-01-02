@@ -81,7 +81,8 @@
          <section class="hero" style="--hero-image: url('{{ asset($heroBackground) }}');">
              <img class="hero-mobile-image" src="{{ asset($heroBackground) }}" alt="" fetchpriority="high" loading="eager">
              <div class="hero-copy">
-                 <h1>{{ $siteHeroTitle }}<br><em>{{ $siteHeroTitleSecondary }}</em></h1>
+                 <h1>{{ $siteHeroTitle }}</h1>
+                 <p class="hero-lead">{{ $siteHeroTitleSecondary }}</p>
                  <p>
                      @foreach(preg_split('~<br\s* /?\s*>|\r\n|\r|\n~i', $siteHeroSubtitle ?? '') as $line)
                          {{ $line }}@unless($loop->last)<br>@endunless
@@ -172,226 +173,90 @@
              </button>
          </form>
 
-         <section class="trust-strip">
-             <article>
-                 <span class="trust-icon" aria-hidden="true"><i data-lucide="badge-check" aria-hidden="true"></i></span>
-                 <div>
-                     <b>100% Verified Profiles</b>
-                     <small>
-                         Every profile is carefully reviewed by our team to maintain authenticity
-                         and quality. Connect with genuine people and families with greater
-                         confidence while searching for the right life partner.
-                     </small>
-                 </div>
-             </article>
-
-             <article>
-                 <span class="trust-icon" aria-hidden="true"><i data-lucide="shield-check" aria-hidden="true"></i></span>
-                 <div>
-                     <b>Secure, Private &amp; Trusted</b>
-                     <small>
-                         Your privacy and personal information are important to us. We provide
-                         a secure and trusted platform where you can explore matrimonial
-                         profiles and connect with families with confidence.
-                     </small>
-                 </div>
-             </article>
-
-             <article>
-                 <span class="trust-icon" aria-hidden="true"><i data-lucide="users" aria-hidden="true"></i></span>
-                 <div>
-                     <b>Thousands of Matches</b>
-                     <small>
-                         Explore thousands of matrimonial profiles from different communities
-                         and locations. New profiles are added regularly, giving you more
-                         opportunities to discover a compatible life partner.
-                     </small>
-                 </div>
-             </article>
-
-             <article>
-                 <span class="trust-icon" aria-hidden="true"><i data-lucide="headset" aria-hidden="true"></i></span>
-                 <div>
-                     <b>Dedicated Customer Support</b>
-                     <small>
-                         Our experienced team is here to assist you throughout your matrimonial
-                         journey. Get personalized guidance and reliable support whenever
-                         you need help finding the right match.
-                     </small>
-                 </div>
-             </article>
-         </section>
-
          @if($featuredProfiles->isNotEmpty())
 
-         <section
-             class="matches wrap"
-             id="featured"
-             data-profile-slider
-             aria-roledescription="carousel"
-             aria-label="Verified members">
-
-             <h2>Meet our <span class="heading-accent">verified members</span></h2>
-             <p class="members-subtitle">Real people. Verified profiles. Meaningful possibilities.</p>
-
-             <div class="ornament">
-                 <i data-lucide="heart" aria-hidden="true"></i>
+         <section class="members wrap" id="featured" data-profile-slider aria-labelledby="members-title">
+             <h2 id="members-title">Meet our <span class="heading-accent">verified members</span></h2>
+            <p class="section-tagline">Real people. Verified profiles. Meaningful possibilities.</p>
+            <div class="section-heart" aria-hidden="true"><i data-lucide="heart"></i></div>
+             <div class="members-slider">
+                 <button type="button" class="members-arrow members-arrow-prev" data-members-prev aria-label="Previous members" hidden><i data-lucide="chevron-left" aria-hidden="true"></i></button>
+                 <ul class="members-row" data-members-row>
+                     @foreach($featuredProfiles as $profile)
+                     @php
+                     $isFemale = strtolower(trim((string) $profile->gender)) === 'female';
+                     $occupation = trim((string) $profile->occupation);
+                     $occupation = in_array(strtoupper($occupation), ['NA', 'N/A'], true) ? '' : $occupation;
+                     @endphp
+                     <li>
+                         {{-- Guests need an account before they can open a full profile. --}}
+                         <a class="member-card" href="{{ auth('member')->check() ? route('view-profile', $profile->profile_id) : route('register-form') }}">
+                             <span class="member-photo">
+                                 <img
+                                     src="{{ \App\Website\Services\ProfilePhotoUrl::get($profile->photo) }}"
+                                     alt="" width="300" height="375" loading="lazy" decoding="async"
+                                     onerror="this.onerror=null;this.src='{{ asset('images/profile_photos/'.($isFemale ? 'girl.jpg' : 'boy.jpg')) }}'">
+                                 <span class="member-verified"><i data-lucide="badge-check" aria-hidden="true"></i>Verified</span>
+                             </span>
+                             <span class="member-info">
+                                 <b>{{ $profile->full_name }}{{ $profile->age ? ', '.$profile->age : '' }}</b>
+                                 @if(filled($profile->city_living_in))
+                                 <span><i data-lucide="map-pin" aria-hidden="true"></i>{{ $profile->city_living_in }}</span>
+                                 @endif
+                                 @if($occupation !== '')
+                                 <span><i data-lucide="briefcase" aria-hidden="true"></i>{{ $occupation }}</span>
+                                 @endif
+                             </span>
+                         </a>
+                     </li>
+                     @endforeach
+                 </ul>
+                 <button type="button" class="members-arrow members-arrow-next" data-members-next aria-label="Next members" hidden><i data-lucide="chevron-right" aria-hidden="true"></i></button>
              </div>
-
-
-             <div class="featured-profiles-slider">
-
-                 <div class="swiper featuredSwiper" tabindex="0" aria-label="Verified profiles; use arrow keys to browse">
-
-                     <div class="swiper-wrapper">
-
-                         @foreach($featuredProfiles as $profile)
-
-                         @php
-                         $photoUrl = \App\Website\Services\ProfilePhotoUrl::get(
-                         $profile->photo
-                         );
-                         @endphp
-
-                         <div class="swiper-slide">
-
-                             <article class="profile-card">
-
-                                 <div class="profile-photo">
-
-                                     <img
-                                         src="{{ $photoUrl }}"
-                                         alt="{{ $profile->full_name }}"
-                                         loading="lazy">
-
-                                     <span>
-                                         <i data-lucide="badge-check" aria-hidden="true"></i>
-                                         Verified
-                                     </span>
-
-                                 </div>
-
-                                 <div class="profile-card-content">
-
-                                     <b>
-                                         {{ $profile->full_name }}
-                                         @if($profile->age)
-                                         , {{ $profile->age }}
-                                         @endif
-                                     </b>
-
-
-                                     @if($profile->city_living_in)
-
-                                     <small class="profile-detail">
-                                         <i data-lucide="map-pin" aria-hidden="true"></i>
-
-                                         <span>
-                                             {{ $profile->city_living_in }}
-                                         </span>
-                                     </small>
-
-                                     @endif
-
-
-                                     @if($profile->occupation)
-
-                                     <small class="profile-detail">
-                                         <i data-lucide="briefcase" aria-hidden="true"></i>
-
-                                         <span>
-                                             {{ $profile->occupation }}
-                                         </span>
-                                     </small>
-
-                                     @endif
-
-                                 </div>
-
-                             </article>
-
-                         </div>
-
-                         @endforeach
-
-                     </div>
-
-
-                     {{-- Navigation --}}
-
-                     <button
-                         type="button"
-                         class="featured-swiper-prev"
-                         aria-label="Previous profiles">
-
-                         <i data-lucide="chevron-left"></i>
-
-                     </button>
-
-                     <button
-                         type="button"
-                         class="featured-swiper-next"
-                         aria-label="Next profiles">
-
-                         <i data-lucide="chevron-right"></i>
-
-                     </button>
-
-
-                     {{-- Pagination --}}
-
-                     <div class="featured-swiper-pagination"></div>
-
-                 </div>
-
-             </div>
-
-
-             <a
-                 class="more outline public-cta public-cta-secondary"
-                 href="{{ route('register-form') }}">
-
-                 View More Profiles
-
-             </a>
-
+             <a class="more outline public-cta public-cta-secondary" href="{{ auth('member')->check() ? route('advance-search') : route('register-form') }}">View More Profiles</a>
          </section>
 
          @endif
 
 
-         <section class="home-info-section home-how" id="how" aria-labelledby="how-title">
+         <section class="home-how" id="how" aria-labelledby="how-title">
              <div class="wrap">
                  <h2 id="how-title">How <span class="heading-accent">it works</span></h2>
-                 <p class="how-subtitle">Simple steps to find your life partner.</p>
-                 <div class="ornament"><i data-lucide="heart" aria-hidden="true"></i></div>
-                 <div class="home-steps-grid">
-                     <div>
-                         <span class="how-step-icon how-step-icon--create" aria-hidden="true"><i data-lucide="user-round-plus" aria-hidden="true"></i></span>
-                         <b>1. Create Your Profile</b>
-                         <small>Sign up and create your profile in just a few minutes. Create your profile as Groom or Bride and share age, height, community, photo, education and job details.</small>
-                         <span class="how-flow-arrow" aria-hidden="true"><i data-lucide="arrow-right"></i></span>
-                     </div>
-                     <div>
-                         <span class="how-step-icon how-step-icon--activate" aria-hidden="true"><i data-lucide="shield-check" aria-hidden="true"></i></span>
-                         <b>2. Activate Your Profile</b>
-                         <small>Choose Normal or Premium activation. Once your information is verified, our team activates your profile.</small>
-                         <span class="how-flow-arrow" aria-hidden="true"><i data-lucide="arrow-right"></i></span>
-                     </div>
-                     <div>
-                         <span class="how-step-icon how-step-icon--discover" aria-hidden="true"><i data-lucide="search" aria-hidden="true"></i></span>
-                         <b>3. Discover Matches</b>
-                         <small>Get matched with compatible profiles tailored for you. Browse opposite gender profiles, check Recent Joins and use advanced search based on your preference.</small>
-                         <span class="how-flow-arrow" aria-hidden="true"><i data-lucide="arrow-right"></i></span>
-                     </div>
-                     <div>
-                         <span class="how-step-icon how-step-icon--interest" aria-hidden="true"><i data-lucide="heart-handshake" aria-hidden="true"></i></span>
-                         <b>4. Send and Receive Interest</b>
-                         <small>Connect, chat and take the first step towards a beautiful journey.</small>
-                     </div>
-                 </div>
+                 <p class="section-tagline">Simple steps to find your life partner.</p>
+                <div class="section-heart" aria-hidden="true"><i data-lucide="heart"></i></div>
+                 <ol class="home-steps">
+                     <li>
+                            <span class="how-number" aria-hidden="true">1</span>
+                            <div class="how-card">
+                                <h3>Create your profile</h3>
+                                <p>Register free and add your photo, family, education and job details.</p>
+                            </div>
+                        </li>
+                     <li>
+                            <span class="how-number" aria-hidden="true">2</span>
+                            <div class="how-card">
+                                <h3>Activate your profile</h3>
+                                <p>Choose a Normal or Premium plan. Our team checks your details and activates your profile.</p>
+                            </div>
+                        </li>
+                     <li>
+                            <span class="how-number" aria-hidden="true">3</span>
+                            <div class="how-card">
+                                <h3>Find matches</h3>
+                                <p>Browse recent profiles, or search by age, community, city and more.</p>
+                            </div>
+                        </li>
+                     <li>
+                            <span class="how-number" aria-hidden="true">4</span>
+                            <div class="how-card">
+                                <h3>Send an interest</h3>
+                                <p>When both sides are interested, your families can take it forward.</p>
+                            </div>
+                        </li>
+                 </ol>
              </div>
          </section>
+
          <section class="home-info-section home-why" id="why" aria-labelledby="why-title">
              <div class="why-layout">
                  <div class="why-introduction">
@@ -427,125 +292,39 @@
              </div>
          </section>
 
-
-
-
          @php
-         $instagram = config('site.current.instagram', []);
-
-         $enabled = (bool) ($instagram['enabled'] ?? false);
-         $username = $instagram['username'] ?? null;
-         $instagramUrl = $instagram['url'] ?? '#';
-
+         $instagramPosts = $instagramItems->filter(fn ($item) => filled($item['permalink'] ?? null)
+             && filled($item['thumbnail_url'] ?? $item['media_url'] ?? null));
+         $instagramProfile = $siteSocial['instagram'] ?? null;
          @endphp
-
-         @if($enabled && $instagramItems->isNotEmpty())
-
-         <section class="communities wrap">
-             <h2>Latest <span class="heading-accent">from Instagram</span></h2>
-
-             <div class="community-grid">
-
-                 @foreach($instagramItems as $item)
-
-                 @php
-                 $mediaType = $item['media_type'] ?? '';
-                 $productType = $item['media_product_type'] ?? '';
-
-                 $isReel =
-                 $mediaType === 'VIDEO'
-                 && $productType === 'REELS';
-
-                 $image =
-                 $item['thumbnail_url']
-                 ?? $item['media_url']
-                 ?? null;
-
-                 $permalink =
-                 $item['permalink']
-                 ?? $instagramUrl;
-
-                 $caption =
-                 $item['caption']
-                 ?? 'View on Instagram';
-                 @endphp
-
-                 @if($image)
-
-                 <a
-                     href="{{ $permalink }}"
-                     target="_blank"
-                     rel="noopener noreferrer"
-                     class="instagram-community-card"
-                     style="--bg:url('{{ $image }}')">
-
-                 </a>
-                 @endif
+         @if(config('site.current.instagram.enabled') && $instagramPosts->isNotEmpty())
+         <section class="home-instagram wrap" id="instagram" aria-labelledby="instagram-title">
+             <h2 id="instagram-title">Latest <span class="heading-accent">from Instagram</span></h2>
+             <ul class="instagram-row">
+                 @foreach($instagramPosts as $item)
+                 <li>
+                     <a href="{{ $item['permalink'] }}" target="_blank" rel="noopener noreferrer">
+                         <img
+                             src="{{ $item['thumbnail_url'] ?? $item['media_url'] }}"
+                             alt="Instagram post: {{ \Illuminate\Support\Str::limit(\Illuminate\Support\Str::squish($item['caption'] ?? '') ?: 'view on Instagram', 120) }}"
+                             loading="lazy" decoding="async" referrerpolicy="no-referrer"
+                             onerror="this.closest('li').hidden = true">
+                     </a>
+                 </li>
                  @endforeach
-             </div>
+             </ul>
+             @if(filled($instagramProfile))
+             <a class="more outline public-cta public-cta-secondary" href="{{ $instagramProfile }}" target="_blank" rel="noopener noreferrer">Follow us on Instagram</a>
+             @endif
          </section>
          @endif
 
-
-         {{--<section class="app-cta">
-             <div class="phone"><i data-lucide="smartphone" aria-hidden="true"></i><small>{{ $siteName }}</small>
-         </div>
-         <div>
-             <h2>Take the next step towards<br>your happily ever after.</h2>
-             <p>Create your free profile today and start your journey.</p>
-         </div>
-         @if($siteAndroidAppUrl)
-         <a class="store" href="{{ $siteAndroidAppUrl }}" target="_blank" rel="noopener noreferrer" aria-label="Download {{ $siteName }} from Google Play">
-             <svg class="store-icon play-icon" viewBox="0 0 28 31" aria-hidden="true">
-                 <path fill="#00d4ff" d="M2 2.2 16.3 15.5 2 28.8c-.6-.7-1-1.7-1-2.9V5.1c0-1.2.4-2.2 1-2.9Z" />
-                 <path fill="#00e676" d="m2.8 1.5 17.5 10-4 4L2 2.2c.2-.3.5-.5.8-.7Z" />
-                 <path fill="#ffcf3f" d="m16.3 15.5 4-4 5.1 2.9c1.5.8 1.5 2.3 0 3.2l-5.1 2.9-4-5Z" />
-                 <path fill="#ff4b55" d="m2 28.8 14.3-13.3 4 5L2.8 29.5c-.3-.2-.6-.4-.8-.7Z" />
-             </svg>
-             <span>Get it on<b>Google Play</b></span>
-         </a>
-         @endif @if($siteIosAppUrl)
-         <a class="store" href="{{ $siteIosAppUrl }}" target="_blank" rel="noopener noreferrer" aria-label="Download {{ $siteName }} from the Apple App Store">
-             <svg class="store-icon apple-icon" viewBox="0 0 24 24" aria-hidden="true">
-                 <path fill="currentColor" d="M17.1 12.5c0-2.6 2.1-3.9 2.2-4-1.2-1.8-3.1-2-3.8-2-1.6-.2-3.1.9-3.9.9-.8 0-2-1-3.4-.9-1.7 0-3.4 1-4.3 2.6-1.9 3.2-.5 8 1.3 10.6.9 1.3 1.9 2.7 3.3 2.6 1.3-.1 1.8-.8 3.4-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.2-2.6 1-1.5 1.5-3 1.5-3.1-.1 0-2.9-1.1-2.9-4.1ZM14.4 4.8c.7-.9 1.2-2.1 1.1-3.3-1.1.1-2.4.7-3.2 1.6-.7.8-1.3 2-1.1 3.2 1.2.1 2.4-.6 3.2-1.5Z" />
-             </svg>
-             <span>Download on the<b>App Store</b></span>
-         </a>
-         @endif
-         <a class="cta-white public-cta public-cta-primary" href="{{ route('register-form') }}">Create Free Profile
-             <i class="cta-profile-icon" data-lucide="user-plus" aria-hidden="true"></i>
-         </a>
-         </section>--}}
-         <section class="app-download-section reveal">
+         <section class="app-download-section">
 
              {{-- LEFT CONTENT --}}
              <div class="app-download-content">
 
-                 @if ($siteAndroidAppQr || $siteIosAppQr)
-                 <div class="app-qr-codes">
-                     @if ($siteAndroidAppQr)
-                     <figure class="app-qr">
-                         <img
-                             src="{{ asset($siteAndroidAppQr) }}"
-                             alt="Scan to download {{ $siteName }} on Google Play">
-                         <figcaption>Android</figcaption>
-                     </figure>
-                     @endif
-                     @if ($siteIosAppQr)
-                     <figure class="app-qr">
-                         <img
-                             src="{{ asset($siteIosAppQr) }}"
-                             alt="Scan to download {{ $siteName }} on the App Store">
-                         <figcaption>iOS</figcaption>
-                     </figure>
-                     @endif
-                 </div>
-                 @endif
-
-                 <h2>
-                     To speed up your partner search,<br>
-                     download <strong>{{ $siteName }} App</strong>
-                 </h2>
+                 <h2>Keep looking on the go with the <strong>{{ $siteName }} app</strong></h2>
 
                  <div class="app-store-buttons">
 
@@ -600,36 +379,31 @@
 
                  </div>
 
-                 <div class="app-download-meta">
-                     <p>
-                         {{ $siteName }} – Trusted Matrimony App
-                     </p>
-
-                     <p class="download-count">
-                         Find your perfect match anywhere, anytime.
-                     </p>
-
-                     <div class="app-rating">
-                         <span class="rating-number">4.2</span>
-
-                         <div>
-                             <div class="stars">
-                                 ★ ★ ★ ★ <span>★</span>
-                             </div>
-
-                             <small>Based on Customer Reviews</small>
-                         </div>
-                     </div>
+                 @if ($siteAndroidAppQr || $siteIosAppQr)
+                 <div class="app-qr-codes">
+                     @if ($siteAndroidAppQr)
+                     <figure class="app-qr">
+                         <img
+                             src="{{ asset($siteAndroidAppQr) }}"
+                             alt="Scan to download {{ $siteName }} on Google Play">
+                         <figcaption>Android</figcaption>
+                     </figure>
+                     @endif
+                     @if ($siteIosAppQr)
+                     <figure class="app-qr">
+                         <img
+                             src="{{ asset($siteIosAppQr) }}"
+                             alt="Scan to download {{ $siteName }} on the App Store">
+                         <figcaption>iOS</figcaption>
+                     </figure>
+                     @endif
                  </div>
-
+                 @endif
              </div>
 
 
              {{-- RIGHT MOCKUPS --}}
              <div class="app-phone-showcase">
-
-                 <div class="app-decoration app-decoration-one"></div>
-                 <div class="app-decoration app-decoration-two"></div>
 
                  <div class="phone-mockup phone-mockup-main">
                      <picture>
@@ -657,23 +431,6 @@
          <div class="home-info-background">
              <section class="stories wrap" id="stories">
                  <h2>Real stories. <span class="heading-accent">Real happiness.</span></h2>
-                 <svg class="story-heading-art" width="260" height="24" viewBox="0 0 260 24" aria-hidden="true"
-                     style="display:block;width:260px;max-width:100%;height:24px;margin:10px auto 28px;color:var(--brand-ink);">
-                     <defs>
-                         <linearGradient id="story-line-left">
-                             <stop stop-color="currentColor" stop-opacity="0" />
-                             <stop offset="1" stop-color="currentColor" />
-                         </linearGradient>
-                         <linearGradient id="story-line-right">
-                             <stop stop-color="currentColor" />
-                             <stop offset="1" stop-color="currentColor" stop-opacity="0" />
-                         </linearGradient>
-                     </defs>
-                     <path d="M0 12H110" fill="none" stroke="url(#story-line-left)" stroke-width="1" />
-                     <path d="M150 12H260" fill="none" stroke="url(#story-line-right)" stroke-width="1" />
-                     <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"
-                         transform="translate(120 2) scale(.833333)" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-                 </svg>
                  <div class="story-grid">
                      @forelse ($successStories as $story)
                      <article>
