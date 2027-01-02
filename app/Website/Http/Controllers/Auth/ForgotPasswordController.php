@@ -5,6 +5,7 @@ namespace App\Website\Http\Controllers\Auth;
 use App\Website\Http\Controllers\Controller;
 use App\Website\Models\Member;
 use App\Website\Services\NimbusSmsService;
+use App\Website\Support\OtpCodes;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
 
@@ -62,33 +63,10 @@ class ForgotPasswordController extends Controller
             ], 422);
         }
 
-        /*
-        |--------------------------------------------------------------------------
-        | Generate OTP
-        |--------------------------------------------------------------------------
-        */
+        // A new code always cancels an earlier verification.
+        Session::forget(['forgot_password_mobile', 'forgot_password_otp_verified']);
 
-        $otp = random_int(1000, 9999);
-
-        /*
-        |--------------------------------------------------------------------------
-        | Store OTP in session
-        |--------------------------------------------------------------------------
-        */
-
-        Session::put('forgot_password_mobile', $mobile);
-
-        Session::put('forgot_password_otp', $otp);
-
-        Session::put(
-            'forgot_password_otp_expires',
-            now()->addMinutes(5)
-        );
-
-        Session::put(
-            'forgot_password_otp_verified',
-            false
-        );
+        $otp = OtpCodes::issue('password', $mobile);
 
         $smsResponse =
             $this->smsService->sendOtp(
@@ -122,68 +100,11 @@ class ForgotPasswordController extends Controller
             'otp' => 'required|digits:4',
         ]);
 
-        $sessionOtp =
-            Session::get('forgot_password_otp');
-
-        $expires =
-            Session::get('forgot_password_otp_expires');
-
-        /*
-        |--------------------------------------------------------------------------
-        | Check OTP exists
-        |--------------------------------------------------------------------------
-        */
-
-        if (! $sessionOtp || ! $expires) {
-
-            return response()->json([
-                'message' => 'OTP not found. Please request a new OTP.',
-            ], 422);
-        }
-
-        /*
-        |--------------------------------------------------------------------------
-        | Check expiry
-        |--------------------------------------------------------------------------
-        */
-
-        if (now()->greaterThan($expires)) {
-
-            Session::forget([
-                'forgot_password_otp',
-                'forgot_password_otp_expires',
-            ]);
-
-            return response()->json([
-                'message' => 'OTP has expired. Please request a new OTP.',
-            ], 422);
-        }
-
-        /*
-        |--------------------------------------------------------------------------
-        | Verify OTP
-        |--------------------------------------------------------------------------
-        */
-
-        if ((string) $sessionOtp !== (string) $request->otp) {
-
-            return response()->json([
-                'message' => 'Invalid OTP.',
-            ], 422);
-        }
-
-        /*
-        |--------------------------------------------------------------------------
-        | OTP verified
-        |--------------------------------------------------------------------------
-        */
-
+        Session::put('forgot_password_mobile', OtpCodes::verify('password', $request->otp));
         Session::put(
             'forgot_password_otp_verified',
             true
         );
-
-        Session::forget('forgot_password_otp');
 
         return response()->json([
 
@@ -281,8 +202,6 @@ class ForgotPasswordController extends Controller
 
         Session::forget([
             'forgot_password_mobile',
-            'forgot_password_otp',
-            'forgot_password_otp_expires',
             'forgot_password_otp_verified',
         ]);
 

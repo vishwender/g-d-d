@@ -5,6 +5,7 @@ namespace App\Website\Http\Controllers;
 use App\Website\Models\Member;
 use App\Website\Models\User;
 use App\Website\Services\NimbusSmsService;
+use App\Website\Support\OtpCodes;
 use Auth;
 use Illuminate\Http\Request;
 // your Member model
@@ -29,12 +30,8 @@ class OtpController extends Controller
             return response()->json(['message' => 'Mobile number not registered'], 404);
         }
 
-        $otp = rand(1000, 9999);
-
-        Session::put('otp', $otp);
-        Session::put('otp_mobile', (string) $member->mobile_number);
-        Session::put('otp_expires', now()->addMinutes(5));
-        $smsService->sendOtp($request->phone, $otp);
+        $otp = OtpCodes::issue('account', (string) $member->mobile_number);
+        $smsService->sendOtp($member->mobile_number, $otp);
 
         return response()->json(['message' => 'OTP sent successfully']);
     }
@@ -49,18 +46,12 @@ class OtpController extends Controller
             'otp' => 'required|digits:4',
         ]);
 
-        if (now()->greaterThan(Session::get('otp_expires'))) {
-            return response()->json(['message' => 'OTP expired'], 422);
-        }
+        OtpCodes::verify('account', $request->otp);
 
-        if (Session::get('otp') == $request->otp) {
-            return response()->json([
-                'message' => 'Mobile number verified successfully.',
-                'redirect' => '/home',
-            ]);
-        }
-
-        return response()->json(['message' => 'Invalid OTP'], 422);
+        return response()->json([
+            'message' => 'Mobile number verified successfully.',
+            'redirect' => '/home',
+        ]);
     }
 
     public function login_otp(
@@ -108,23 +99,11 @@ class OtpController extends Controller
 
         /*
     |--------------------------------------------------------------------------
-    | Generate OTP
+    | Generate and store OTP
     |--------------------------------------------------------------------------
     */
 
-        $otp = random_int(1000, 9999);
-
-        /*
-    |--------------------------------------------------------------------------
-    | Store OTP
-    |--------------------------------------------------------------------------
-    */
-
-        session([
-            'login_otp' => $otp,
-            'otp_mobile' => $member->mobile_number,
-            'otp_expires_at' => now()->addMinutes(5),
-        ]);
+        $otp = OtpCodes::issue('login', (string) $member->mobile_number);
 
         /*
     |--------------------------------------------------------------------------
@@ -149,20 +128,14 @@ class OtpController extends Controller
             'otp' => 'required|numeric|min:0',
         ]);
 
-        if (now()->greaterThan(session('otp_expires_at'))) {
-            return response()->json(['status' => 'error', 'message' => 'OTP expired.']);
+        $member = Member::where('mobile_number', OtpCodes::verify('login', $request->otp))->first();
+        if (! $member) {
+            return response()->json(['status' => 'error', 'message' => 'Account not found.'], 404);
         }
 
-        if (session('login_otp') == $request->otp) {
-            $member = Member::where('mobile_number', session('otp_mobile'))->first();
-            if ($member) {
-                auth('member')->login($member);
+        auth('member')->login($member);
 
-                return response()->json(['status' => 'success', 'message' => 'Login successful.', 'member' => $member]);
-            }
-        } else {
-            return response()->json(['status' => 'error', 'message' => 'Invalid OTP.', 'data' => session('login_otp'), 'otp' => $request->otp]);
-        }
+        return response()->json(['status' => 'success', 'message' => 'Login successful.', 'member' => $member]);
     }
 
     public function callbackRequest(Request $request, NimbusSmsService $smsService)
@@ -307,19 +280,13 @@ class OtpController extends Controller
         }
         $member = Member::findOrFail($member->id);
 
-        if (! Session::has('otp') || ! Session::has('otp_expires') || now()->greaterThan(Session::get('otp_expires'))) {
-            return response()->json(['message' => 'OTP expired. Please request a new OTP.'], 422);
-        }
-        if ((string) Session::get('otp_mobile') !== (string) $member->mobile_number) {
+        if (OtpCodes::verify('account', $request->otp) !== (string) $member->mobile_number) {
             return response()->json(['message' => 'Please request an OTP for your registered mobile number.'], 422);
-        }
-        if (! hash_equals((string) Session::get('otp'), (string) $request->otp)) {
-            return response()->json(['message' => 'Invalid OTP'], 422);
         }
 
         $member->forceFill(['member_type' => 'Verified'])->saveOrFail();
         Auth::guard('member')->setUser($member);
-        Session::forget(['otp', 'otp_mobile', 'otp_expires', 'verify_phone']);
+        Session::forget('verify_phone');
         Session::flash('account_verified', 'Your account is verified successfully.');
 
         return response()->json([
