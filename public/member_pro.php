@@ -42,11 +42,8 @@ try {
 	}
 
 	$db = DB::connection('site');
-	// Any member can be shared whatever their active status, unless hidden. Approved photo only.
-	$row = (array) $db->table('members')
-		->where('id', (int) $sid)
-		->where(fn ($query) => $query->whereNull('profile_hide')->orWhereRaw('LOWER(profile_hide) != ?', ['yes']))
-		->first();
+	// Any member can be shared, including inactive and hidden profiles. Approved photo only.
+	$row = (array) $db->table('members')->where('id', (int) $sid)->first();
 	if (! $row) {
 		http_response_code(404);
 		exit('Member not found.');
