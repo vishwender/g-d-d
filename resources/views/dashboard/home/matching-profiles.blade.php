@@ -30,7 +30,7 @@
                 Update your partner preferences to find more matches.
             </p>
 
-            <a href="{{ route('edit-profile') }}" class="btn btn-primary">
+            <a href="{{ route('edit-profile') }}#preferences" class="btn btn-primary">
                 Update Partner Preferences
             </a>
 

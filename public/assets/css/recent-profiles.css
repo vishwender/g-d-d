@@ -24,3 +24,6 @@
 @media (max-width: 1000px) { .rp-page .vc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 720px) { .rp-page .vc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
 @media (max-width: 480px) { .rp-page .vc-grid { gap: 8px; } .rp-collections { gap: 6px; } .rp-collections a { padding: 8px 11px; font-size: 11px; } }
+.rp-load-more { margin-top: 28px; text-align: center; }
+.rp-load-more-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 160px; }
+.rp-load-more-btn[aria-disabled="true"] { opacity: .6; cursor: progress; }

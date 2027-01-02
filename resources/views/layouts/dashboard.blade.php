@@ -37,6 +37,7 @@
   @yield('styles')
   <link rel="stylesheet" href="{{ asset('assets/css/theme-overrides.css') }}?v={{ filemtime(public_path('assets/css/theme-overrides.css')) }}" />
   <link rel="stylesheet" href="{{ asset('assets/css/dashboard-profile-card.css') }}?v={{ filemtime(public_path('assets/css/dashboard-profile-card.css')) }}">
+  <link rel="stylesheet" href="{{ asset('assets/css/buttons.css') }}?v={{ filemtime(public_path('assets/css/buttons.css')) }}">
   <style>
     :root {
       --site-primary: {{ $sitePrimaryColor ?? '#b92c3d' }};

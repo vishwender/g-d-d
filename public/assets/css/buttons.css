@@ -1,0 +1,143 @@
+/* One button design for every page; it matches the homepage's .public-cta.
+   Add a new button's class to the group it belongs to. Tabs, filter chips,
+   dropdowns and round icon buttons are not buttons in this sense.
+   :not(#_) only raises priority over the page stylesheets, which load in any order. */
+
+/* Shape shared by every full-size button */
+:is(
+  .editorial-button, .forgot-btn, .ss-add-btn, .ss-empty-cta, .ss-btn-primary, .ss-btn-ghost,
+  .public-main .public-solid, .public-main .public-outline,
+  .main-content .btn-primary, .main-content .btn-outline, .btn-primary-sm, .btn-outline-sm, .btn-upgrade, .pc-cta-btn, .upload-photo-btn, .rate-submit,
+  .btn-login, .btn-su-secondary, .mp-button, .ep-save-btn,
+  .adv-search-btn, .adv-bottom-search, .adv-reset-btn, .adv-bottom-reset, .qs-search-btn, .qs-reset-btn, .sbid-search-btn, .sbid-try-again-btn, .rp-load-more-btn, .sr-empty-btn,
+  .pd-btn-interest, .pd-btn-shortlist, .pd-btn-share-profile, .pd-btn-upgrade, .pd-modal-confirm, .pd-modal-cancel,
+  .wlt-add-money-btn, .wlt-btn-primary, .wlt-btn-ghost, [id="pay-button"], .share-button
+):not(#_) {
+  height: auto;
+  min-height: 46px;
+  padding: 10px 22px;
+  border: 1px solid var(--brand, var(--site-primary));
+  border-radius: 9999px;
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-align: center;
+  text-transform: none;
+  text-decoration: none;
+}
+
+/* Public pages already have the right colours; this evens out their sizes. */
+main :is(.public-cta, [id="hr-pricing"] .btn):not(#_) {
+  min-height: 46px;
+  padding: 10px 22px;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Main action */
+:is(
+  .editorial-button, .forgot-btn, .ss-add-btn, .ss-empty-cta, .ss-btn-primary,
+  .public-main .public-solid,
+  .main-content .btn-primary, .btn-primary-sm, .pc-cta-btn, .upload-photo-btn, .rate-submit,
+  .btn-login, .mp-button--primary, .ep-save-btn,
+  .adv-search-btn, .adv-bottom-search, .qs-search-btn, .sbid-search-btn, .sr-empty-btn,
+  .pd-btn-interest, .pd-btn-upgrade, .pd-modal-confirm,
+  .wlt-add-money-btn, .wlt-btn-primary, [id="pay-button"], .share-button:not(.share-button-secondary)
+):not(#_) {
+  background: var(--brand, var(--site-primary));
+  color: #ffffff;
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--brand, var(--site-primary)) 20%, transparent);
+}
+
+:is(
+  .editorial-button, .forgot-btn, .ss-add-btn, .ss-empty-cta, .ss-btn-primary,
+  .public-main .public-solid,
+  .main-content .btn-primary, .btn-primary-sm, .pc-cta-btn, .upload-photo-btn, .rate-submit,
+  .btn-login, .mp-button--primary, .ep-save-btn,
+  .adv-search-btn, .adv-bottom-search, .qs-search-btn, .sbid-search-btn, .sr-empty-btn,
+  .pd-btn-interest, .pd-btn-upgrade, .pd-modal-confirm,
+  .wlt-add-money-btn, .wlt-btn-primary, [id="pay-button"], .share-button:not(.share-button-secondary)
+):not(#_, :disabled):hover {
+  background: color-mix(in srgb, var(--brand, var(--site-primary)) 88%, #000000);
+  border-color: color-mix(in srgb, var(--brand, var(--site-primary)) 88%, #000000);
+  color: #ffffff;
+}
+
+/* Second choice: same shape, outlined */
+:is(
+  .ss-btn-ghost, .public-main .public-outline, .main-content .btn-outline, .btn-outline-sm, .btn-su-secondary, .mp-button--outline,
+  .adv-reset-btn, .adv-bottom-reset, .qs-reset-btn, .sbid-try-again-btn, .rp-load-more-btn,
+  .pd-btn-shortlist, .pd-btn-share-profile, .pd-modal-cancel, .wlt-btn-ghost, .share-button-secondary
+):not(#_) {
+  border-color: var(--brand-ink, var(--brand));
+  background: var(--color-surface, var(--surface, #ffffff));
+  color: var(--brand-ink, var(--brand));
+  box-shadow: none;
+}
+
+:is(
+  .ss-btn-ghost, .public-main .public-outline, .main-content .btn-outline, .btn-outline-sm, .btn-su-secondary, .mp-button--outline,
+  .adv-reset-btn, .adv-bottom-reset, .qs-reset-btn, .sbid-try-again-btn, .rp-load-more-btn,
+  .pd-btn-shortlist, .pd-btn-share-profile, .pd-modal-cancel, .wlt-btn-ghost, .share-button-secondary
+):not(#_, :disabled):hover {
+  background: color-mix(in srgb, var(--brand, var(--site-primary)) 7%, var(--color-surface, var(--surface, #ffffff)));
+}
+
+/* White button on the coloured membership banner */
+.main-content .btn-upgrade:not(#_) { border-color: #ffffff; }
+
+/* Small buttons inside cards, headings and menus. Accept and Decline keep their own colours. */
+:is(.section-view-all-right, .rp-search-link, .sr-new-search, .pqv-link-btn, .help-link, .wlt-buy-btn, .pd-btn-unlock, .verify-banner-btn, .int-action-btn):not(#_) {
+  min-height: 40px;
+  padding: 9px 16px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+:is(.section-view-all-right, .rp-search-link, .sr-new-search, .pqv-link-btn, .help-link):not(#_) {
+  border: 1px solid var(--brand-ink, var(--brand));
+  background: var(--color-surface, var(--surface, #ffffff));
+  color: var(--brand-ink, var(--brand));
+}
+
+:is(.section-view-all-right, .rp-search-link, .sr-new-search, .pqv-link-btn, .help-link):not(#_):hover {
+  background: color-mix(in srgb, var(--brand, var(--site-primary)) 7%, var(--color-surface, var(--surface, #ffffff)));
+}
+
+.verify-banner-btn:not(#_) { display: inline-flex; align-items: center; }
+.int-action-btn:not(#_) { padding-inline: 8px; }
+
+@media (max-width: 900px) {
+  :is(.section-view-all-right, .rp-search-link, .sr-new-search, .pqv-link-btn, .help-link, .wlt-buy-btn, .pd-btn-unlock, .verify-banner-btn, .int-action-btn):not(#_) { min-height: 44px; }
+}
+
+:is(
+  .editorial-button, .forgot-btn, .ss-add-btn, .ss-btn-primary, .ss-btn-ghost, .mp-button, .ep-save-btn, .btn-login, .btn-su-secondary,
+  .main-content .btn-primary, .main-content .btn-outline, .btn-primary-sm, .btn-outline-sm, .btn-upgrade, .pc-cta-btn, .upload-photo-btn, .rate-submit,
+  .adv-search-btn, .adv-bottom-search, .adv-reset-btn, .adv-bottom-reset, .qs-search-btn, .qs-reset-btn, .sbid-search-btn, .sbid-try-again-btn, .rp-load-more-btn, .sr-empty-btn,
+  .pd-btn-interest, .pd-btn-shortlist, .pd-btn-share-profile, .pd-btn-upgrade, .pd-modal-confirm, .pd-modal-cancel, .pd-btn-unlock,
+  .wlt-add-money-btn, .wlt-btn-primary, .wlt-btn-ghost, .wlt-buy-btn, [id="pay-button"], .share-button,
+  .section-view-all-right, .rp-search-link, .sr-new-search, .pqv-link-btn, .help-link, .verify-banner-btn, .int-action-btn
+):not(#_):focus-visible {
+  outline: 3px solid var(--brand-ink, var(--brand));
+  outline-offset: 3px;
+}
+
+.adv-bottom-bar { align-items: center; }
+.adv-bottom-bar button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; }
+
+/* Plan cards are narrow: keep the label on one line. */
+main [id="hr-pricing"] .plan .btn:not(#_) { padding-inline: 6px; font-size: 13px; white-space: nowrap; }
+
+/* Bootstrap buttons are block boxes, which leaves the label above the middle. */
+.main-content :is(.btn-primary, .btn-outline):not(#_, [hidden]) { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.upload-photo-btn:not(#_) { width: 100%; }
+
+/* The empty loader must not push the label off centre. */
+.public-cta .btn-login-loader:empty { display: none; }

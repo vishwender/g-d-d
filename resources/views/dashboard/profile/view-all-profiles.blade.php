@@ -33,10 +33,19 @@ $collection = match ($profileFor) {
         @endforeach
     </nav>
     <div class="rp-results-heading">
-        <p class="rp-count">{{ count($users) }} {{ count($users) === 1 ? 'profile' : 'profiles' }}</p>
+        @php
+            $pages ??= null;
+            $total = $pages?->total() ?? count($users);
+            $first = $pages?->firstItem() ?? 1;
+            $last = $first + count($users) - 1;
+            $countText = count($users) > 0 && count($users) < $total
+                ? 'Showing ' . ($first > 1 ? number_format($first) . '–' : '') . number_format($last) . ' of ' . number_format($total) . ' profiles'
+                : number_format($total) . ($total === 1 ? ' profile' : ' profiles');
+        @endphp
+        <p class="rp-count" id="rpCount" aria-live="polite" data-first="{{ $first }}" data-total="{{ $total }}">{{ $countText }}</p>
         <a class="rp-search-link" href="{{ route('quick-search') }}"><i data-lucide="sliders-horizontal" aria-hidden="true"></i> Search profiles</a>
     </div>
-    <div class="vc-grid">
+    <div class="vc-grid" id="rpGrid">
         @forelse($users as $member)
         @include('dashboard.partials.profile-card', ['profile' => $member])
         @empty
@@ -45,7 +54,7 @@ $collection = match ($profileFor) {
             <h2>{{ $profileFor === 'shortlist' ? 'Your shortlist starts here' : 'No profiles to show yet' }}</h2>
             @if($profileFor === 'matching')
             <p>No profiles currently have more than a 70% match. Update your partner preferences to find more matches.</p>
-            <a class="rp-search-link" href="{{ route('edit-profile') }}">Update Partner Preferences <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+            <a class="rp-search-link" href="{{ route('edit-profile') }}#preferences">Update Partner Preferences <i data-lucide="arrow-right" aria-hidden="true"></i></a>
             @else
             <p>{{ $profileFor === 'shortlist' ? 'Tap the bookmark on a profile to save it to this collection.' : 'Check back later or explore more profiles with a quick search.' }}</p>
             <a class="rp-search-link" href="{{ route('quick-search') }}">Explore profiles <i data-lucide="arrow-right" aria-hidden="true"></i></a>
@@ -53,5 +62,14 @@ $collection = match ($profileFor) {
         </div>
         @endforelse
     </div>
+    @if($pages?->hasMorePages())
+    <div class="rp-load-more">
+        <a class="rp-load-more-btn" id="rpLoadMore" href="{{ $pages->nextPageUrl() }}">Load more</a>
+    </div>
+    @endif
 </section>
+@endsection
+
+@section('scripts')
+<script src="{{ asset('assets/js/profile-list.js') }}?v={{ filemtime(public_path('assets/js/profile-list.js')) }}"></script>
 @endsection

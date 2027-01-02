@@ -46,6 +46,7 @@
     ])
 
     @stack('head')
+    <link rel="stylesheet" href="{{ asset('assets/css/buttons.css') }}?v={{ filemtime(public_path('assets/css/buttons.css')) }}">
     @include('partials.google-analytics')
     @include('partials.meta-pixel')
 </head>

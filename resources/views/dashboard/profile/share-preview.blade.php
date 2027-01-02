@@ -14,6 +14,8 @@
     <meta property="og:image:alt" content="{{ $name }} profile photo">
     <meta property="og:url" content="{{ $previewUrl }}">
     <link rel="stylesheet" href="{{ asset('assets/css/profile-share-preview.css') }}?v={{ filemtime(public_path('assets/css/profile-share-preview.css')) }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/buttons.css') }}?v={{ filemtime(public_path('assets/css/buttons.css')) }}">
+    <style>:root { --brand: {{ $sitePrimaryColor }}; --accent: var(--brand); }</style>
 </head>
 
 <body>

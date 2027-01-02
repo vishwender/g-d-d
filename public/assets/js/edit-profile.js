@@ -1446,7 +1446,16 @@ function init() {
 
     StatusManager.init();
 
-    TabManager.switch('basic-info');
+    // A link such as /edit-profile#preferences opens that section.
+    const section = window.location.hash.slice(1);
+    const linked = [...DOM.sidebarTabs].some(tab => tab.dataset.tab === section);
+
+    TabManager.switch(linked ? section : 'basic-info');
+
+    if (linked) {
+        document.querySelector('.ep-mobile-tab.active')
+            ?.scrollIntoView({ block: 'nearest', inline: 'center' });
+    }
 
 }
 

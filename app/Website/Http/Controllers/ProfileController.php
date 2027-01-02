@@ -16,6 +16,9 @@ class ProfileController extends Controller
         'marital_status', 'education', 'occupation', 'city_living_in', 'state_living_in',
     ];
 
+    /** Profiles shown first, and added by each "Load more". */
+    private const PER_PAGE = 30;
+
     /**
      * Create a new controller instance.
      *
@@ -42,29 +45,16 @@ class ProfileController extends Controller
                 ->where('id', '!=', $id)
                 ->where('profile_hide', '!=', 'yes')
                 ->where('active', 'Yes')
-                ->orderBy('activation_number', 'desc')
-                ->limit(30)
-                ->get();
+                ->orderBy('activation_number', 'desc');
         } elseif ($profileFor == 'verified') {
             $recents = Member::where('gender', '!=', $gender)
                 ->where('id', '!=', $id)
                 ->where('profile_hide', '!=', 'yes')
                 ->where('member_type', 'Verified')
                 ->where('active', 'Yes')
-                ->orderBy('activation_number', 'desc')
-                ->limit(30)
-                ->get();
+                ->orderBy('activation_number', 'desc');
         } elseif ($profileFor == 'viewed') {
-
-            $recents = Member::select('members.*', 'profile_viewed.viewed_profile_id')
-                ->join('profile_viewed', 'members.id', '=', 'profile_viewed.member_id')
-                ->where('profile_viewed.viewed_profile_id', $id)
-                ->where('members.active', 'Yes')
-                ->where('members.profile_hide', '!=', 'yes')
-                ->orderBy('profile_viewed.id', 'desc')
-                ->limit(30)
-                ->get();
-            // dd($recents);
+            $recents = \App\Website\Models\ProfileViewed::recentViewersFor($id);
         } elseif ($profileFor == 'shortlist') {
             $recents = Member::whereIn('id', function ($query) use ($id) {
                 $query->select('profile_id')
@@ -73,14 +63,13 @@ class ProfileController extends Controller
             })
                 ->where('active', 'Yes')
                 ->where('profile_hide', '!=', 'yes')
-                ->orderBy('activation_number', 'desc')
-                ->get();
+                ->orderBy('activation_number', 'desc');
         } else {
             $recents = app(\App\Website\Services\DashboardMatchingProfiles::class)
-                ->query($member)
-                ->limit(30)
-                ->get();
+                ->query($member);
         }
+
+        $recents = $recents->paginate(self::PER_PAGE)->withQueryString()->withPath('');
 
         $users = [];
 
@@ -112,7 +101,7 @@ class ProfileController extends Controller
         $stats = '';
         $hasMatchPreferences = app(\App\Website\Services\DashboardMatchingProfiles::class)->hasPreferences($member);
 
-        return view('dashboard.profile.view-all-profiles', compact(['users', 'profileFor', 'stats', 'hasMatchPreferences']));
+        return view('dashboard.profile.view-all-profiles', compact(['users', 'profileFor', 'stats', 'hasMatchPreferences']) + ['pages' => $recents]);
     }
 
     public function all_recent_profiles(Request $request)
@@ -232,9 +221,7 @@ class ProfileController extends Controller
         }
         $gender = $loggedInUser->gender;
         if ($profileFor == 'profile_viewed') {
-            $recents = \App\Website\Models\ProfileViewed::recentViewersFor($id)
-                ->limit(30)
-                ->get();
+            $recents = \App\Website\Models\ProfileViewed::recentViewersFor($id);
         } elseif ($profileFor == 'likes') {
             $recents = Member::select('members.*', 'profile_like.like_profile_id')
                 ->join('profile_like', 'members.id', '=', 'profile_like.user_id')
@@ -242,9 +229,7 @@ class ProfileController extends Controller
                 ->where('members.active', 'Yes')
                 ->where(fn($query) => $query->whereNull('members.profile_hide')
                     ->orWhereRaw('LOWER(members.profile_hide) != ?', ['yes']))
-                ->orderBy('profile_like.id', 'desc')
-                ->limit(30)
-                ->get();
+                ->orderBy('profile_like.id', 'desc');
         } elseif ($profileFor == 'contacts') {
             $recents = Member::select('members.*')
                 ->join('viewed_contacts', 'members.id', '=', 'viewed_contacts.profile_id')
@@ -252,16 +237,16 @@ class ProfileController extends Controller
                 ->where('members.active', 'Yes')
                 ->where(fn($query) => $query->whereNull('members.profile_hide')
                     ->orWhereRaw('LOWER(members.profile_hide) != ?', ['yes']))
-                ->orderBy('viewed_contacts.id', 'desc')
-                ->limit(30)
-                ->get();
+                ->orderBy('viewed_contacts.id', 'desc');
         } else {
-            $recents = [];
+            $recents = null;
         }
+
+        $recents = $recents?->paginate(self::PER_PAGE)->withQueryString()->withPath('');
 
         $users = [];
 
-        foreach ($recents as $key => $recent) {
+        foreach ($recents ?? [] as $key => $recent) {
             $birthDate = Carbon::parse($recent->birth_date_time);
             $diff = $birthDate->diff(Carbon::parse($today));
             $users[$key]['age_years'] = $diff->y;
@@ -290,7 +275,7 @@ class ProfileController extends Controller
         if ($profileFor == 'interest') {
             return response()->json(['redirect' => url('interest-box')]);
         } else {
-            return view('dashboard.profile.view-all-profiles', compact(['users', 'profileFor', 'stats']));
+            return view('dashboard.profile.view-all-profiles', compact(['users', 'profileFor', 'stats']) + ['pages' => $recents]);
         }
     }
 
